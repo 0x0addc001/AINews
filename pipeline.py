@@ -73,6 +73,7 @@ def add_item(
     summary: str,
     published: datetime | None,
     authors: list[str] | None = None,
+    keywords: list[str] | None = None,
 ) -> None:
     title = strip_html(title)
     if not title or not url:
@@ -85,6 +86,7 @@ def add_item(
             "summary": strip_html(summary)[:600],
             "abstract": strip_html(summary)[:1200],
             "authors": [name for name in (authors or []) if name][:8],
+            "keywords": [word for word in (keywords or []) if word][:8],
             "published": (published or datetime.now(UTC)).isoformat(),
         }
     )
@@ -103,6 +105,7 @@ def fetch_arxiv() -> list[dict]:
                 summary=entry.get("summary", ""),
                 published=parse_date(entry.get("published")),
                 authors=[author.get("name", "") for author in entry.get("authors", [])],
+                keywords=[tag.get("term", "") for tag in entry.get("tags", [])],
             )
     except Exception as exc:
         print(f"[fetch] arXiv failed: {exc}")
@@ -154,7 +157,7 @@ All candidates are arXiv papers submitted in the last 24 hours. Pick exactly {co
 
 Write a 5-minute English whiteboard briefing. Total spoken narration must be 700-760 words (about 5 minutes at 150 wpm).
 Each paper has exactly 3 beats. Each beat narration is 42-50 words; each bullet is at most 10 words. Explain the problem, the method, the result, and why it matters.
-For every selected paper also return "importance_score" (1-5) and "selection_reason" (one sentence). Score novelty, strength of evidence, breadth of relevance and practical impact. Sound like a sharp researcher walking through a paper, not a press release. Use short sentences, one rhetorical question per episode, and concrete numbers where the abstract provides them. Avoid clichés.
+For every selected paper also return "keywords" (4-6 technical terms copied or closely paraphrased from the abstract), "importance_score" (1-5) and "selection_reason" (one sentence). Score novelty, strength of evidence, breadth of relevance and practical impact. Sound like a sharp researcher walking through a paper, not a press release. Use short sentences, one rhetorical question per episode, and concrete numbers where the abstract provides them. Avoid clichés.
 The intro must only greet the viewer and preview the themes; never list the papers.
 Never mention weekdays, time zones, or a publishing time. Use only the date label above.
 Every paper must use one of the exact candidate URLs below. Never invent a URL.
@@ -165,6 +168,7 @@ Return ONLY JSON with this shape:
   "intro": {{"heading": "AI MORNING BRIEF", "narration": "...", "bullets": ["...", "..."]}},
   "stories": [
     {{"heading": "short whiteboard title", "source": "arXiv", "url": "exact candidate url", "importance_score": 4, "selection_reason": "...",
+      "keywords": ["4-6 technical keywords from the abstract"],
       "beats": [
         {{"narration": "42-50 words, one spoken beat", "bullet": "max 10 words on the whiteboard"}},
         {{"narration": "42-50 words", "bullet": "max 10 words"}},
@@ -449,6 +453,18 @@ def fetch_paper_visuals(story: dict, directory: Path, stem: str) -> tuple[Path |
             text = re.sub(r"^Affiliation:\s*", "", node.get_text(" ", strip=True))
             text = text.split("{")[0].split("@")[0].strip(" ,;")
             text = re.sub(r"\s+", " ", text)[:120]
+            if text.islower() and " " not in text:
+                continue
+            institution_signal = re.search(
+                r"(University|Universit|Institute|Instituto|Department|Dept|School|College|"
+                r"Laboratory|Lab\b|Center|Centre|Research|Academy|Hospital|ETH|MIT|Stanford|"
+                r"Berkeley|Google|Meta|Microsoft|OpenAI|Anthropic|DeepMind|Amazon|NVIDIA|IBM|"
+                r"Apple|ByteDance|Alibaba|Tencent)",
+                text,
+                flags=re.IGNORECASE,
+            )
+            if not institution_signal:
+                continue
             if text and text not in institutions:
                 institutions.append(text)
         figures = []
@@ -586,12 +602,13 @@ def slide_html(section: dict, *, date_label: str, kind: str, index: int, total: 
         authors = authors[:4] + ["et al."]
     institutions = [name for name in section.get("institutions", []) if name][:3]
     abstract = re.sub(r"\s+", " ", section.get("abstract", "")).strip()
-    if len(abstract) > 520:
-        abstract = abstract[:520].rsplit(".", 1)[0] + "."
+    if len(abstract) > 470:
+        abstract = abstract[:470].rsplit(".", 1)[0] + "."
     meta_html = (
         f'<div class="meta"><span class="label">Authors:</span> {html.escape(", ".join(authors) or "Not listed")}</div>'
         f'<div class="meta"><span class="label">Institutions:</span> {html.escape(" · ".join(institutions) or "Not listed in the arXiv HTML")}</div>'
         f'<div class="abstract"><span class="label">Abstract:</span> {html.escape(abstract)}</div>'
+        f'<div class="keywords"><span class="label">Keywords:</span> {html.escape(" · ".join(section.get("keywords", [])) or "Not listed")}</div>'
         f'<div class="link"><span class="label">Link:</span> <span class="url">{html.escape(url)}</span></div>'
     )
     refs = section.get("references", [])
@@ -655,7 +672,8 @@ li::marker {{ color:var(--red); }}
 .meta {{ font-size:29px; line-height:1.25; color:#3b3425; max-width:1380px; margin:0 0 12px; }}
 .label {{ display:inline; font-family:inherit; font-size:29px; letter-spacing:0; text-transform:none; color:var(--blue); margin-right:6px; }}
 .abstract {{ font-size:30px; line-height:1.34; color:var(--ink); max-width:1380px; margin-top:12px; }}
-.link {{ font-size:25px; line-height:1.3; color:var(--blue); max-width:1380px; margin-top:14px; }}
+.keywords {{ font-size:26px; line-height:1.3; color:var(--ink); max-width:1380px; margin-top:10px; }}
+.link {{ font-size:25px; line-height:1.3; color:var(--blue); max-width:1380px; margin-top:10px; }}
 .link .url {{ font-family:inherit; word-break:break-all; color:var(--blue); }}
 .refs {{ list-style:none; padding:0; margin:14px 0 0; display:grid; gap:14px; max-width:1540px; }}
 .refs li {{ border-left:7px solid var(--blue); padding-left:20px; }}
@@ -853,6 +871,8 @@ def main() -> None:
         story["authors"] = authors or candidate.get("authors", [])
         story["institutions"] = institutions
         story["abstract"] = candidate.get("abstract") or story.get("narration", "")
+        raw_keywords = story.get("keywords") or candidate.get("keywords") or []
+        story["keywords"] = [str(word).strip() for word in raw_keywords if str(word).strip()][:6]
         print(
             f"  story-{index + 1}: figure={'yes' if image else 'no'} "
             f"authors={len(story['authors'])} institutions={len(institutions)}"

@@ -19,9 +19,10 @@ A committed sample is in [`samples/2026-11-29/`](samples/2026-11-29/).
 
 ## Pipeline
 
-1. **Fetch** arXiv `cs.AI` / `cs.LG` / `cs.CL` submissions from the last 24
-   hours. If arXiv has no new submissions (weekend/holiday), fall back to the
-   newest 24-hour submission batch and log it.
+1. **Fetch** up to 100 latest arXiv `cs.AI` / `cs.LG` / `cs.CL` submissions,
+   keep the newest 40 unique papers from the last 24 hours, then rank them.
+   If arXiv has no new submissions (weekend/holiday), fall back to the newest
+   24-hour submission batch and log it.
 2. **Select** five papers with the configured LLM; require a score and a
    one-sentence selection reason for each.
 3. **Enrich** each paper from its arXiv HTML: authors, affiliations, abstract,
@@ -48,7 +49,8 @@ this rubric:
 - **Practical impact** — changes what researchers or engineers can build.
 
 Each selected paper must return `importance_score` 1–5 and
-`selection_reason`; both are stored in `selection.json`. URLs are validated
+`selection_reason`; both are stored in `selection.json`. The LLM sees up to 40
+candidate papers and selects 5. URLs are validated
 against the fetched candidate set, so the model cannot silently invent a link.
 
 Limitations: this is editorial judgment, not citation counts or peer review.

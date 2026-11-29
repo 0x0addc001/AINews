@@ -1,27 +1,27 @@
 [
   {
+    "title": "Attack Policy Selection Misleads Monitors",
+    "source": "arXiv",
+    "url": "https://arxiv.org/abs/2611.34934v1"
+  },
+  {
     "title": "Tokenisation Is Not in APX",
     "source": "arXiv",
     "url": "https://arxiv.org/abs/2611.34938v1"
   },
   {
-    "title": "Routeability Before Routing",
+    "title": "Can Image Generation Help Visual Reasoning?",
     "source": "arXiv",
-    "url": "https://arxiv.org/abs/2611.34825v1"
+    "url": "https://arxiv.org/abs/2611.34935v1"
   },
   {
-    "title": "A Gene-Informed Pathology Benchmark",
+    "title": "Diverse Alternative Reasoning Traces",
+    "source": "arXiv",
+    "url": "https://arxiv.org/abs/2611.34928v1"
+  },
+  {
+    "title": "BioScoring: A Gene-Informed Pathology Benchmark",
     "source": "arXiv",
     "url": "https://arxiv.org/abs/2611.34930v1"
-  },
-  {
-    "title": "Why Coding Agents Over-Edit",
-    "source": "arXiv",
-    "url": "https://arxiv.org/abs/2611.34875v1"
-  },
-  {
-    "title": "Not All World Models Can Doubt",
-    "source": "arXiv",
-    "url": "https://arxiv.org/abs/2611.34830v1"
   }
 ]

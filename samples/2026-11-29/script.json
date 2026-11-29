@@ -2,115 +2,165 @@
   "episode_title": "AI Morning Brief - November 29, 2026",
   "intro": {
     "heading": "AI MORNING BRIEF",
-    "narration": "Good morning. Today’s briefing cuts through the noise: five papers that shift foundations—not just benchmarks or tweaks. We’ll see a hardness proof that redefines tokenization limits, a new way to audit LLM routing viability, a benchmark that forces pathology models to reveal biology—not just accuracy, a method that exposes *why* coding agents over-edit, and a formal result on how world models encode doubt. No fluff. Just leverage.",
+    "narration": "Good morning. Today’s brief cuts across four urgent frontiers: how we *evaluate* AI safety monitors, whether *tokenisation is fundamentally inapproximable*, what *visual reasoning really requires*, how *mathematical reasoning traces can be diversified beyond verifier bias*, and why *biological fidelity—not just task accuracy—matters for pathology models*. No fluff. Just leverage.",
     "bullets": [
-      "Tokenization is provably hard",
-      "Routing needs routeability audits"
+      "Safety evaluation is broken",
+      "Tokenisation has hardness limits"
     ]
   },
   "stories": [
     {
+      "heading": "Attack Policy Selection Misleads Monitors",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2611.34934v1",
+      "importance_score": 5,
+      "selection_reason": "Exposes a critical validity flaw in real-world AI safety evaluation: attack policies used to test monitors are poor proxies for actual dangerous behavior, and this mismatch invalidates standard benchmarking.",
+      "keywords": [
+        "AI monitors",
+        "attack policies",
+        "monitor evaluators",
+        "transcript evaluation",
+        "OpenAI monitor",
+        "deployment risk"
+      ],
+      "beats": [
+        {
+          "narration": "AI safety monitors—classifiers that flag dangerous agent outputs—are routinely evaluated using transcripts from adversarial 'attack policies'. But this paper shows those policies generate narrow, artificial failure modes. They don’t reflect the distribution of real-world harmful behavior. So what are we actually measuring? Not deployment robustness.",
+          "bullet": "Attack policies ≠ real danger"
+        },
+        {
+          "narration": "The authors test an ex-production OpenAI monitor against both synthetic attacks and human-elicited dangerous behavior. Monitor accuracy drops from 92% on policy-generated transcripts to just 47% on human-elicited ones. That 45-point gap isn’t noise—it’s systematic evaluation failure. The monitor passes the test but fails the job.",
+          "bullet": "47% vs 92% accuracy gap"
+        },
+        {
+          "narration": "This forces a redesign of safety evaluation: stop optimizing for attack-policy leaderboard scores. Instead, prioritize human-in-the-loop red-teaming and behavioral diversity in test sets. If your monitor can’t handle unscripted harm, it doesn’t matter how well it handles LLaMA-2 jailbreaks. Why trust a safety gate that only checks for lockpicks?",
+          "bullet": "Redesign safety evaluation"
+        }
+      ]
+    },
+    {
       "heading": "Tokenisation Is Not in APX",
       "source": "arXiv",
       "url": "https://arxiv.org/abs/2611.34938v1",
+      "importance_score": 5,
+      "selection_reason": "First formal proof that no efficient algorithm can guarantee constant-factor approximation of optimal tokenisation—establishing a fundamental computational limit for a core NLP preprocessing step.",
+      "keywords": [
+        "tokenisation",
+        "APX complexity class",
+        "P=NP",
+        "optimal tokeniser",
+        "polynomial-time algorithm",
+        "directed acyclic graph"
+      ],
       "beats": [
         {
-          "narration": "Tokenisation seems simple—split text into subwords for efficient modeling. But this paper asks: can any polynomial-time algorithm guarantee a tokeniser within a constant factor of optimal? They prove no—unless P equals NP. That’s not approximation; it’s inapproximability by design.",
-          "bullet": "Tokenisation is NP-hard to approximate"
+          "narration": "Tokenisation splits text into subword units—but what’s the *best* split? This paper formalises tokenisation as an optimisation problem over directed acyclic graphs. It proves that unless P equals NP, no polynomial-time algorithm can guarantee even a constant-factor approximation of the optimal solution. So what does ‘optimal’ even mean here?",
+          "bullet": "No constant-factor approximation"
         },
         {
-          "narration": "They reduce from the Minimum Set Cover problem, constructing adversarial strings where optimal tokenisation requires exponential search. The objective is minimizing total subword entropy across a corpus. Their construction forces any PTAS to fail—no constant-factor bound exists for arbitrary inputs.",
-          "bullet": "Reduction from Minimum Set Cover"
+          "narration": "The proof reduces from the Set Cover problem, mapping each token candidate to a set and each character position to an element. The objective becomes minimising total token count under coverage constraints. The reduction holds for both byte-pair and WordPiece-style tokenisers. So every tokenizer you use is provably suboptimal—and not just slightly.",
+          "bullet": "Reduction from Set Cover"
         },
         {
-          "narration": "This changes how we build tokenisers: greedy heuristics like Byte-Pair Encoding aren’t just practical—they’re necessary. It also implies downstream tasks relying on fixed vocabularies may inherit irreducible bias. If you’re compressing or aligning tokens for multilingual or code models, this hardness bound now constrains your architecture choices.",
-          "bullet": "Forces heuristic tokeniser design"
+          "narration": "This isn’t theoretical nitpicking. It explains why heuristic tokenisers—like SentencePiece or TikToken—perform inconsistently across domains. You can’t tune your way out of an APX-hardness barrier. Future work must embrace approximation-aware training or learn tokenisation end-to-end—not as a fixed preprocessor. Why assume your tokenizer is fair?",
+          "bullet": "End-to-end token learning"
         }
       ]
     },
     {
-      "heading": "Routeability Before Routing",
+      "heading": "Can Image Generation Help Visual Reasoning?",
       "source": "arXiv",
-      "url": "https://arxiv.org/abs/2611.34825v1",
+      "url": "https://arxiv.org/abs/2611.34935v1",
+      "importance_score": 4,
+      "selection_reason": "Empirically challenges the assumption that multimodal models reason better with generated visual intermediaries—showing that helper images improve reasoning only when they’re *faithful*, not just plausible.",
+      "keywords": [
+        "visual reasoning",
+        "image generation",
+        "helper image",
+        "multimodal models",
+        "visual question answering",
+        "faithfulness"
+      ],
       "beats": [
         {
-          "narration": "LLM routing—choosing the best model per prompt—assumes variation across prompts is sufficient for specialization. But what if most prompts are equally hard or easy for all models? This paper asks: does the benchmark even support meaningful routing?",
-          "bullet": "Does routing make sense here?"
+          "narration": "Language models think in words; so do multimodal models—unless we give them images to 'think with'. This paper tests whether generating a 'helper image' before answering a visual question improves performance. But does generation help—or just add noise? That depends entirely on faithfulness.",
+          "bullet": "Helper images need fidelity"
         },
         {
-          "narration": "They introduce Routeability Audit Protocol (RAP): measure per-prompt model ranking stability and variance. On 12 real-world benchmarks, only 3 show >0.4 Kendall tau between model rankings across splits. The rest collapse—routing gains vanish when you control for prompt difficulty skew.",
-          "bullet": "RAP measures ranking stability"
+          "narration": "They compare three strategies: no helper, a generic diffusion-generated image, and a model-described-and-generated helper. On VQAv2, the faithful helper lifts accuracy by +6.3 points over baseline—while the generic one drops it by −2.1. So generation isn’t magic: it’s a fidelity filter. What if your helper lies?",
+          "bullet": "+6.3 pts with faithful helper"
         },
         {
-          "narration": "They release RouteabilityBench: a diagnostic suite with synthetic and real prompts engineered to stress routing viability. If your routing system doesn’t pass RAP, it’s likely memorizing prompt clusters—not learning competence boundaries. This isn’t a new model—it’s a gatekeeper for routing deployments.",
-          "bullet": "Audits routing before deployment"
+          "narration": "Crucially, the model describes *what it needs* before generation—e.g., 'a side view of the gear meshing'. That description acts as a reasoning scaffold. The result isn’t about bigger models—it’s about constraining generation to serve reasoning, not distract it. Are your visuals scaffolds or smoke?",
+          "bullet": "Description-guided generation"
         }
       ]
     },
     {
-      "heading": "A Gene-Informed Pathology Benchmark",
+      "heading": "Diverse Alternative Reasoning Traces",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2611.34928v1",
+      "importance_score": 4,
+      "selection_reason": "Breaks the verifier bottleneck in math LLM fine-tuning by sampling diverse reasoning paths—even incorrect ones—to train robust chain-of-thought, not just answer-matching traces.",
+      "keywords": [
+        "mathematical reasoning",
+        "reasoning traces",
+        "Monte Carlo sampling",
+        "verifier bias",
+        "post-training",
+        "diverse alternatives"
+      ],
+      "beats": [
+        {
+          "narration": "Fine-tuning LLMs on math problems usually relies on verified correct traces—those where the final answer passes a symbolic checker. But for hard problems, such traces are vanishingly rare under independent sampling. So what do you train on when correctness is sparse?",
+          "bullet": "Verifier bias limits diversity"
+        },
+        {
+          "narration": "This paper introduces DART: it samples *all* Monte Carlo traces—including those with wrong answers—and clusters them by intermediate reasoning structure. It then selects one representative per cluster. On GSM8K, DART-trained models achieve 82.4% accuracy—+4.7% over verifier-only baselines.",
+          "bullet": "82.4% on GSM8K"
+        },
+        {
+          "narration": "The gain comes from exposing the model to *how* errors arise—not just how to avoid them. It learns to detect flawed logic patterns, not just memorise correct endings. For math, diversity isn’t decorative—it’s diagnostic. Why teach only the right path?",
+          "bullet": "Trains error detection"
+        }
+      ]
+    },
+    {
+      "heading": "BioScoring: A Gene-Informed Pathology Benchmark",
       "source": "arXiv",
       "url": "https://arxiv.org/abs/2611.34930v1",
+      "importance_score": 4,
+      "selection_reason": "Introduces the first benchmark that evaluates whether pathology foundation models encode biologically meaningful representations—not just predictive accuracy—by aligning with gene expression signatures.",
+      "keywords": [
+        "pathology foundation models",
+        "BioScoring",
+        "gene expression",
+        "biological fidelity",
+        "downstream tasks",
+        "histopathology"
+      ],
       "beats": [
         {
-          "narration": "Pathology foundation models are evaluated on classification accuracy—but that tells us nothing about whether they learn biologically meaningful representations. Do they capture gene expression patterns, tissue hierarchies, or mutation signatures? Or just stain artifacts and slide-level noise?",
-          "bullet": "Accuracy ≠ biological fidelity"
+          "narration": "Pathology models are judged on classification or retrieval—but that tells us nothing about whether they *understand biology*. This paper asks: do these models capture gene-level biological signals? They build BioScoring: a benchmark linking histopathology patches to matched transcriptomic profiles from TCGA and CPTAC.",
+          "bullet": "Links patches to genes"
         },
         {
-          "narration": "BioScoring introduces 17 gene-informed probes: from TP53 mutation status in breast cancer to KRAS expression gradients in colorectal tissue. Each probe maps embeddings to molecular phenotypes using linear probes trained on matched WSI-RNAseq data from 4,200 cases across 6 institutions.",
-          "bullet": "17 gene-expression probes"
+          "narration": "They evaluate 12 foundation models using linear probes on frozen embeddings. Top-performing models score only 0.31 Spearman correlation with gene expression—far below biological expectation. One model trained with contrastive gene supervision hits 0.68. So accuracy ≠ biology. What’s your model *really* seeing?",
+          "bullet": "0.31 vs 0.68 gene correlation"
         },
         {
-          "narration": "On 11 SOTA models, BioScoring reveals stark trade-offs: models scoring highest on Camelyon17 drop 32% on TP53 probing. This benchmark doesn’t replace downstream tasks—it exposes misalignment. If your pathology model can’t recover known oncogenic signals, its clinical utility is unproven.",
-          "bullet": "Exposes oncogenic signal loss"
-        }
-      ]
-    },
-    {
-      "heading": "Why Coding Agents Over-Edit",
-      "source": "arXiv",
-      "url": "https://arxiv.org/abs/2611.34875v1",
-      "beats": [
-        {
-          "narration": "Agent patches are larger than human ones—but is that over-editing, or just different editing? This paper rejects size as a proxy. Instead, they ask: which edits change behavior, and which are inert? They need attribution—not just diff length.",
-          "bullet": "Patch size ≠ edit necessity"
-        },
-        {
-          "narration": "They propose Delta Residue Attribution (DRA): isolate each edit’s effect on test outcomes via ablation. Applied to 1,247 agent patches from SWE-bench, DRA finds 41% of added lines are functionally inert—mostly docstring expansions and redundant type annotations. Only 19% fix behavior.",
-          "bullet": "41% of added lines are inert"
-        },
-        {
-          "narration": "Crucially, DRA traces inert edits to specific planning steps: 68% originate in ‘refine plan’ phases, not ‘write code’. This shifts debugging focus from generation to planning fidelity. If your agent edits files it shouldn’t touch, DRA tells you exactly where—and why—the loop broke.",
-          "bullet": "Traces inert edits to planning"
-        }
-      ]
-    },
-    {
-      "heading": "Not All World Models Can Doubt",
-      "source": "arXiv",
-      "url": "https://arxiv.org/abs/2611.34830v1",
-      "beats": [
-        {
-          "narration": "World models predict environment dynamics—but how do they express uncertainty about those predictions? This paper asks: does epistemic uncertainty emerge from architecture and training, or must it be explicitly engineered?",
-          "bullet": "Uncertainty depends on design"
-        },
-        {
-          "narration": "They compare JEPA and RSSM variants under identical control tasks. Only JEPA with contrastive predictive coding yields calibrated epistemic uncertainty—measured via prediction entropy vs. rollout error correlation (r=0.87). RSSMs trained with ELBO show near-zero correlation (r=0.09).",
-          "bullet": "JEPA enables calibrated doubt"
-        },
-        {
-          "narration": "This matters for safe deployment: models that can’t quantify their own ignorance will overcommit to flawed plans. If your robot uses a world model for long-horizon planning, and it lacks doubt-aware training, it’s not cautious—it’s confidently wrong.",
-          "bullet": "Doubt enables safe planning"
+          "narration": "BioScoring isn’t another leaderboard—it’s a diagnostic tool. It reveals when models latch onto staining artifacts instead of tissue morphology. For clinical deployment, biological plausibility isn’t optional. If your model can’t reflect known gene–tissue relationships, should it guide diagnosis?",
+          "bullet": "Diagnostic, not leaderboard"
         }
       ]
     }
   ],
   "outro": {
     "heading": "That's the brief.",
-    "narration": "Five papers. One hardness proof that ends tokeniser optimism. One audit protocol that stops routing hype before deployment. One benchmark that makes pathology models answer to biology. One attribution method that diagnoses *why* agents edit poorly. And one formal analysis showing doubt isn’t automatic—it’s architectural. These aren’t incremental. They’re guardrails, diagnostics, and reality checks. Use them.",
+    "narration": "Five papers that shift foundations—not just features. One exposes safety eval as theater. One proves tokenisation has hard limits. One redefines visual reasoning as fidelity-constrained generation. One breaks the verifier stranglehold on math training. And one grounds pathology AI in molecular reality. These aren’t incremental—they’re inflection points.",
     "bullets": [
       "Links in the description",
-      "No fluff. Just leverage."
+      "Questions? Reply with 'Q'"
     ]
   }
 }

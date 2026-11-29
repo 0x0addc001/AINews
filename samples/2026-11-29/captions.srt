@@ -1,231 +1,283 @@
 1
-00:00:00,100 --> 00:00:00,991
+00:00:00,100 --> 00:00:00,951
 Good morning.
 
 2
-00:00:00,941 --> 00:00:06,762
-Today’s briefing cuts through the noise: five papers that shift foundations, not just benchmarks or tweaks.
+00:00:00,901 --> 00:00:19,662
+Today’s brief cuts across four urgent frontiers: how we evaluate AI safety monitors, whether tokenisation is fundamentally inapproximable, what visual reasoning really requires, how mathematical reasoning traces can be diversified beyond verifier bias, and why biological fidelity, not just task accuracy, matters for pathology models.
 
 3
-00:00:06,762 --> 00:00:23,684
-We’ll see a hardness proof that redefines tokenization limits, a new way to audit LLM routing viability, a benchmark that forces pathology models to reveal biology, not just accuracy, a method that exposes why coding agents over-edit, and a formal result on how world models encode doubt.
-
-4
-00:00:23,684 --> 00:00:24,656
+00:00:19,662 --> 00:00:20,592
 No fluff.
 
-5
-00:00:24,656 --> 00:00:25,709
+4
+00:00:20,592 --> 00:00:21,598
 Just leverage.
 
+5
+00:00:22,200 --> 00:00:30,596
+AI safety monitors, classifiers that flag dangerous agent outputs, are routinely evaluated using transcripts from adversarial 'attack policies'.
+
 6
-00:00:26,300 --> 00:00:30,663
-Tokenisation seems simple, split text into subwords for efficient modeling.
+00:00:30,546 --> 00:00:34,705
+But this paper shows those policies generate narrow, artificial failure modes.
 
 7
-00:00:30,613 --> 00:00:36,863
-But this paper asks: can any polynomial-time algorithm guarantee a tokeniser within a constant factor of optimal?
+00:00:34,705 --> 00:00:38,034
+They don’t reflect the distribution of real-world harmful behavior.
 
 8
-00:00:36,863 --> 00:00:39,398
-They prove no, unless P equals NP.
+00:00:38,034 --> 00:00:39,716
+So what are we actually measuring?
 
 9
-00:00:39,398 --> 00:00:42,870
-That’s not approximation; it’s inapproximability by design.
+00:00:39,716 --> 00:00:41,386
+Not deployment robustness.
 
 10
-00:00:43,480 --> 00:00:50,713
-They reduce from the Minimum Set Cover problem, constructing adversarial strings where optimal tokenisation requires exponential search.
+00:00:41,996 --> 00:00:48,268
+The authors test an ex-production OpenAI monitor against both synthetic attacks and human-elicited dangerous behavior.
 
 11
-00:00:50,663 --> 00:00:54,680
-The objective is minimizing total subword entropy across a corpus.
+00:00:48,218 --> 00:00:54,799
+Monitor accuracy drops from 92% on policy-generated transcripts to just 47% on human-elicited ones.
 
 12
-00:00:54,680 --> 00:01:00,073
-Their construction forces any PTAS to fail, no constant-factor bound exists for arbitrary inputs.
+00:00:54,799 --> 00:00:59,058
+That 45-point gap isn’t noise, it’s systematic evaluation failure.
 
 13
-00:01:00,680 --> 00:01:07,184
-This changes how we build tokenisers: greedy heuristics like Byte-Pair Encoding aren’t just practical, they’re necessary.
+00:00:59,058 --> 00:01:01,691
+The monitor passes the test but fails the job.
 
 14
-00:01:07,134 --> 00:01:12,724
-It also implies downstream tasks relying on fixed vocabularies may inherit irreducible bias.
+00:01:02,296 --> 00:01:07,970
+This forces a redesign of safety evaluation: stop optimizing for attack-policy leaderboard scores.
 
 15
-00:01:12,724 --> 00:01:19,542
-If you’re compressing or aligning tokens for multilingual or code models, this hardness bound now constrains your architecture choices.
+00:01:07,920 --> 00:01:12,732
+Instead, prioritize human-in-the-loop red-teaming and behavioral diversity in test sets.
 
 16
-00:01:20,140 --> 00:01:26,505
-LLM routing, choosing the best model per prompt, assumes variation across prompts is sufficient for specialization.
+00:01:12,732 --> 00:01:17,865
+If your monitor can’t handle unscripted harm, it doesn’t matter how well it handles LLaMA-2 jailbreaks.
 
 17
-00:01:26,455 --> 00:01:30,008
-But what if most prompts are equally hard or easy for all models?
+00:01:17,865 --> 00:01:20,575
+Why trust a safety gate that only checks for lockpicks?
 
 18
-00:01:30,008 --> 00:01:33,689
-This paper asks: does the benchmark even support meaningful routing?
+00:01:21,163 --> 00:01:24,924
+Tokenisation splits text into subword units, but what’s the best split?
 
 19
-00:01:34,296 --> 00:01:39,932
-They introduce Routeability Audit Protocol (RAP): measure per-prompt model ranking stability and variance.
+00:01:24,874 --> 00:01:30,084
+This paper formalises tokenisation as an optimisation problem over directed acyclic graphs.
 
 20
-00:01:39,882 --> 00:01:46,803
-On 12 real-world benchmarks, only 3 show >0.4 Kendall tau between model rankings across splits.
+00:01:30,084 --> 00:01:37,495
+It proves that unless P equals NP, no polynomial-time algorithm can guarantee even a constant-factor approximation of the optimal solution.
 
 21
-00:01:46,803 --> 00:01:50,935
-The rest collapse, routing gains vanish when you control for prompt difficulty skew.
+00:01:37,495 --> 00:01:39,309
+So what does ‘optimal’ even mean here?
 
 22
-00:01:51,529 --> 00:01:58,288
-They release RouteabilityBench: a diagnostic suite with synthetic and real prompts engineered to stress routing viability.
+00:01:39,927 --> 00:01:46,154
+The proof reduces from the Set Cover problem, mapping each token candidate to a set and each character position to an element.
 
 23
-00:01:58,238 --> 00:02:04,256
-If your routing system doesn’t pass RAP, it’s likely memorizing prompt clusters, not learning competence boundaries.
+00:01:46,104 --> 00:01:50,120
+The objective becomes minimising total token count under coverage constraints.
 
 24
-00:02:04,256 --> 00:02:07,728
-This isn’t a new model, it’s a gatekeeper for routing deployments.
+00:01:50,120 --> 00:01:53,792
+The reduction holds for both byte-pair and WordPiece-style tokenisers.
 
 25
-00:02:08,325 --> 00:02:17,005
-Pathology foundation models are evaluated on classification accuracy, but that tells us nothing about whether they learn biologically meaningful representations.
+00:01:53,792 --> 00:01:57,675
+So every tokenizer you use is provably suboptimal, and not just slightly.
 
 26
-00:02:16,955 --> 00:02:21,712
-Do they capture gene expression patterns, tissue hierarchies, or mutation signatures?
+00:01:58,283 --> 00:02:00,063
+This isn’t theoretical nitpicking.
 
 27
-00:02:21,712 --> 00:02:24,247
-Or just stain artifacts and slide-level noise?
+00:02:00,013 --> 00:02:06,009
+It explains why heuristic tokenisers, like SentencePiece or TikToken, perform inconsistently across domains.
 
 28
-00:02:24,857 --> 00:02:34,463
-BioScoring introduces 17 gene-informed probes: from TP53 mutation status in breast cancer to KRAS expression gradients in colorectal tissue.
+00:02:06,009 --> 00:02:08,797
+You can’t tune your way out of an APX-hardness barrier.
 
 29
-00:02:34,413 --> 00:02:43,915
-Each probe maps embeddings to molecular phenotypes using linear probes trained on matched WSI-RNAseq data from 4,200 cases across 6 institutions.
+00:02:08,797 --> 00:02:15,002
+Future work must embrace approximation-aware training or learn tokenisation end-to-end, not as a fixed preprocessor.
 
 30
-00:02:44,524 --> 00:02:53,945
-On 11 SOTA models, BioScoring reveals stark trade-offs: models scoring highest on Camelyon17 drop 32% on TP53 probing.
+00:02:15,002 --> 00:02:16,872
+Why assume your tokenizer is fair?
 
 31
-00:02:53,895 --> 00:02:58,189
-This benchmark doesn’t replace downstream tasks, it exposes misalignment.
+00:02:17,479 --> 00:02:22,667
+Language models think in words; so do multimodal models, unless we give them images to 'think with'.
 
 32
-00:02:58,189 --> 00:03:03,524
-If your pathology model can’t recover known oncogenic signals, its clinical utility is unproven.
+00:02:22,617 --> 00:02:27,838
+This paper tests whether generating a 'helper image' before answering a visual question improves performance.
 
 33
-00:03:04,124 --> 00:03:08,950
-Agent patches are larger than human ones, but is that over-editing, or just different editing?
+00:02:27,838 --> 00:02:30,316
+But does generation help, or just add noise?
 
 34
-00:03:08,900 --> 00:03:11,226
-This paper rejects size as a proxy.
+00:02:30,316 --> 00:02:32,462
+That depends entirely on faithfulness.
 
 35
-00:03:11,226 --> 00:03:15,578
-Instead, they ask: which edits change behavior, and which are inert?
+00:02:33,075 --> 00:02:39,435
+They compare three strategies: no helper, a generic diffusion-generated image, and a model-described-and-generated helper.
 
 36
-00:03:15,578 --> 00:03:18,078
-They need attribution, not just diff length.
+00:02:39,385 --> 00:02:47,239
+On VQAv2, the faithful helper lifts accuracy by +6.3 points over baseline, while the generic one drops it by −2.1.
 
 37
-00:03:18,688 --> 00:03:24,613
-They propose Delta Residue Attribution (DRA): isolate each edit’s effect on test outcomes via ablation.
+00:02:47,239 --> 00:02:50,171
+So generation isn’t magic: it’s a fidelity filter.
 
 38
-00:03:24,563 --> 00:03:36,091
-Applied to 1,247 agent patches from SWE-bench, DRA finds 41% of added lines are functionally inert, mostly docstring expansions and redundant type annotations.
+00:02:50,171 --> 00:02:51,520
+What if your helper lies?
 
 39
-00:03:36,091 --> 00:03:38,290
-Only 19% fix behavior.
+00:02:52,108 --> 00:02:57,473
+Crucially, the model describes what it needs before generation, e.g., 'a side view of the gear meshing'.
 
 40
-00:03:38,888 --> 00:03:46,989
-Crucially, DRA traces inert edits to specific planning steps: 68% originate in ‘refine plan’ phases, not ‘write code’.
+00:02:57,423 --> 00:02:59,779
+That description acts as a reasoning scaffold.
 
 41
-00:03:46,939 --> 00:03:50,342
-This shifts debugging focus from generation to planning fidelity.
+00:02:59,779 --> 00:03:05,055
+The result isn’t about bigger models, it’s about constraining generation to serve reasoning, not distract it.
 
 42
-00:03:50,342 --> 00:03:55,956
-If your agent edits files it shouldn’t touch, DRA tells you exactly where, and why, the loop broke.
+00:03:05,055 --> 00:03:07,002
+Are your visuals scaffolds or smoke?
 
 43
-00:03:56,555 --> 00:04:02,122
-World models predict environment dynamics, but how do they express uncertainty about those predictions?
+00:03:07,608 --> 00:03:14,742
+Fine-tuning LLMs on math problems usually relies on verified correct traces, those where the final answer passes a symbolic checker.
 
 44
-00:04:02,072 --> 00:04:08,761
-This paper asks: does epistemic uncertainty emerge from architecture and training, or must it be explicitly engineered?
+00:03:14,692 --> 00:03:18,808
+But for hard problems, such traces are vanishingly rare under independent sampling.
 
 45
-00:04:09,355 --> 00:04:13,394
-They compare JEPA and RSSM variants under identical control tasks.
+00:03:18,808 --> 00:03:21,175
+So what do you train on when correctness is sparse?
 
 46
-00:04:13,344 --> 00:04:23,517
-Only JEPA with contrastive predictive coding yields calibrated epistemic uncertainty, measured via prediction entropy vs. rollout error correlation (r=0.87).
+00:03:21,788 --> 00:03:29,852
+This paper introduces DART: it samples all Monte Carlo traces, including those with wrong answers, and clusters them by intermediate reasoning structure.
 
 47
-00:04:23,517 --> 00:04:28,842
-RSSMs trained with ELBO show near-zero correlation (r=0.09).
+00:03:29,802 --> 00:03:32,136
+It then selects one representative per cluster.
 
 48
-00:04:29,463 --> 00:04:35,597
-This matters for safe deployment: models that can’t quantify their own ignorance will overcommit to flawed plans.
+00:03:32,136 --> 00:03:40,266
+On GSM8K, DART-trained models achieve 82.4% accuracy, +4.7% over verifier-only baselines.
 
 49
-00:04:35,547 --> 00:04:42,757
-If your robot uses a world model for long-horizon planning, and it lacks doubt-aware training, it’s not cautious, it’s confidently wrong.
+00:03:40,855 --> 00:03:45,202
+The gain comes from exposing the model to how errors arise, not just how to avoid them.
 
 50
-00:04:43,379 --> 00:04:44,629
-Five papers.
+00:03:45,152 --> 00:03:49,278
+It learns to detect flawed logic patterns, not just memorise correct endings.
 
 51
-00:04:44,579 --> 00:04:47,460
-One hardness proof that ends tokeniser optimism.
+00:03:49,278 --> 00:03:52,608
+For math, diversity isn’t decorative, it’s diagnostic.
 
 52
-00:04:47,460 --> 00:04:50,759
-One audit protocol that stops routing hype before deployment.
+00:03:52,608 --> 00:03:54,201
+Why teach only the right path?
 
 53
-00:04:50,759 --> 00:04:54,301
-One benchmark that makes pathology models answer to biology.
+00:03:54,819 --> 00:04:01,069
+Pathology models are judged on classification or retrieval, but that tells us nothing about whether they understand biology.
 
 54
-00:04:54,301 --> 00:04:57,808
-One attribution method that diagnoses why agents edit poorly.
+00:04:01,019 --> 00:04:05,233
+This paper asks: do these models capture gene-level biological signals?
 
 55
-00:04:57,808 --> 00:05:01,812
-And one formal analysis showing doubt isn’t automatic, it’s architectural.
+00:04:05,233 --> 00:04:12,634
+They build BioScoring: a benchmark linking histopathology patches to matched transcriptomic profiles from TCGA and CPTAC.
 
 56
-00:05:01,812 --> 00:05:03,166
-These aren’t incremental.
+00:04:13,247 --> 00:04:17,505
+They evaluate 12 foundation models using linear probes on frozen embeddings.
 
 57
-00:05:03,166 --> 00:05:06,523
-They’re guardrails, diagnostics, and reality checks.
+00:04:17,455 --> 00:04:24,480
+Top-performing models score only 0.31 Spearman correlation with gene expression, far below biological expectation.
 
 58
-00:05:06,523 --> 00:05:07,333
-Use them.
+00:04:24,480 --> 00:04:28,573
+One model trained with contrastive gene supervision hits 0.68.
+
+59
+00:04:28,573 --> 00:04:30,962
+So accuracy ≠ biology.
+
+60
+00:04:30,962 --> 00:04:32,477
+What’s your model really seeing?
+
+61
+00:04:33,080 --> 00:04:36,553
+BioScoring isn’t another leaderboard, it’s a diagnostic tool.
+
+62
+00:04:36,503 --> 00:04:40,839
+It reveals when models latch onto staining artifacts instead of tissue morphology.
+
+63
+00:04:40,839 --> 00:04:44,611
+For clinical deployment, biological plausibility isn’t optional.
+
+64
+00:04:44,611 --> 00:04:49,213
+If your model can’t reflect known gene–tissue relationships, should it guide diagnosis?
+
+65
+00:04:49,828 --> 00:04:52,903
+Five papers that shift foundations, not just features.
+
+66
+00:04:52,853 --> 00:04:55,176
+One exposes safety eval as theater.
+
+67
+00:04:55,176 --> 00:04:57,454
+One proves tokenisation has hard limits.
+
+68
+00:04:57,454 --> 00:05:00,961
+One redefines visual reasoning as fidelity-constrained generation.
+
+69
+00:05:00,961 --> 00:05:03,793
+One breaks the verifier stranglehold on math training.
+
+70
+00:05:03,793 --> 00:05:06,813
+And one grounds pathology AI in molecular reality.
+
+71
+00:05:06,813 --> 00:05:09,313
+These aren’t incremental, they’re inflection points.

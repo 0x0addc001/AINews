@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Attack Policy Selection Misleads Monitors",
+    "url": "https://arxiv.org/abs/2611.34934v1",
+    "score": 5,
+    "reason": "Exposes a critical validity flaw in real-world AI safety evaluation: attack policies used to test monitors are poor proxies for actual dangerous behavior, and this mismatch invalidates standard benchmarking."
+  },
+  {
+    "title": "Tokenisation Is Not in APX",
+    "url": "https://arxiv.org/abs/2611.34938v1",
+    "score": 5,
+    "reason": "First formal proof that no efficient algorithm can guarantee constant-factor approximation of optimal tokenisation—establishing a fundamental computational limit for a core NLP preprocessing step."
+  },
+  {
+    "title": "Can Image Generation Help Visual Reasoning?",
+    "url": "https://arxiv.org/abs/2611.34935v1",
+    "score": 4,
+    "reason": "Empirically challenges the assumption that multimodal models reason better with generated visual intermediaries—showing that helper images improve reasoning only when they’re *faithful*, not just plausible."
+  },
+  {
+    "title": "Diverse Alternative Reasoning Traces",
+    "url": "https://arxiv.org/abs/2611.34928v1",
+    "score": 4,
+    "reason": "Breaks the verifier bottleneck in math LLM fine-tuning by sampling diverse reasoning paths—even incorrect ones—to train robust chain-of-thought, not just answer-matching traces."
+  },
+  {
+    "title": "BioScoring: A Gene-Informed Pathology Benchmark",
+    "url": "https://arxiv.org/abs/2611.34930v1",
+    "score": 4,
+    "reason": "Introduces the first benchmark that evaluates whether pathology foundation models encode biologically meaningful representations—not just predictive accuracy—by aligning with gene expression signatures."
+  }
+]
