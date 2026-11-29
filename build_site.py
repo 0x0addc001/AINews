@@ -243,9 +243,8 @@ def page(episode: dict, episodes: list[dict], *, prefix: str) -> str:
 <header class="nav">
   <div class="brand-group">
     <a class="brand" href="{prefix}index.html"><span class="brand-mark">✦</span> AINews</a>
-    <button class="subscribe-open following-count" type="button" aria-haspopup="dialog">3 following</button>
   </div>
-  <nav><a href="{prefix}index.html#archive">Archive</a><a href="{REPO_URL}">GitHub</a></nav>
+  <nav><button class="subscribe-open following-count" type="button" aria-haspopup="dialog">3 following</button><a href="{prefix}index.html#archive">Archive</a><a href="{REPO_URL}">GitHub</a></nav>
 </header>
 <main>
   <section class="hero">

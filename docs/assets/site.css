@@ -285,3 +285,13 @@ footer { max-width: 1180px; margin: 0 auto; padding: 26px 28px 60px; border-top:
   padding: 0; color: var(--muted); font-size: 13px; font-weight: 500;
 }
 .subscribe-open.following-count:hover { color: var(--blue); text-decoration: underline; }
+
+/* Larger brand mark; following matches nav links */
+.brand-mark { font-size: 31px; margin-right: 8px; vertical-align: -2px; }
+.nav nav { gap: 22px; }
+.subscribe-open.following-count,
+.subscribe-open.following-count:hover {
+  font-size: 14px; line-height: 1.55; font-weight: 400;
+  color: var(--muted); margin: 0; padding: 0; background: transparent; border: 0;
+}
+.subscribe-open.following-count:hover { color: var(--blue); text-decoration: underline; }
