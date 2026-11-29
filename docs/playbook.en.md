@@ -9,7 +9,7 @@ Every day at 06:00, fetch AI news and produce a five-minute English whiteboard b
 3. **Narrate**: Edge TTS `en-US-AndrewNeural` male voice; one audio/SRT per beat so the whiteboard and narration stay in lockstep.
 4. **Whiteboard**: render 1920×1080 slides with Chrome headless: a five-paper agenda, `Authors:`, `Institutions:`, `Abstract:`, `Keywords:` and `Link:` in the same blue handwritten style, a method/experiment figure from the paper; the closing slide lists references.
 5. **Compose**: concatenate the sections with FFmpeg, burn the bottom captions, and emit a 1080p MP4 plus `captions.srt`, `description.txt` and `sources.json`.
-6. **Publish**: local-only by default under `episodes/`; YouTube upload is opt-in.
+6. **Publish**: the daily runner attempts YouTube upload and appends to the `AI Morning Brief` playlist; without OAuth it keeps the episode local.
 
 ## Run
 
@@ -33,6 +33,8 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.ainews.daily.plist
 Log: `~/Library/Logs/ainews-daily.log`.
 
 ## YouTube
+
+Uploads and the playlist default to unlisted. The `AI Morning Brief` playlist is created on first upload and reused afterwards.
 
 One-time OAuth:
 

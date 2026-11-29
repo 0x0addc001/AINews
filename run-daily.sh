@@ -6,6 +6,8 @@ DATE="$(date +%F)"
 OUT="$REPO/episodes/$DATE"
 LOG="$HOME/Library/Logs/ainews-daily.log"
 UV="$HOME/.local/bin/uv"
+# Set to 1 once the YouTube OAuth token exists; missing credentials fail closed.
+export DAILY_NEWS_UPLOAD="${DAILY_NEWS_UPLOAD:-1}"
 
 export PATH="$HOME/.local/bin:$HOME/homebrew/bin:/Applications/Google Chrome.app/Contents/MacOS:$PATH"
 mkdir -p "$OUT" "$(dirname "$LOG")"

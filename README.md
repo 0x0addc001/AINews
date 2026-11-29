@@ -87,15 +87,32 @@ Useful flags: `--stories 5`, `--target-seconds 300`, `--skip-video`,
 
 ## YouTube
 
-Off by default. To enable it, create a Desktop-app OAuth client with YouTube
-Data API v3, place it at `~/.config/videoagent/youtube-client.json`, run
+The daily runner sets `DAILY_NEWS_UPLOAD=1`, so it uploads and adds the episode
+to the **AI Morning Brief** playlist after rendering. If OAuth credentials are
+missing, it logs a warning and keeps the local episode; rendering never fails
+because of YouTube.
+
+One-time setup:
+
+1. Google Cloud Console → enable **YouTube Data API v3**.
+2. OAuth consent screen → External → add your Google account as a test user.
+3. Create an OAuth client ID of type **Desktop app**.
+4. Save the JSON and authorize:
 
 ```bash
-uv run --with google-api-python-client --with google-auth-oauthlib \
-  python upload_youtube.py --auth-only
+mkdir -p ~/.config/videoagent
+mv ~/Downloads/client_secret_*.json ~/.config/videoagent/youtube-client.json
+uv run --with google-api-python-client --with google-auth-oauthlib   python upload_youtube.py --auth-only
 ```
 
-then set `DAILY_NEWS_UPLOAD=1`. Uploads are unlisted by default.
+Open the printed URL. The token is stored at
+`~/.config/videoagent/youtube-token.json` (mode 600), outside the repository.
+The token needs both `youtube.upload` and `youtube` scopes; re-run the command
+after changing scopes.
+
+The playlist title is `AI Morning Brief`; it is created on first upload and
+reused afterwards. Uploads and the playlist default to **unlisted**. Override
+with `--playlist`, `--playlist-privacy` or the episode `--privacy` flag.
 
 ## Requirements
 

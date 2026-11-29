@@ -808,7 +808,7 @@ def upload_youtube(video: Path, title: str, description: str, privacy: str) -> s
         "uv", "run", "--with", "google-api-python-client", "--with", "google-auth-oauthlib",
         "python", str(PROJECT_ROOT / "upload_youtube.py"),
         "--file", str(video), "--title", title[:100], "--description", description[:5000],
-        "--privacy", privacy,
+        "--privacy", privacy, "--playlist", "AI Morning Brief", "--playlist-privacy", privacy,
     ]
     result = subprocess.run(command, cwd=PROJECT_ROOT, text=True, capture_output=True)
     print(result.stdout[-1000:])
