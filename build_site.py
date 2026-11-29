@@ -191,7 +191,7 @@ def cards_html(episode: dict) -> str:
     <p class="abstract">{html.escape(story.get("abstract", "")[:520])}</p>
     <div class="keywords">{keywords}</div>
     <div class="paper-actions">
-      <button class="ask-ai" type="button" data-paper="{html.escape(story.get("paper_id", ""))}" data-title="{html.escape(story["heading"])}">Ask AI</button>
+      <button class="ask-ai" type="button" data-paper="{html.escape(story.get("paper_id", ""))}" data-title="{html.escape(story["heading"])}"><span class="ai-spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><defs><linearGradient id="aiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#4facff"/><stop offset="1" stop-color="#8f6bff"/></linearGradient></defs><path fill="url(#aiGrad)" d="M12 1.8l2.35 7.85L22.2 12l-7.85 2.35L12 22.2l-2.35-7.85L1.8 12l7.85-2.35z"/></svg></span><span>Ask AI</span></button>
       <a class="paper-link" href="{html.escape(story.get("url", ""))}">Read on arXiv →</a>
     </div>
   </div>
@@ -241,8 +241,11 @@ def page(episode: dict, episodes: list[dict], *, prefix: str) -> str:
 </head>
 <body data-prefix="{prefix}">
 <header class="nav">
-  <a class="brand" href="{prefix}index.html"><span class="play">▶</span> AINews</a>
-  <nav><a href="{prefix}index.html#archive">Archive</a><button class="subscribe-open" type="button" aria-haspopup="dialog"><span class="sub-icon">✦</span> Subscribe</button><a href="{REPO_URL}">GitHub</a></nav>
+  <div class="brand-group">
+    <a class="brand" href="{prefix}index.html"><span class="play">▶</span> AINews</a>
+    <button class="subscribe-open" type="button" aria-haspopup="dialog"><span class="sub-icon">✦</span> Subscribe</button>
+  </div>
+  <nav><a href="{prefix}index.html#archive">Archive</a><a href="{REPO_URL}">GitHub</a></nav>
 </header>
 <main>
   <section class="hero">
@@ -280,9 +283,14 @@ def page(episode: dict, episodes: list[dict], *, prefix: str) -> str:
 </aside>
 <div class="subscribe-modal" id="subscribe-modal" aria-hidden="true">
   <div class="subscribe-card" role="dialog" aria-modal="true" aria-labelledby="subscribe-title">
-    <button class="modal-close" id="subscribe-close" type="button" aria-label="Close">×</button>
-    <p class="eyebrow">YOUR MORNING BRIEF</p>
-    <h2 id="subscribe-title">Follow arXiv topics</h2>
+    <div class="subscribe-head">
+      <div class="subscribe-symbol">✦</div>
+      <div class="subscribe-heading">
+        <p class="eyebrow">YOUR MORNING BRIEF</p>
+        <h2 id="subscribe-title">Follow arXiv topics</h2>
+      </div>
+      <button class="modal-close" id="subscribe-close" type="button" aria-label="Close">×</button>
+    </div>
     <p class="subscribe-copy">Pick the topics you care about. Your choice is saved in this browser, and the RSS feed carries every new episode.</p>
     <div class="topic-grid" id="topic-grid"></div>
     <div class="rss-card">
@@ -293,9 +301,12 @@ def page(episode: dict, episodes: list[dict], *, prefix: str) -> str:
         <div class="rss-url-row"><code id="rss-url"></code><button class="copy-rss" id="copy-rss" type="button">Copy</button></div>
       </div>
     </div>
-    <div class="subscribe-actions">
-      <button class="subscribe-cancel" id="subscribe-cancel" type="button">Cancel</button>
-      <button class="subscribe-save" id="subscribe-save" type="button">Save preferences</button>
+    <div class="subscribe-foot">
+      <span class="saved-note">Saved locally in this browser</span>
+      <div class="subscribe-actions">
+        <button class="subscribe-cancel" id="subscribe-cancel" type="button">Cancel</button>
+        <button class="subscribe-save" id="subscribe-save" type="button">Save preferences</button>
+      </div>
     </div>
   </div>
 </div>
