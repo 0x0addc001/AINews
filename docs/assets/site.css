@@ -256,3 +256,11 @@ footer { max-width: 1180px; margin: 0 auto; padding: 26px 28px 60px; border-top:
   .subscribe-foot { align-items: flex-start; flex-direction: column; }
   .subscribe-actions { width: 100%; justify-content: flex-end; }
 }
+
+/* arXiv topic explanations */
+.topic { align-items: flex-start; gap: 10px; }
+.topic input { margin-top: 3px; flex: 0 0 auto; }
+.topic-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.topic-text strong { font-size: 12.5px; color: var(--blue); letter-spacing: .01em; }
+.topic-name { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+.topic-desc { font-size: 11px; color: var(--muted); line-height: 1.35; }

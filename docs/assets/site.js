@@ -1,6 +1,14 @@
 (() => {
   const prefix = document.body.dataset.prefix || "";
-  const TOPICS = ["cs.AI", "cs.LG", "cs.CL", "cs.CV", "cs.RO", "cs.NE", "stat.ML"];
+  const TOPICS = [
+    { code: "cs.AI", name: "Artificial Intelligence", desc: "agents, reasoning, planning" },
+    { code: "cs.LG", name: "Machine Learning", desc: "models, training, optimization" },
+    { code: "cs.CL", name: "Computation & Language", desc: "NLP, LLMs, speech" },
+    { code: "cs.CV", name: "Computer Vision", desc: "images, video, perception" },
+    { code: "cs.RO", name: "Robotics", desc: "control, manipulation, embodied AI" },
+    { code: "cs.NE", name: "Neural & Evolutionary Computing", desc: "neuroevolution, optimization" },
+    { code: "stat.ML", name: "Machine Learning (Statistics)", desc: "statistical learning theory" },
+  ];
   const STORAGE_KEY = "ainews.topics";
 
   const readTopics = () => {
@@ -33,16 +41,25 @@
       label.className = "topic";
       const input = document.createElement("input");
       input.type = "checkbox";
-      input.value = topic;
-      input.checked = selectedTopics.has(topic);
+      input.value = topic.code;
+      input.checked = selectedTopics.has(topic.code);
       input.addEventListener("change", () => {
-        if (input.checked) selectedTopics.add(topic);
-        else selectedTopics.delete(topic);
+        if (input.checked) selectedTopics.add(topic.code);
+        else selectedTopics.delete(topic.code);
         updateSubscribeLabel();
       });
-      const span = document.createElement("span");
-      span.textContent = topic;
-      label.append(input, span);
+      const text = document.createElement("span");
+      text.className = "topic-text";
+      const code = document.createElement("strong");
+      code.textContent = topic.code;
+      const name = document.createElement("span");
+      name.className = "topic-name";
+      name.textContent = topic.name;
+      const desc = document.createElement("span");
+      desc.className = "topic-desc";
+      desc.textContent = topic.desc;
+      text.append(code, name, desc);
+      label.append(input, text);
       topicGrid.append(label);
     }
   };
