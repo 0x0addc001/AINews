@@ -34,7 +34,7 @@ Log: `~/Library/Logs/ainews-daily.log`.
 
 ## YouTube
 
-Uploads and the playlist default to unlisted. The `AI Morning Brief` playlist is created on first upload and reused afterwards.
+Uploads and the playlist default to public. The `AI Morning Brief` playlist is created on first upload and reused afterwards.
 
 One-time OAuth:
 
@@ -48,7 +48,7 @@ Create a Desktop-app OAuth client in Google Cloud, enable YouTube Data API v3, p
 ## Limits
 
 - There is no host portrait in the video; it is a pure whiteboard briefing.
-- When uploads are enabled they default to unlisted; switch to public after review.
+- When uploads are enabled they default to public; switch to public after review.
 - Captions are burned into a bottom band; `captions.srt` is also kept.
 - No fixed footer on each slide; the closing slide lists all five paper titles and links.
 - Each episode costs one LLM call plus Edge TTS; no paid video model is used.

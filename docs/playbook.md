@@ -34,7 +34,7 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.ainews.daily.plist
 
 ## YouTube
 
-上传和 playlist 默认 unlisted；playlist 标题 `AI Morning Brief`，首次上传自动创建。
+上传和 playlist 默认 public；playlist 标题 `AI Morning Brief`，首次上传自动创建。
 
 需要一次性 OAuth：
 
@@ -48,7 +48,7 @@ uv run --with google-api-python-client --with google-auth-oauthlib \
 ## 限制
 
 - 画面不出现人物立绘，纯白板讲解。
-- 开启自动上传后默认 unlisted，确认后再改 public。
+- 开启自动上传后默认 public，确认后再改 public。
 - 字幕烧在底部条带；同时保留 `captions.srt`。
 - 每页不再显示固定 footer；结尾统一列 5 篇论文标题和链接。
 - 每期成本为一次 LLM 调用和 Edge TTS，不调用付费视频模型。

@@ -826,7 +826,7 @@ def main() -> None:
     parser.add_argument("--out", type=Path, default=None)
     parser.add_argument("--skip-video", action="store_true")
     parser.add_argument("--no-upload", action="store_true")
-    parser.add_argument("--privacy", default="unlisted", choices=["private", "unlisted", "public"])
+    parser.add_argument("--privacy", default="public", choices=["private", "unlisted", "public"])
     parser.add_argument("--target-seconds", type=int, default=300)
     args = parser.parse_args()
     os.environ.setdefault("DAILY_NEWS_UPLOAD", "0")

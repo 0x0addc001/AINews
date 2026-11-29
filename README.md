@@ -111,10 +111,10 @@ The token needs both `youtube.upload` and `youtube` scopes; re-run the command
 after changing scopes.
 
 The playlist title is `AI Morning Brief`; it is created on first upload and
-reused afterwards. Uploads and the playlist default to **unlisted**. Override
+reused afterwards. Uploads and the playlist default to **public**. Override
 with `--playlist`, `--playlist-privacy` or the episode `--privacy` flag.
 
-Current playlist: <https://www.youtube.com/playlist?list=PLC_eyAimgxFc>
+Current playlist: <https://www.youtube.com/playlist?list=PLPBBF7ce0J28>
 
 First published episode: <https://youtu.be/WG-kqwd2B3o>
 
