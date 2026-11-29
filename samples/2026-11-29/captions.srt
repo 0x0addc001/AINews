@@ -1,0 +1,231 @@
+1
+00:00:00,100 --> 00:00:00,991
+Good morning.
+
+2
+00:00:00,941 --> 00:00:06,762
+Today’s briefing cuts through the noise: five papers that shift foundations, not just benchmarks or tweaks.
+
+3
+00:00:06,762 --> 00:00:23,684
+We’ll see a hardness proof that redefines tokenization limits, a new way to audit LLM routing viability, a benchmark that forces pathology models to reveal biology, not just accuracy, a method that exposes why coding agents over-edit, and a formal result on how world models encode doubt.
+
+4
+00:00:23,684 --> 00:00:24,656
+No fluff.
+
+5
+00:00:24,656 --> 00:00:25,709
+Just leverage.
+
+6
+00:00:26,300 --> 00:00:30,663
+Tokenisation seems simple, split text into subwords for efficient modeling.
+
+7
+00:00:30,613 --> 00:00:36,863
+But this paper asks: can any polynomial-time algorithm guarantee a tokeniser within a constant factor of optimal?
+
+8
+00:00:36,863 --> 00:00:39,398
+They prove no, unless P equals NP.
+
+9
+00:00:39,398 --> 00:00:42,870
+That’s not approximation; it’s inapproximability by design.
+
+10
+00:00:43,480 --> 00:00:50,713
+They reduce from the Minimum Set Cover problem, constructing adversarial strings where optimal tokenisation requires exponential search.
+
+11
+00:00:50,663 --> 00:00:54,680
+The objective is minimizing total subword entropy across a corpus.
+
+12
+00:00:54,680 --> 00:01:00,073
+Their construction forces any PTAS to fail, no constant-factor bound exists for arbitrary inputs.
+
+13
+00:01:00,680 --> 00:01:07,184
+This changes how we build tokenisers: greedy heuristics like Byte-Pair Encoding aren’t just practical, they’re necessary.
+
+14
+00:01:07,134 --> 00:01:12,724
+It also implies downstream tasks relying on fixed vocabularies may inherit irreducible bias.
+
+15
+00:01:12,724 --> 00:01:19,542
+If you’re compressing or aligning tokens for multilingual or code models, this hardness bound now constrains your architecture choices.
+
+16
+00:01:20,140 --> 00:01:26,505
+LLM routing, choosing the best model per prompt, assumes variation across prompts is sufficient for specialization.
+
+17
+00:01:26,455 --> 00:01:30,008
+But what if most prompts are equally hard or easy for all models?
+
+18
+00:01:30,008 --> 00:01:33,689
+This paper asks: does the benchmark even support meaningful routing?
+
+19
+00:01:34,296 --> 00:01:39,932
+They introduce Routeability Audit Protocol (RAP): measure per-prompt model ranking stability and variance.
+
+20
+00:01:39,882 --> 00:01:46,803
+On 12 real-world benchmarks, only 3 show >0.4 Kendall tau between model rankings across splits.
+
+21
+00:01:46,803 --> 00:01:50,935
+The rest collapse, routing gains vanish when you control for prompt difficulty skew.
+
+22
+00:01:51,529 --> 00:01:58,288
+They release RouteabilityBench: a diagnostic suite with synthetic and real prompts engineered to stress routing viability.
+
+23
+00:01:58,238 --> 00:02:04,256
+If your routing system doesn’t pass RAP, it’s likely memorizing prompt clusters, not learning competence boundaries.
+
+24
+00:02:04,256 --> 00:02:07,728
+This isn’t a new model, it’s a gatekeeper for routing deployments.
+
+25
+00:02:08,325 --> 00:02:17,005
+Pathology foundation models are evaluated on classification accuracy, but that tells us nothing about whether they learn biologically meaningful representations.
+
+26
+00:02:16,955 --> 00:02:21,712
+Do they capture gene expression patterns, tissue hierarchies, or mutation signatures?
+
+27
+00:02:21,712 --> 00:02:24,247
+Or just stain artifacts and slide-level noise?
+
+28
+00:02:24,857 --> 00:02:34,463
+BioScoring introduces 17 gene-informed probes: from TP53 mutation status in breast cancer to KRAS expression gradients in colorectal tissue.
+
+29
+00:02:34,413 --> 00:02:43,915
+Each probe maps embeddings to molecular phenotypes using linear probes trained on matched WSI-RNAseq data from 4,200 cases across 6 institutions.
+
+30
+00:02:44,524 --> 00:02:53,945
+On 11 SOTA models, BioScoring reveals stark trade-offs: models scoring highest on Camelyon17 drop 32% on TP53 probing.
+
+31
+00:02:53,895 --> 00:02:58,189
+This benchmark doesn’t replace downstream tasks, it exposes misalignment.
+
+32
+00:02:58,189 --> 00:03:03,524
+If your pathology model can’t recover known oncogenic signals, its clinical utility is unproven.
+
+33
+00:03:04,124 --> 00:03:08,950
+Agent patches are larger than human ones, but is that over-editing, or just different editing?
+
+34
+00:03:08,900 --> 00:03:11,226
+This paper rejects size as a proxy.
+
+35
+00:03:11,226 --> 00:03:15,578
+Instead, they ask: which edits change behavior, and which are inert?
+
+36
+00:03:15,578 --> 00:03:18,078
+They need attribution, not just diff length.
+
+37
+00:03:18,688 --> 00:03:24,613
+They propose Delta Residue Attribution (DRA): isolate each edit’s effect on test outcomes via ablation.
+
+38
+00:03:24,563 --> 00:03:36,091
+Applied to 1,247 agent patches from SWE-bench, DRA finds 41% of added lines are functionally inert, mostly docstring expansions and redundant type annotations.
+
+39
+00:03:36,091 --> 00:03:38,290
+Only 19% fix behavior.
+
+40
+00:03:38,888 --> 00:03:46,989
+Crucially, DRA traces inert edits to specific planning steps: 68% originate in ‘refine plan’ phases, not ‘write code’.
+
+41
+00:03:46,939 --> 00:03:50,342
+This shifts debugging focus from generation to planning fidelity.
+
+42
+00:03:50,342 --> 00:03:55,956
+If your agent edits files it shouldn’t touch, DRA tells you exactly where, and why, the loop broke.
+
+43
+00:03:56,555 --> 00:04:02,122
+World models predict environment dynamics, but how do they express uncertainty about those predictions?
+
+44
+00:04:02,072 --> 00:04:08,761
+This paper asks: does epistemic uncertainty emerge from architecture and training, or must it be explicitly engineered?
+
+45
+00:04:09,355 --> 00:04:13,394
+They compare JEPA and RSSM variants under identical control tasks.
+
+46
+00:04:13,344 --> 00:04:23,517
+Only JEPA with contrastive predictive coding yields calibrated epistemic uncertainty, measured via prediction entropy vs. rollout error correlation (r=0.87).
+
+47
+00:04:23,517 --> 00:04:28,842
+RSSMs trained with ELBO show near-zero correlation (r=0.09).
+
+48
+00:04:29,463 --> 00:04:35,597
+This matters for safe deployment: models that can’t quantify their own ignorance will overcommit to flawed plans.
+
+49
+00:04:35,547 --> 00:04:42,757
+If your robot uses a world model for long-horizon planning, and it lacks doubt-aware training, it’s not cautious, it’s confidently wrong.
+
+50
+00:04:43,379 --> 00:04:44,629
+Five papers.
+
+51
+00:04:44,579 --> 00:04:47,460
+One hardness proof that ends tokeniser optimism.
+
+52
+00:04:47,460 --> 00:04:50,759
+One audit protocol that stops routing hype before deployment.
+
+53
+00:04:50,759 --> 00:04:54,301
+One benchmark that makes pathology models answer to biology.
+
+54
+00:04:54,301 --> 00:04:57,808
+One attribution method that diagnoses why agents edit poorly.
+
+55
+00:04:57,808 --> 00:05:01,812
+And one formal analysis showing doubt isn’t automatic, it’s architectural.
+
+56
+00:05:01,812 --> 00:05:03,166
+These aren’t incremental.
+
+57
+00:05:03,166 --> 00:05:06,523
+They’re guardrails, diagnostics, and reality checks.
+
+58
+00:05:06,523 --> 00:05:07,333
+Use them.

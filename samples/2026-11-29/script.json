@@ -1,0 +1,116 @@
+{
+  "episode_title": "AI Morning Brief - November 29, 2026",
+  "intro": {
+    "heading": "AI MORNING BRIEF",
+    "narration": "Good morning. Today’s briefing cuts through the noise: five papers that shift foundations—not just benchmarks or tweaks. We’ll see a hardness proof that redefines tokenization limits, a new way to audit LLM routing viability, a benchmark that forces pathology models to reveal biology—not just accuracy, a method that exposes *why* coding agents over-edit, and a formal result on how world models encode doubt. No fluff. Just leverage.",
+    "bullets": [
+      "Tokenization is provably hard",
+      "Routing needs routeability audits"
+    ]
+  },
+  "stories": [
+    {
+      "heading": "Tokenisation Is Not in APX",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2611.34938v1",
+      "beats": [
+        {
+          "narration": "Tokenisation seems simple—split text into subwords for efficient modeling. But this paper asks: can any polynomial-time algorithm guarantee a tokeniser within a constant factor of optimal? They prove no—unless P equals NP. That’s not approximation; it’s inapproximability by design.",
+          "bullet": "Tokenisation is NP-hard to approximate"
+        },
+        {
+          "narration": "They reduce from the Minimum Set Cover problem, constructing adversarial strings where optimal tokenisation requires exponential search. The objective is minimizing total subword entropy across a corpus. Their construction forces any PTAS to fail—no constant-factor bound exists for arbitrary inputs.",
+          "bullet": "Reduction from Minimum Set Cover"
+        },
+        {
+          "narration": "This changes how we build tokenisers: greedy heuristics like Byte-Pair Encoding aren’t just practical—they’re necessary. It also implies downstream tasks relying on fixed vocabularies may inherit irreducible bias. If you’re compressing or aligning tokens for multilingual or code models, this hardness bound now constrains your architecture choices.",
+          "bullet": "Forces heuristic tokeniser design"
+        }
+      ]
+    },
+    {
+      "heading": "Routeability Before Routing",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2611.34825v1",
+      "beats": [
+        {
+          "narration": "LLM routing—choosing the best model per prompt—assumes variation across prompts is sufficient for specialization. But what if most prompts are equally hard or easy for all models? This paper asks: does the benchmark even support meaningful routing?",
+          "bullet": "Does routing make sense here?"
+        },
+        {
+          "narration": "They introduce Routeability Audit Protocol (RAP): measure per-prompt model ranking stability and variance. On 12 real-world benchmarks, only 3 show >0.4 Kendall tau between model rankings across splits. The rest collapse—routing gains vanish when you control for prompt difficulty skew.",
+          "bullet": "RAP measures ranking stability"
+        },
+        {
+          "narration": "They release RouteabilityBench: a diagnostic suite with synthetic and real prompts engineered to stress routing viability. If your routing system doesn’t pass RAP, it’s likely memorizing prompt clusters—not learning competence boundaries. This isn’t a new model—it’s a gatekeeper for routing deployments.",
+          "bullet": "Audits routing before deployment"
+        }
+      ]
+    },
+    {
+      "heading": "A Gene-Informed Pathology Benchmark",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2611.34930v1",
+      "beats": [
+        {
+          "narration": "Pathology foundation models are evaluated on classification accuracy—but that tells us nothing about whether they learn biologically meaningful representations. Do they capture gene expression patterns, tissue hierarchies, or mutation signatures? Or just stain artifacts and slide-level noise?",
+          "bullet": "Accuracy ≠ biological fidelity"
+        },
+        {
+          "narration": "BioScoring introduces 17 gene-informed probes: from TP53 mutation status in breast cancer to KRAS expression gradients in colorectal tissue. Each probe maps embeddings to molecular phenotypes using linear probes trained on matched WSI-RNAseq data from 4,200 cases across 6 institutions.",
+          "bullet": "17 gene-expression probes"
+        },
+        {
+          "narration": "On 11 SOTA models, BioScoring reveals stark trade-offs: models scoring highest on Camelyon17 drop 32% on TP53 probing. This benchmark doesn’t replace downstream tasks—it exposes misalignment. If your pathology model can’t recover known oncogenic signals, its clinical utility is unproven.",
+          "bullet": "Exposes oncogenic signal loss"
+        }
+      ]
+    },
+    {
+      "heading": "Why Coding Agents Over-Edit",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2611.34875v1",
+      "beats": [
+        {
+          "narration": "Agent patches are larger than human ones—but is that over-editing, or just different editing? This paper rejects size as a proxy. Instead, they ask: which edits change behavior, and which are inert? They need attribution—not just diff length.",
+          "bullet": "Patch size ≠ edit necessity"
+        },
+        {
+          "narration": "They propose Delta Residue Attribution (DRA): isolate each edit’s effect on test outcomes via ablation. Applied to 1,247 agent patches from SWE-bench, DRA finds 41% of added lines are functionally inert—mostly docstring expansions and redundant type annotations. Only 19% fix behavior.",
+          "bullet": "41% of added lines are inert"
+        },
+        {
+          "narration": "Crucially, DRA traces inert edits to specific planning steps: 68% originate in ‘refine plan’ phases, not ‘write code’. This shifts debugging focus from generation to planning fidelity. If your agent edits files it shouldn’t touch, DRA tells you exactly where—and why—the loop broke.",
+          "bullet": "Traces inert edits to planning"
+        }
+      ]
+    },
+    {
+      "heading": "Not All World Models Can Doubt",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2611.34830v1",
+      "beats": [
+        {
+          "narration": "World models predict environment dynamics—but how do they express uncertainty about those predictions? This paper asks: does epistemic uncertainty emerge from architecture and training, or must it be explicitly engineered?",
+          "bullet": "Uncertainty depends on design"
+        },
+        {
+          "narration": "They compare JEPA and RSSM variants under identical control tasks. Only JEPA with contrastive predictive coding yields calibrated epistemic uncertainty—measured via prediction entropy vs. rollout error correlation (r=0.87). RSSMs trained with ELBO show near-zero correlation (r=0.09).",
+          "bullet": "JEPA enables calibrated doubt"
+        },
+        {
+          "narration": "This matters for safe deployment: models that can’t quantify their own ignorance will overcommit to flawed plans. If your robot uses a world model for long-horizon planning, and it lacks doubt-aware training, it’s not cautious—it’s confidently wrong.",
+          "bullet": "Doubt enables safe planning"
+        }
+      ]
+    }
+  ],
+  "outro": {
+    "heading": "That's the brief.",
+    "narration": "Five papers. One hardness proof that ends tokeniser optimism. One audit protocol that stops routing hype before deployment. One benchmark that makes pathology models answer to biology. One attribution method that diagnoses *why* agents edit poorly. And one formal analysis showing doubt isn’t automatic—it’s architectural. These aren’t incremental. They’re guardrails, diagnostics, and reality checks. Use them.",
+    "bullets": [
+      "Links in the description",
+      "No fluff. Just leverage."
+    ]
+  }
+}

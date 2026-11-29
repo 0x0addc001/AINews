@@ -1,0 +1,116 @@
+# AINews
+
+A daily five-minute arXiv briefing. At 06:00 the pipeline picks the most
+important AI papers from the last 24 hours, writes a research-style script,
+narrates it, renders a whiteboard with the paper's own method/experiment
+figure, authors, institutions and abstract, and writes a captioned MP4 plus a
+references slide.
+
+## What it produces
+
+Each episode sits under `episodes/YYYY-MM-DD/` (gitignored) and contains:
+
+- `AI-Morning-Brief-YYYY-MM-DD.mp4` — 1920×1080, about five minutes
+- `captions.srt`, `description.txt`, `sources.json`
+- `selection.json` — the five chosen papers, their 1–5 score and the reason
+- `script.json`, `candidates.json`, `work/` — intermediate assets
+
+A committed sample is in [`samples/2026-11-29/`](samples/2026-11-29/).
+
+## Pipeline
+
+1. **Fetch** arXiv `cs.AI` / `cs.LG` / `cs.CL` submissions from the last 24
+   hours. If arXiv has no new submissions (weekend/holiday), fall back to the
+   newest 24-hour submission batch and log it.
+2. **Select** five papers with the configured LLM; require a score and a
+   one-sentence selection reason for each.
+3. **Enrich** each paper from its arXiv HTML: authors, affiliations, abstract,
+   and the figure whose caption best matches method/architecture/results.
+4. **Write** three narration beats per paper, a title agenda and a References
+   closing.
+5. **Narrate** with the `en-US-AndrewNeural` voice; captions are generated per
+   beat and burned into a bottom band.
+6. **Render** a 1920×1080 whiteboard per beat with the figure, `Authors:`,
+   `Institutions:`, `Abstract:` and `Link:` labels.
+7. **Compose** the MP4 and write the episode metadata.
+
+## How importance is measured
+
+There is no single bibliometric formula. The current editor is the configured
+LLM, which reads each candidate's title and abstract and picks five papers using
+this rubric:
+
+- **Novelty** — new capability, method, benchmark or formal result, not an
+  incremental tuning paper.
+- **Evidence** — experiments, ablations, baselines or proofs that actually
+  support the claim.
+- **Breadth** — relevance beyond one narrow dataset or product.
+- **Practical impact** — changes what researchers or engineers can build.
+
+Each selected paper must return `importance_score` 1–5 and
+`selection_reason`; both are stored in `selection.json`. URLs are validated
+against the fetched candidate set, so the model cannot silently invent a link.
+
+Limitations: this is editorial judgment, not citation counts or peer review.
+Citations, code releases, author h-index and social attention are not currently
+inputs. The score is a sorting aid, not a scientific ranking.
+
+## Schedule
+
+The macOS launchd job `com.ainews.daily` runs `run-daily.sh` at **06:00 local
+time** every day.
+
+```bash
+cp com.ainews.daily.plist ~/Library/LaunchAgents/
+launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/com.ainews.daily.plist 2>/dev/null || true
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.ainews.daily.plist
+launchctl print gui/$(id -u)/com.ainews.daily | grep -E 'state|runs'
+```
+
+- Log: `~/Library/Logs/ainews-daily.log`
+- If the Mac is asleep at 06:00, launchd runs the job on the next wake.
+- If the Mac is powered off, the missed day is not backfilled.
+- The job is independent of whether the VideoAgent app or this editor is open.
+
+## Manual run
+
+```bash
+cd ~/Documents/GitHub/0x0addc001/AINews
+uv run --with httpx --with feedparser --with beautifulsoup4 --with edge-tts \
+  python pipeline.py --date "$(date +%F)"
+```
+
+Useful flags: `--stories 5`, `--target-seconds 300`, `--skip-video`,
+`--no-upload`, `--out /tmp/ainews-test`.
+
+## YouTube
+
+Off by default. To enable it, create a Desktop-app OAuth client with YouTube
+Data API v3, place it at `~/.config/videoagent/youtube-client.json`, run
+
+```bash
+uv run --with google-api-python-client --with google-auth-oauthlib \
+  python upload_youtube.py --auth-only
+```
+
+then set `DAILY_NEWS_UPLOAD=1`. Uploads are unlisted by default.
+
+## Requirements
+
+- macOS with Chrome, FFmpeg/ffprobe, `uv`
+- Access to the DashScope-compatible LLM configured in
+  `VideoAgent/services/api/.env`
+- Network access to arXiv and Edge TTS
+
+## Layout
+
+```text
+AINews/
+├── pipeline.py
+├── upload_youtube.py
+├── run-daily.sh
+├── com.ainews.daily.plist
+├── docs/playbook.md / playbook.en.md
+├── episodes/            # daily output, gitignored
+└── samples/2026-11-29/  # committed sample
+```
