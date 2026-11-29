@@ -17,6 +17,13 @@ Each episode sits under `episodes/YYYY-MM-DD/` (gitignored) and contains:
 
 A committed sample is in [`samples/2026-11-29/`](samples/2026-11-29/).
 
+## Related
+
+[VideoAgent](https://github.com/0x0addc001/VideoAgent) is the AI video
+creation workspace behind the broader directing workflow: procedures, objects,
+storyboards, generated takes and final cuts. AINews is the focused daily
+research format built on the same local rendering stack.
+
 ## Pipeline
 
 1. **Fetch** up to 100 latest arXiv `cs.AI` / `cs.LG` / `cs.CL` submissions,
