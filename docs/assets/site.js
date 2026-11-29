@@ -1,0 +1,270 @@
+(() => {
+  const prefix = document.body.dataset.prefix || "";
+  const TOPICS = ["cs.AI", "cs.LG", "cs.CL", "cs.CV", "cs.RO", "cs.NE", "stat.ML"];
+  const STORAGE_KEY = "ainews.topics";
+
+  const readTopics = () => {
+    try {
+      const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      return Array.isArray(value) ? value : [];
+    } catch {
+      return [];
+    }
+  };
+  let selectedTopics = new Set(readTopics());
+
+  const subscribeButton = document.querySelector(".subscribe-open");
+  const subscribeModal = document.querySelector("#subscribe-modal");
+  const topicGrid = document.querySelector("#topic-grid");
+  const subscribeSave = document.querySelector("#subscribe-save");
+
+  const updateSubscribeLabel = () => {
+    if (!subscribeButton) return;
+    subscribeButton.textContent = selectedTopics.size
+      ? `Subscribed · ${selectedTopics.size}`
+      : "Subscribe";
+  };
+
+  const renderTopics = () => {
+    if (!topicGrid) return;
+    topicGrid.innerHTML = "";
+    for (const topic of TOPICS) {
+      const label = document.createElement("label");
+      label.className = "topic";
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.value = topic;
+      input.checked = selectedTopics.has(topic);
+      input.addEventListener("change", () => {
+        if (input.checked) selectedTopics.add(topic);
+        else selectedTopics.delete(topic);
+        updateSubscribeLabel();
+      });
+      const span = document.createElement("span");
+      span.textContent = topic;
+      label.append(input, span);
+      topicGrid.append(label);
+    }
+  };
+
+  const openSubscribe = () => {
+    renderTopics();
+    subscribeModal?.classList.add("is-open");
+    subscribeModal?.setAttribute("aria-hidden", "false");
+  };
+  const closeSubscribe = () => {
+    subscribeModal?.classList.remove("is-open");
+    subscribeModal?.setAttribute("aria-hidden", "true");
+  };
+
+  subscribeButton?.addEventListener("click", openSubscribe);
+  document.querySelector("#subscribe-close")?.addEventListener("click", closeSubscribe);
+  subscribeModal?.addEventListener("click", (event) => {
+    if (event.target === subscribeModal) closeSubscribe();
+  });
+  subscribeSave?.addEventListener("click", () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([...selectedTopics]));
+    updateSubscribeLabel();
+    closeSubscribe();
+  });
+  updateSubscribeLabel();
+
+  // --- Paper-grounded chat ---
+  const drawer = document.querySelector("#chat-drawer");
+  const overlay = document.querySelector("#chat-overlay");
+  const tabsEl = document.querySelector("#chat-tabs");
+  const chatBody = document.querySelector("#chat-body");
+  const form = document.querySelector("#chat-form");
+  const input = document.querySelector("#chat-input");
+  const closeChat = document.querySelector(".chat-close");
+  const chats = new Map();
+  let activeId = null;
+
+  const openDrawer = () => {
+    drawer?.classList.add("is-open");
+    overlay?.classList.add("is-open");
+    drawer?.setAttribute("aria-hidden", "false");
+    overlay?.setAttribute("aria-hidden", "false");
+  };
+  const hideDrawer = () => {
+    drawer?.classList.remove("is-open");
+    overlay?.classList.remove("is-open");
+    drawer?.setAttribute("aria-hidden", "true");
+    overlay?.setAttribute("aria-hidden", "true");
+  };
+
+  const renderTabs = () => {
+    if (!tabsEl) return;
+    tabsEl.innerHTML = "";
+    for (const [id, chat] of chats) {
+      const tab = document.createElement("div");
+      tab.className = `chat-tab${id === activeId ? " is-active" : ""}`;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = chat.title;
+      button.addEventListener("click", () => activateChat(id));
+      const close = document.createElement("button");
+      close.type = "button";
+      close.className = "chat-tab-close";
+      close.textContent = "×";
+      close.setAttribute("aria-label", `Close ${chat.title}`);
+      close.addEventListener("click", (event) => {
+        event.stopPropagation();
+        chats.delete(id);
+        if (activeId === id) activeId = chats.keys().next().value || null;
+        renderTabs();
+        renderMessages();
+        if (!chats.size) hideDrawer();
+      });
+      tab.append(button, close);
+      tabsEl.append(tab);
+    }
+  };
+
+  const renderMessages = () => {
+    if (!chatBody) return;
+    const chat = chats.get(activeId);
+    chatBody.innerHTML = "";
+    if (!chat) {
+      const empty = document.createElement("p");
+      empty.className = "chat-empty";
+      empty.textContent = "Open a paper and ask a question. Answers are extracted from the paper text.";
+      chatBody.append(empty);
+      return;
+    }
+    for (const message of chat.messages) {
+      const bubble = document.createElement("div");
+      bubble.className = `message ${message.role}`;
+      const text = document.createElement("p");
+      text.textContent = message.text;
+      bubble.append(text);
+      if (message.cite) {
+        const cite = document.createElement("small");
+        cite.textContent = message.cite;
+        bubble.append(cite);
+      }
+      chatBody.append(bubble);
+    }
+    chatBody.scrollTop = chatBody.scrollHeight;
+  };
+
+  const activateChat = (id) => {
+    activeId = id;
+    renderTabs();
+    renderMessages();
+    openDrawer();
+    setTimeout(() => input?.focus(), 80);
+  };
+
+  const loadPaper = async (chat) => {
+    if (chat.paper) return chat.paper;
+    const response = await fetch(`${prefix}data/papers/${encodeURIComponent(chat.id)}.json`);
+    if (!response.ok) throw new Error("paper data not found");
+    chat.paper = await response.json();
+    return chat.paper;
+  };
+
+  const stopwords = new Set("a an the and or of for to in on with is are was were be been being this that these those what how why when where which who whom can could should would does do did from about into over under than then also more most less least between within without using use used paper authors author study result results method methods propose proposed show shows shown".split(" "));
+  const words = (value) => value.toLowerCase().match(/[a-z0-9]+/g)?.filter((word) => word.length > 2 && !stopwords.has(word)) || [];
+
+  const IGNORED_SECTION = /appendix|acknowledg|reference|checklist|prompt|supplement|broader impact|ethics|reproducibility/i;
+  const CODE_LIKE = /\{[^}]+\}|DO NOT|Task Description|Setting Description|Main Task|Side Task|system message/i;
+
+  const retrieve = (paper, query) => {
+    const terms = words(query);
+    if (!terms.length) return null;
+    const ranked = [];
+    for (const section of paper.sections || []) {
+      const heading = section.heading || "Paper";
+      if (IGNORED_SECTION.test(heading)) continue;
+      const text = section.text || "";
+      if (!text || CODE_LIKE.test(text.slice(0, 500))) continue;
+      const lower = text.toLowerCase();
+      let score = 0;
+      for (const term of terms) {
+        score += (lower.split(term).length - 1) * 2;
+        if (heading.toLowerCase().includes(term)) score += 7;
+      }
+      if (/method|approach|architecture|experiment|result|finding|contribution/i.test(heading)) score += 2;
+      if (score <= 0) continue;
+      const sentences = text
+        .split(/(?<=[.!?])\s+/)
+        .map((sentence) => sentence.trim())
+        .filter((sentence) => sentence.length > 40 && sentence.length < 700 && !CODE_LIKE.test(sentence));
+      const best = sentences
+        .map((sentence) => {
+          const sentenceLower = sentence.toLowerCase();
+          const hits = terms.reduce((total, term) => total + (sentenceLower.includes(term) ? 1 : 0), 0);
+          return { sentence, hits, bonus: /we (propose|present|introduce|show|find|use)|our (method|approach|results)/i.test(sentence) ? 2 : 0 };
+        })
+        .sort((a, b) => (b.hits * 3 + b.bonus) - (a.hits * 3 + a.bonus))[0];
+      if (best && best.hits > 0) {
+        ranked.push({ section: { ...section, heading }, score, sentence: best.sentence });
+      }
+    }
+    ranked.sort((a, b) => b.score - a.score);
+    return ranked[0] || null;
+  };
+
+  const answerQuestion = async (chat, query) => {
+    chat.messages.push({ role: "user", text: query });
+    renderMessages();
+    const loading = { role: "assistant", text: "Reading the paper…" };
+    chat.messages.push(loading);
+    renderMessages();
+    try {
+      const paper = await loadPaper(chat);
+      const hit = retrieve(paper, query);
+      chat.messages.pop();
+      if (!hit) {
+        chat.messages.push({
+          role: "assistant",
+          text: "I couldn't find a passage about that in the paper. Try naming the method, dataset, metric or section you want to understand.",
+        });
+      } else {
+        chat.messages.push({
+          role: "assistant",
+          text: `According to the paper, in “${hit.section.heading}”: ${hit.sentence}`,
+          cite: `Grounded in ${paper.title} · ${paper.url}`,
+        });
+      }
+    } catch (error) {
+      chat.messages.pop();
+      chat.messages.push({ role: "assistant", text: "I couldn't load the paper text for this episode." });
+    }
+    renderMessages();
+  };
+
+  for (const button of document.querySelectorAll(".ask-ai")) {
+    button.addEventListener("click", () => {
+      const id = button.dataset.paper;
+      if (!id) return;
+      if (!chats.has(id)) {
+        chats.set(id, {
+          id,
+          title: button.dataset.title || id,
+          paper: null,
+          messages: [{ role: "assistant", text: `What would you like to understand about “${button.dataset.title}”?` }],
+        });
+      }
+      activateChat(id);
+    });
+  }
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const query = input?.value.trim();
+    if (!query || !activeId) return;
+    input.value = "";
+    answerQuestion(chats.get(activeId), query);
+  });
+
+  closeChat?.addEventListener("click", hideDrawer);
+  overlay?.addEventListener("click", hideDrawer);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      hideDrawer();
+      closeSubscribe();
+    }
+  });
+})();

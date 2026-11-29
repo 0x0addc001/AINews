@@ -9,6 +9,7 @@ import json
 import re
 import shutil
 import subprocess
+import urllib.request
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
@@ -76,6 +77,57 @@ def short_authors(authors: list[str]) -> str:
     return ", ".join(authors)
 
 
+def paper_id(url: str) -> str:
+    match = re.search(r"/abs/([^/?#]+)", url)
+    return match.group(1) if match else re.sub(r"\W+", "-", url)[-80:]
+
+
+def cache_paper_text(episode: dict) -> None:
+    target_dir = DOCS / "data" / "papers"
+    target_dir.mkdir(parents=True, exist_ok=True)
+    for story in episode["stories"]:
+        identifier = paper_id(story.get("url", ""))
+        story["paper_id"] = identifier
+        target = target_dir / f"{identifier}.json"
+        if target.exists():
+            continue
+        sections: list[dict] = []
+        try:
+            request = urllib.request.Request(
+                f"https://arxiv.org/html/{identifier}",
+                headers={"User-Agent": "AINews/1.0"},
+            )
+            with urllib.request.urlopen(request, timeout=25) as response:
+                page_html = response.read().decode("utf-8", "ignore")
+            blocks = re.findall(r"<(h[1-4]|p)[^>]*>(.*?)</\1>", page_html, flags=re.IGNORECASE | re.DOTALL)
+            current_heading = "Paper"
+            for tag, block in blocks:
+                text = re.sub(r"<[^>]+>", " ", block)
+                text = re.sub(r"\s+", " ", html.unescape(text)).strip()
+                if tag.lower().startswith("h"):
+                    current_heading = text[:160]
+                    continue
+                if len(text) < 60 or text.lower().startswith(("figure", "table")):
+                    continue
+                sections.append({"heading": current_heading, "text": text[:1600]})
+                if len(sections) >= 160:
+                    break
+        except Exception as exc:
+            print(f"[paper-text] {identifier}: {exc}")
+        if not sections:
+            sections = [{"heading": "Abstract", "text": story.get("abstract", "")}]
+        payload = {
+            "id": identifier,
+            "title": story.get("heading", ""),
+            "authors": story.get("authors", []),
+            "institutions": story.get("institutions", []),
+            "url": story.get("url", ""),
+            "abstract": story.get("abstract", ""),
+            "sections": sections,
+        }
+        target.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+
+
 def parse_episode(path: Path) -> dict:
     script = load_json(path / "script.json")
     sources = load_json(path / "sources.json")
@@ -138,7 +190,10 @@ def cards_html(episode: dict) -> str:
     <p class="meta"><strong>Institutions:</strong> {html.escape(" · ".join(story.get("institutions", [])) or "Not listed in the paper")}</p>
     <p class="abstract">{html.escape(story.get("abstract", "")[:520])}</p>
     <div class="keywords">{keywords}</div>
-    <a class="paper-link" href="{html.escape(story.get("url", ""))}">Read on arXiv →</a>
+    <div class="paper-actions">
+      <button class="ask-ai" type="button" data-paper="{html.escape(story.get("paper_id", ""))}" data-title="{html.escape(story["heading"])}">Ask AI</button>
+      <a class="paper-link" href="{html.escape(story.get("url", ""))}">Read on arXiv →</a>
+    </div>
   </div>
 </article>'''
         )
@@ -184,10 +239,10 @@ def page(episode: dict, episodes: list[dict], *, prefix: str) -> str:
 <link rel="alternate" type="application/rss+xml" href="{prefix}feed.xml">
 <link rel="stylesheet" href="{prefix}assets/site.css">
 </head>
-<body>
+<body data-prefix="{prefix}">
 <header class="nav">
   <a class="brand" href="{prefix}index.html"><span class="play">▶</span> AINews</a>
-  <nav><a href="{prefix}index.html#archive">Archive</a><a href="{REPO_URL}">GitHub</a></nav>
+  <nav><a href="{prefix}index.html#archive">Archive</a><a href="{prefix}feed.xml">RSS</a><button class="subscribe-open" type="button">Subscribe</button><a href="{REPO_URL}">GitHub</a></nav>
 </header>
 <main>
   <section class="hero">
@@ -208,10 +263,39 @@ def page(episode: dict, episodes: list[dict], *, prefix: str) -> str:
     {archive_html(episodes, prefix)}
   </section>
 </main>
+<div class="chat-overlay" id="chat-overlay" aria-hidden="true"></div>
+<aside class="chat-drawer" id="chat-drawer" aria-hidden="true">
+  <div class="chat-head">
+    <strong>Ask the paper</strong>
+    <button class="chat-close" type="button" aria-label="Close chat">×</button>
+  </div>
+  <div class="chat-tabs" id="chat-tabs"></div>
+  <div class="chat-body" id="chat-body">
+    <p class="chat-empty">Open a paper and ask a question. Answers are extracted from the paper text.</p>
+  </div>
+  <form class="chat-form" id="chat-form">
+    <input id="chat-input" placeholder="Ask about the method, results, limitations…" autocomplete="off">
+    <button type="submit">Send</button>
+  </form>
+</aside>
+<div class="subscribe-modal" id="subscribe-modal" aria-hidden="true">
+  <div class="subscribe-card">
+    <button class="modal-close" id="subscribe-close" type="button" aria-label="Close">×</button>
+    <p class="eyebrow">SUBSCRIBE</p>
+    <h2>Follow arXiv topics</h2>
+    <p class="subscribe-copy">Choose the topics you want in your morning brief. Preferences are saved in this browser; the RSS feed carries every episode.</p>
+    <div class="topic-grid" id="topic-grid"></div>
+    <div class="subscribe-actions">
+      <a class="rss-link" href="{prefix}feed.xml">Subscribe via RSS →</a>
+      <button class="subscribe-save" id="subscribe-save" type="button">Save topics</button>
+    </div>
+  </div>
+</div>
 <footer>
   <span>AINews · a daily five-minute arXiv brief</span>
   <a href="{REPO_URL}">github.com/0x0addc001/AINews</a>
 </footer>
+<script src="{prefix}assets/site.js" defer></script>
 </body>
 </html>'''
 
@@ -224,6 +308,8 @@ def build() -> None:
     (DOCS / ".nojekyll").write_text("", encoding="utf-8")
     if episodes:
         copy_images(episodes)
+        for episode in episodes:
+            cache_paper_text(episode)
         latest = episodes[0]
         (DOCS / "index.html").write_text(page(latest, episodes, prefix=""), encoding="utf-8")
         for episode in episodes:
