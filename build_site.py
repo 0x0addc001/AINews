@@ -234,8 +234,9 @@ def page(episode: dict, episodes: list[dict], *, prefix: str) -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(episode["title"])} · AINews</title>
+<title>AINews</title>
 <meta name="description" content="{html.escape(episode["description"][:160])}">
+<link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" href="{prefix}feed.xml">
 <link rel="stylesheet" href="{prefix}assets/site.css">
 </head>
