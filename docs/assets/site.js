@@ -1,5 +1,6 @@
 (() => {
   const prefix = document.body.dataset.prefix || "";
+  const DEFAULT_TOPICS = ["cs.AI", "cs.LG", "cs.CL"];
   const TOPICS = [
     { code: "cs.AI", name: "Artificial Intelligence", desc: "agents, reasoning, planning" },
     { code: "cs.LG", name: "Machine Learning", desc: "models, training, optimization" },
@@ -13,7 +14,9 @@
 
   const readTopics = () => {
     try {
-      const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw === null) return [...DEFAULT_TOPICS];
+      const value = JSON.parse(raw);
       return Array.isArray(value) ? value : [];
     } catch {
       return [];
@@ -28,9 +31,7 @@
 
   const updateSubscribeLabel = () => {
     if (!subscribeButton) return;
-    subscribeButton.innerHTML = selectedTopics.size
-      ? `<span class="sub-icon">✦</span> Following · ${selectedTopics.size}`
-      : `<span class="sub-icon">✦</span> Subscribe`;
+    subscribeButton.textContent = `${selectedTopics.size} following`;
   };
 
   const renderTopics = () => {

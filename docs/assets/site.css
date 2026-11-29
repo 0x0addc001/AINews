@@ -267,3 +267,21 @@ footer { max-width: 1180px; margin: 0 auto; padding: 26px 28px 60px; border-top:
 
 .topic.is-selected { border-color: var(--blue); background: #eef3ff; }
 .topic-count { display: inline-block; margin-left: 6px; color: var(--blue); font-size: 11px; font-weight: 700; white-space: nowrap; }
+
+/* Brand sparkle + plain following count */
+.brand-mark {
+  display: inline-block;
+  margin-right: 6px;
+  font-size: 20px;
+  line-height: 1;
+  background: linear-gradient(135deg, #1f5eff, #8f6bff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.subscribe-open.following-count,
+.subscribe-open.following-count:hover {
+  background: transparent; border: 0; box-shadow: none; border-radius: 0;
+  padding: 0; color: var(--muted); font-size: 13px; font-weight: 500;
+}
+.subscribe-open.following-count:hover { color: var(--blue); text-decoration: underline; }
