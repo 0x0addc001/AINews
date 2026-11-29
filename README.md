@@ -124,8 +124,10 @@ Open the printed URL. The token is stored at
 The token needs both `youtube.upload` and `youtube` scopes; re-run the command
 after changing scopes.
 
-The playlist title is `AI Morning Brief`; it is created on first upload and
-reused afterwards. Uploads and the playlist default to **public**. Override
+The opening agenda slide is converted to a 1280×720 JPEG and set as the
+YouTube thumbnail, so every episode shows the paper list instead of an
+arbitrary mid-video frame. The playlist title is `AI Morning Brief`; it is
+created on first upload and reused afterwards. Uploads and the playlist default to **public**. Override
 with `--playlist`, `--playlist-privacy` or the episode `--privacy` flag.
 
 Current playlist: <https://www.youtube.com/playlist?list=PLPBBF7ce0J28>

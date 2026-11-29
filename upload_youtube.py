@@ -101,6 +101,7 @@ def add_video_to_playlist(youtube, playlist_id: str, video_id: str) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Upload a video to YouTube.")
     parser.add_argument("--file", type=Path)
+    parser.add_argument("--thumbnail", type=Path)
     parser.add_argument("--auth-only", action="store_true")
     parser.add_argument("--title", default="AI Morning Brief")
     parser.add_argument("--description", default="Daily five-minute arXiv AI paper brief.")
@@ -145,6 +146,15 @@ def main() -> None:
     )
     response = request.execute()
     video_id = response["id"]
+    if args.thumbnail and args.thumbnail.is_file():
+        try:
+            youtube.thumbnails().set(
+                videoId=video_id,
+                media_body=MediaFileUpload(str(args.thumbnail), mimetype="image/jpeg"),
+            ).execute()
+            print(f"Thumbnail: {args.thumbnail}")
+        except Exception as exc:
+            print(f"Thumbnail upload failed: {exc}")
     playlist_id = find_or_create_playlist(youtube, args.playlist, args.playlist_privacy)
     add_video_to_playlist(youtube, playlist_id, video_id)
     print(f"Uploaded: https://youtu.be/{video_id}")

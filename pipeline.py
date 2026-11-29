@@ -818,7 +818,7 @@ def burn_subtitles(video: Path, ass: Path, target: Path) -> None:
     )
 
 
-def upload_youtube(video: Path, title: str, description: str, privacy: str) -> str | None:
+def upload_youtube(video: Path, title: str, description: str, privacy: str, thumbnail: Path | None = None) -> str | None:
     if not os.environ.get("DAILY_NEWS_UPLOAD", "0") == "1":
         return None
     client = Path(os.environ.get("YOUTUBE_CLIENT_SECRETS", "~/.config/videoagent/youtube-client.json")).expanduser()
@@ -832,6 +832,8 @@ def upload_youtube(video: Path, title: str, description: str, privacy: str) -> s
         "--file", str(video), "--title", title[:100], "--description", description[:5000],
         "--privacy", privacy, "--playlist", "AI Morning Brief", "--playlist-privacy", privacy,
     ]
+    if thumbnail and thumbnail.exists():
+        command.extend(["--thumbnail", str(thumbnail)])
     result = subprocess.run(command, cwd=PROJECT_ROOT, text=True, capture_output=True)
     print(result.stdout[-1000:])
     if result.returncode != 0:
@@ -1009,7 +1011,15 @@ def main() -> None:
     )
 
     print("[6/6] youtube")
-    url = upload_youtube(final, data["episode_title"], description, args.privacy)
+    thumbnail = out / "youtube-thumbnail.jpg"
+    intro_slide = work / "intro.png"
+    if intro_slide.exists():
+        subprocess.run(
+            ["ffmpeg", "-y", "-loglevel", "error", "-i", str(intro_slide),
+             "-vf", "scale=1280:720", "-q:v", "2", str(thumbnail)],
+            check=False,
+        )
+    url = upload_youtube(final, data["episode_title"], description, args.privacy, thumbnail)
     if url:
         (out / "youtube-url.txt").write_text(url + "\n", encoding="utf-8")
         print(f"[youtube] {url}")
