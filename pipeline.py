@@ -390,6 +390,23 @@ html,body{{margin:0;width:640px;height:360px;overflow:hidden;background:linear-g
         return None
 
 
+def fallback_visual(story: dict, directory: Path, stem: str) -> Path | None:
+    card = fallback_story_card(story, directory, stem)
+    if card is None:
+        return None
+    target = directory / f"{stem}-news.jpg"
+    try:
+        subprocess.run(
+            ["ffmpeg", "-y", "-loglevel", "error", "-i", str(card),
+             "-vf", "scale=640:360:force_original_aspect_ratio=increase,crop=640:360",
+             "-q:v", "3", str(target)],
+            check=True,
+        )
+        return target
+    except Exception:
+        return None
+
+
 def arxiv_html_url(url: str) -> str | None:
     if "/abs/" not in url:
         return None
@@ -437,21 +454,26 @@ html,body{{margin:0;width:1200px;height:760px;background:#fff;font-family:"Helve
 
 
 def fetch_paper_visuals(story: dict, directory: Path, stem: str) -> tuple[Path | None, list[str], list[str]]:
+    target = directory / f"{stem}-news.jpg"
+    target.unlink(missing_ok=True)
     html_url = arxiv_html_url(story["url"])
     authors = list(story.get("authors") or [])
     institutions: list[str] = []
     if not html_url:
-        return fallback_story_card(story, directory, stem), authors, institutions
+        return fallback_visual(story, directory, stem), authors, institutions
     try:
         response = httpx.get(html_url, timeout=30, follow_redirects=True, headers={"User-Agent": "Mozilla/5.0"})
         response.raise_for_status()
         soup = BeautifulSoup(response.text, "html.parser")
         names = [node.get_text(" ", strip=True) for node in soup.select(".ltx_personname")]
+        names = [re.sub(r"\s+\d+(\s+\d+\s+footnotemark:.*)?$", "", name).strip() for name in names]
         if names:
             authors = list(dict.fromkeys(name for name in names if name))
         for node in soup.select(".ltx_role_affiliation"):
             text = re.sub(r"^Affiliation:\s*", "", node.get_text(" ", strip=True))
-            text = text.split("{")[0].split("@")[0].strip(" ,;")
+            text = text.split("{")[0].split("@")[0].replace("∗", "*").strip(" ,;")
+            text = re.sub(r"\*?\s*(Equal contribution|Work done while|Corresponding author).*$", "", text, flags=re.IGNORECASE)
+            text = text.replace("*", "").strip()
             text = re.sub(r"\s+", " ", text)[:120]
             if text.islower() and " " not in text:
                 continue
@@ -484,7 +506,7 @@ def fetch_paper_visuals(story: dict, directory: Path, stem: str) -> tuple[Path |
             )
             figures.append((score, figure, caption, svg, image))
         if not figures:
-            return fallback_story_card(story, directory, stem), authors, institutions
+            return fallback_visual(story, directory, stem), authors, institutions
         figures.sort(key=lambda item: item[0], reverse=True)
         _score, figure, caption, svg, image = figures[0]
         if svg is not None:
@@ -498,10 +520,10 @@ def fetch_paper_visuals(story: dict, directory: Path, stem: str) -> tuple[Path |
             local_image.write_bytes(image_response.content)
             inner = f'<img src="file://{local_image}">'
         rendered = render_paper_figure(inner, caption, directory, stem)
-        return (rendered or fallback_story_card(story, directory, stem)), authors, institutions
+        return (rendered or fallback_visual(story, directory, stem)), authors, institutions
     except Exception as exc:
         print(f"[figure] {stem} failed: {exc}")
-        return fallback_story_card(story, directory, stem), authors, institutions
+        return fallback_visual(story, directory, stem), authors, institutions
 
 
 def fetch_story_image(story: dict, directory: Path, stem: str) -> Path | None:
@@ -877,6 +899,7 @@ def main() -> None:
             f"  story-{index + 1}: figure={'yes' if image else 'no'} "
             f"authors={len(story['authors'])} institutions={len(institutions)}"
         )
+    (out / "script.json").write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
 
     print("[4/6] narration")
     intro = {**data["intro"], "agenda": [story["heading"] for story in data["stories"]]}

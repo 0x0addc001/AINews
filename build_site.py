@@ -134,8 +134,8 @@ def cards_html(episode: dict) -> str:
   {image}
   <div class="paper-copy">
     <h3>{html.escape(story["heading"])}</h3>
-    <p class="meta"><strong>Authors:</strong> {html.escape(short_authors(story.get("authors", [])) or "Not listed")}</p>
-    <p class="meta"><strong>Institutions:</strong> {html.escape(" · ".join(story.get("institutions", [])) or "Not listed")}</p>
+    <p class="meta"><strong>Authors:</strong> {html.escape(short_authors(story.get("authors", [])) or "Not listed in the paper")}</p>
+    <p class="meta"><strong>Institutions:</strong> {html.escape(" · ".join(story.get("institutions", [])) or "Not listed in the paper")}</p>
     <p class="abstract">{html.escape(story.get("abstract", "")[:520])}</p>
     <div class="keywords">{keywords}</div>
     <a class="paper-link" href="{html.escape(story.get("url", ""))}">Read on arXiv →</a>
