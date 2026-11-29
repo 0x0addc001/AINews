@@ -114,6 +114,10 @@ The playlist title is `AI Morning Brief`; it is created on first upload and
 reused afterwards. Uploads and the playlist default to **unlisted**. Override
 with `--playlist`, `--playlist-privacy` or the episode `--privacy` flag.
 
+Current playlist: <https://www.youtube.com/playlist?list=PLC_eyAimgxFc>
+
+First published episode: <https://youtu.be/WG-kqwd2B3o>
+
 ## Requirements
 
 - macOS with Chrome, FFmpeg/ffprobe, `uv`
