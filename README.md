@@ -17,6 +17,11 @@ Each episode sits under `episodes/YYYY-MM-DD/` (gitignored) and contains:
 
 A committed sample is in [`samples/2026-11-29/`](samples/2026-11-29/).
 
+The daily page is published at
+[0x0addc001.github.io/AINews](https://0x0addc001.github.io/AINews/): latest
+YouTube episode, paper summaries and the archive. The runner rebuilds and
+pushes the page after every episode.
+
 ## Pipeline
 
 1. **Fetch** up to 100 latest arXiv `cs.AI` / `cs.LG` / `cs.CL` submissions,

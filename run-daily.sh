@@ -21,4 +21,5 @@ echo "=== $(date '+%F %T') daily AI brief $DATE ===" >> "$LOG"
   --out "$OUT" \
   --stories 5 \
   --target-seconds 300 >> "$LOG" 2>&1
+python3 "$REPO/build_site.py" --publish >> "$LOG" 2>&1
 echo "=== $(date '+%F %T') done ===" >> "$LOG"

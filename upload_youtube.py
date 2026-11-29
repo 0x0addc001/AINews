@@ -137,6 +137,7 @@ def main() -> None:
             },
             "status": {
                 "privacyStatus": args.privacy,
+                "embeddable": True,
                 "selfDeclaredMadeForKids": False,
             },
         },

@@ -1,0 +1,278 @@
+#!/usr/bin/env python3
+"""Build the AINews GitHub Pages site from local episode metadata."""
+
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import re
+import shutil
+import subprocess
+from datetime import datetime
+from pathlib import Path
+from urllib.parse import parse_qs, urlparse
+
+ROOT = Path(__file__).resolve().parent
+EPISODES = ROOT / "episodes"
+DOCS = ROOT / "docs"
+SITE_URL = "https://0x0addc001.github.io/AINews"
+REPO_URL = "https://github.com/0x0addc001/AINews"
+
+
+def load_json(path: Path) -> dict | list:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def episode_dirs() -> list[Path]:
+    if not EPISODES.exists():
+        return []
+    return sorted(
+        [path for path in EPISODES.iterdir() if path.is_dir() and re.fullmatch(r"\d{4}-\d{2}-\d{2}", path.name)],
+        reverse=True,
+    )
+
+
+def youtube_id(path: Path) -> str | None:
+    if not path.exists():
+        return None
+    value = path.read_text(encoding="utf-8").strip()
+    if "youtu.be/" in value:
+        return value.split("youtu.be/", 1)[1].split("?", 1)[0].strip("/")
+    parsed = urlparse(value)
+    return parse_qs(parsed.query).get("v", [None])[0]
+
+
+def clean_description(path: Path) -> str:
+    if not path.exists():
+        return ""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    paragraphs: list[str] = []
+    current: list[str] = []
+    for line in lines:
+        stripped = line.strip()
+        if stripped.lower().startswith("papers:") or stripped.startswith("1. "):
+            break
+        if not stripped:
+            if current:
+                paragraphs.append(" ".join(current))
+                current = []
+            continue
+        if stripped.startswith("AI Morning Brief"):
+            continue
+        current.append(stripped)
+    if current:
+        paragraphs.append(" ".join(current))
+    return " ".join(paragraphs).strip()
+
+
+def short_authors(authors: list[str]) -> str:
+    authors = [name for name in authors if name]
+    if len(authors) > 4:
+        return ", ".join(authors[:4]) + ", et al."
+    return ", ".join(authors)
+
+
+def parse_episode(path: Path) -> dict:
+    script = load_json(path / "script.json")
+    sources = load_json(path / "sources.json")
+    stories = []
+    for index, story in enumerate(script.get("stories", [])):
+        stories.append(
+            {
+                "heading": story.get("heading", ""),
+                "authors": story.get("authors", []),
+                "institutions": story.get("institutions", []),
+                "abstract": story.get("abstract", ""),
+                "keywords": story.get("keywords", []),
+                "url": story.get("url", ""),
+                "image": f"assets/episodes/{path.name}/story-{index + 1}.jpg",
+                "has_image": (path / "work" / f"story-{index + 1}-news.jpg").exists(),
+            }
+        )
+    return {
+        "date": path.name,
+        "date_label": datetime.strptime(path.name, "%Y-%m-%d").strftime("%B %d, %Y"),
+        "title": script.get("episode_title") or f"AI Morning Brief - {path.name}",
+        "description": clean_description(path / "description.txt"),
+        "youtube_id": youtube_id(path / "youtube-url.txt"),
+        "playlist": (path / "youtube-playlist.txt").read_text(encoding="utf-8").strip()
+        if (path / "youtube-playlist.txt").exists()
+        else "",
+        "stories": stories,
+        "sources": sources,
+    }
+
+
+def copy_images(episodes: list[dict]) -> None:
+    assets = DOCS / "assets" / "episodes"
+    for episode in episodes:
+        target_dir = assets / episode["date"]
+        target_dir.mkdir(parents=True, exist_ok=True)
+        for index, story in enumerate(episode["stories"], 1):
+            source = EPISODES / episode["date"] / "work" / f"story-{index}-news.jpg"
+            if source.exists():
+                shutil.copyfile(source, target_dir / f"story-{index}.jpg")
+            else:
+                story["has_image"] = False
+
+
+def cards_html(episode: dict) -> str:
+    cards = []
+    for story in episode["stories"]:
+        image = (
+            f'<img class="paper-image" src="{html.escape(story["image"])}" alt="">'
+            if story.get("has_image")
+            else ""
+        )
+        keywords = "".join(f"<span>{html.escape(word)}</span>" for word in story.get("keywords", []))
+        cards.append(
+            f'''<article class="paper">
+  {image}
+  <div class="paper-copy">
+    <h3>{html.escape(story["heading"])}</h3>
+    <p class="meta"><strong>Authors:</strong> {html.escape(short_authors(story.get("authors", [])) or "Not listed")}</p>
+    <p class="meta"><strong>Institutions:</strong> {html.escape(" · ".join(story.get("institutions", [])) or "Not listed")}</p>
+    <p class="abstract">{html.escape(story.get("abstract", "")[:520])}</p>
+    <div class="keywords">{keywords}</div>
+    <a class="paper-link" href="{html.escape(story.get("url", ""))}">Read on arXiv →</a>
+  </div>
+</article>'''
+        )
+    return "\n".join(cards)
+
+
+def archive_html(episodes: list[dict], prefix: str) -> str:
+    rows = []
+    for episode in episodes:
+        video = (
+            f'<span class="live-dot"></span> YouTube'
+            if episode["youtube_id"]
+            else "Video pending"
+        )
+        rows.append(
+            f'<a class="archive-row" href="{prefix}episodes/{episode["date"]}.html">'
+            f'<span>{html.escape(episode["date_label"])}</span>'
+            f'<span>{html.escape(episode["title"])}</span>'
+            f'<span class="status">{video}</span></a>'
+        )
+    return "\n".join(rows)
+
+
+def video_html(episode: dict) -> str:
+    if episode.get("youtube_id"):
+        return (
+            f'<div class="video-frame"><iframe src="https://www.youtube.com/embed/{episode["youtube_id"]}" '
+            'title="AI Morning Brief" allow="accelerometer; autoplay; clipboard-write; encrypted-media; '
+            'gyroscope; picture-in-picture" allowfullscreen></iframe></div>'
+        )
+    return '<div class="video-missing">Today’s YouTube upload is still pending.</div>'
+
+
+def page(episode: dict, episodes: list[dict], *, prefix: str) -> str:
+    playlist = f'<a href="{html.escape(episode["playlist"])}">YouTube playlist</a>' if episode.get("playlist") else ""
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(episode["title"])} · AINews</title>
+<meta name="description" content="{html.escape(episode["description"][:160])}">
+<link rel="alternate" type="application/rss+xml" href="{prefix}feed.xml">
+<link rel="stylesheet" href="{prefix}assets/site.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="{prefix}index.html"><span class="play">▶</span> AINews</a>
+  <nav><a href="{prefix}index.html#archive">Archive</a><a href="{REPO_URL}">GitHub</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <p class="eyebrow">DAILY ARXIV BRIEF · {html.escape(episode["date_label"])}</p>
+    <h1>{html.escape(episode["title"])}</h1>
+    <p class="lede">{html.escape(episode["description"])}</p>
+    {video_html(episode)}
+    <p class="video-links">{playlist} <span>·</span> <a href="{prefix}index.html">Latest episode</a></p>
+  </section>
+  <section class="papers">
+    <p class="eyebrow">IN THIS BRIEF</p>
+    <h2>The papers</h2>
+    {cards_html(episode)}
+  </section>
+  <section class="archive" id="archive">
+    <p class="eyebrow">ARCHIVE</p>
+    <h2>Previous mornings</h2>
+    {archive_html(episodes, prefix)}
+  </section>
+</main>
+<footer>
+  <span>AINews · a daily five-minute arXiv brief</span>
+  <a href="{REPO_URL}">github.com/0x0addc001/AINews</a>
+</footer>
+</body>
+</html>'''
+
+
+def build() -> None:
+    episodes = [parse_episode(path) for path in episode_dirs()]
+    DOCS.mkdir(parents=True, exist_ok=True)
+    (DOCS / "episodes").mkdir(exist_ok=True)
+    (DOCS / "assets").mkdir(exist_ok=True)
+    (DOCS / ".nojekyll").write_text("", encoding="utf-8")
+    if episodes:
+        copy_images(episodes)
+        latest = episodes[0]
+        (DOCS / "index.html").write_text(page(latest, episodes, prefix=""), encoding="utf-8")
+        for episode in episodes:
+            (DOCS / "episodes" / f"{episode['date']}.html").write_text(
+                page(episode, episodes, prefix="../"), encoding="utf-8"
+            )
+        (DOCS / "feed.xml").write_text(rss(episodes), encoding="utf-8")
+        print(f"[site] {len(episodes)} episode(s), latest {latest['date']}")
+    else:
+        (DOCS / "index.html").write_text("<h1>AINews</h1><p>No episodes yet.</p>", encoding="utf-8")
+        print("[site] no episodes")
+
+
+def rss(episodes: list[dict]) -> str:
+    items = []
+    for episode in episodes[:30]:
+        link = f"{SITE_URL}/episodes/{episode['date']}.html"
+        items.append(
+            f"<item><title>{html.escape(episode['title'])}</title>"
+            f"<link>{link}</link><guid>{link}</guid>"
+            f"<pubDate>{datetime.strptime(episode['date'], '%Y-%m-%d').strftime('%a, %d %b %Y 00:00:00 +0000')}</pubDate>"
+            f"<description>{html.escape(episode['description'][:500])}</description></item>"
+        )
+    return f'<?xml version="1.0"?><rss version="2.0"><channel><title>AINews</title><link>{SITE_URL}/</link><description>Daily arXiv AI paper briefs</description>{"".join(items)}</channel></rss>'
+
+
+def publish() -> None:
+    subprocess.run(["git", "add", "docs"], cwd=ROOT, check=True)
+    diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT)
+    if diff.returncode == 0:
+        print("[site] no site changes to publish")
+        return
+    subprocess.run(
+        ["git", "commit", "-m", "chore(site): update episode page", "docs"],
+        cwd=ROOT,
+        check=True,
+    )
+    subprocess.run(["git", "push", "origin", "main"], cwd=ROOT, check=True)
+    print("[site] pushed")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--publish", action="store_true")
+    args = parser.parse_args()
+    build()
+    if args.publish:
+        publish()
+
+
+if __name__ == "__main__":
+    main()
