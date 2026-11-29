@@ -22,6 +22,15 @@ The daily page is published at
 YouTube episode, paper summaries and the archive. The runner rebuilds and
 pushes the page after every episode.
 
+Each paper card has **Ask AI**, which opens a right-side drawer with one tab
+per paper. Answers are extracted from cached arXiv HTML text, so the page needs
+no API key or backend; this is grounded retrieval, not a generative LLM.
+
+The **Subscribe** panel lets a reader choose arXiv topics (`cs.AI`, `cs.LG`,
+`cs.CL`, etc.). The selection is stored in that browser, and the RSS feed
+(`feed.xml`) carries every episode. A real email subscription needs a backend;
+the static page does not pretend otherwise.
+
 ## Pipeline
 
 1. **Fetch** up to 100 latest arXiv `cs.AI` / `cs.LG` / `cs.CL` submissions,
