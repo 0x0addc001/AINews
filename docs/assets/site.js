@@ -20,9 +20,9 @@
 
   const updateSubscribeLabel = () => {
     if (!subscribeButton) return;
-    subscribeButton.textContent = selectedTopics.size
-      ? `Subscribed · ${selectedTopics.size}`
-      : "Subscribe";
+    subscribeButton.innerHTML = selectedTopics.size
+      ? `<span class="sub-icon">✦</span> Following · ${selectedTopics.size}`
+      : `<span class="sub-icon">✦</span> Subscribe`;
   };
 
   const renderTopics = () => {
@@ -66,6 +66,23 @@
     localStorage.setItem(STORAGE_KEY, JSON.stringify([...selectedTopics]));
     updateSubscribeLabel();
     closeSubscribe();
+  });
+  document.querySelector("#subscribe-cancel")?.addEventListener("click", () => {
+    selectedTopics = new Set(readTopics());
+    closeSubscribe();
+  });
+  const rssUrl = document.querySelector("#rss-url");
+  if (rssUrl) rssUrl.textContent = new URL(`${prefix}feed.xml`, window.location.href).href;
+  document.querySelector("#copy-rss")?.addEventListener("click", async () => {
+    const value = rssUrl?.textContent || "";
+    try {
+      await navigator.clipboard.writeText(value);
+      const button = document.querySelector("#copy-rss");
+      if (button) {
+        button.textContent = "Copied";
+        setTimeout(() => { button.textContent = "Copy"; }, 1600);
+      }
+    } catch {}
   });
   updateSubscribeLabel();
 

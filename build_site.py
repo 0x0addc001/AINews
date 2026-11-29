@@ -242,7 +242,7 @@ def page(episode: dict, episodes: list[dict], *, prefix: str) -> str:
 <body data-prefix="{prefix}">
 <header class="nav">
   <a class="brand" href="{prefix}index.html"><span class="play">▶</span> AINews</a>
-  <nav><a href="{prefix}index.html#archive">Archive</a><a href="{prefix}feed.xml">RSS</a><button class="subscribe-open" type="button">Subscribe</button><a href="{REPO_URL}">GitHub</a></nav>
+  <nav><a href="{prefix}index.html#archive">Archive</a><button class="subscribe-open" type="button" aria-haspopup="dialog"><span class="sub-icon">✦</span> Subscribe</button><a href="{REPO_URL}">GitHub</a></nav>
 </header>
 <main>
   <section class="hero">
@@ -279,15 +279,23 @@ def page(episode: dict, episodes: list[dict], *, prefix: str) -> str:
   </form>
 </aside>
 <div class="subscribe-modal" id="subscribe-modal" aria-hidden="true">
-  <div class="subscribe-card">
+  <div class="subscribe-card" role="dialog" aria-modal="true" aria-labelledby="subscribe-title">
     <button class="modal-close" id="subscribe-close" type="button" aria-label="Close">×</button>
-    <p class="eyebrow">SUBSCRIBE</p>
-    <h2>Follow arXiv topics</h2>
-    <p class="subscribe-copy">Choose the topics you want in your morning brief. Preferences are saved in this browser; the RSS feed carries every episode.</p>
+    <p class="eyebrow">YOUR MORNING BRIEF</p>
+    <h2 id="subscribe-title">Follow arXiv topics</h2>
+    <p class="subscribe-copy">Pick the topics you care about. Your choice is saved in this browser, and the RSS feed carries every new episode.</p>
     <div class="topic-grid" id="topic-grid"></div>
+    <div class="rss-card">
+      <div class="rss-mark">RSS</div>
+      <div class="rss-copy">
+        <strong>Prefer a reader?</strong>
+        <p>RSS is a simple feed of new episodes. Paste this URL into Feedly, Inoreader, NetNewsWire or any RSS reader and new briefs arrive automatically — no email needed.</p>
+        <div class="rss-url-row"><code id="rss-url"></code><button class="copy-rss" id="copy-rss" type="button">Copy</button></div>
+      </div>
+    </div>
     <div class="subscribe-actions">
-      <a class="rss-link" href="{prefix}feed.xml">Subscribe via RSS →</a>
-      <button class="subscribe-save" id="subscribe-save" type="button">Save topics</button>
+      <button class="subscribe-cancel" id="subscribe-cancel" type="button">Cancel</button>
+      <button class="subscribe-save" id="subscribe-save" type="button">Save preferences</button>
     </div>
   </div>
 </div>

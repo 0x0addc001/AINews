@@ -143,3 +143,74 @@ footer { max-width: 1180px; margin: 0 auto; padding: 26px 28px 60px; border-top:
   .topic-grid { grid-template-columns: 1fr; }
   .subscribe-actions { align-items: flex-start; flex-direction: column; }
 }
+
+/* Subscription panel refinement */
+.nav nav { align-items: center; }
+.subscribe-open {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--ink); color: var(--white);
+  border: 0; border-radius: 999px; padding: 8px 15px;
+  font-size: 13px; font-weight: 700; letter-spacing: .01em;
+  cursor: pointer;
+}
+.subscribe-open:hover { background: var(--blue); }
+.sub-icon { color: #8fdcff; font-size: 14px; line-height: 1; }
+.subscribe-modal {
+  background: rgba(20,18,14,.48);
+  backdrop-filter: blur(3px);
+}
+.subscribe-card {
+  width: min(620px, 100%);
+  background: #fffdf7;
+  border: 0; border-radius: 18px;
+  padding: 36px 38px 30px;
+  box-shadow: 0 30px 90px rgba(0,0,0,.28);
+}
+.subscribe-card .eyebrow { margin-bottom: 8px; }
+.subscribe-card h2 { font-size: 42px; margin: 0 0 10px; }
+.subscribe-copy { max-width: 480px; margin-bottom: 24px; color: var(--muted); }
+.subscribe-card .modal-close { position: absolute; top: 16px; right: 18px; }
+.topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 22px; }
+.topic {
+  border: 1px solid var(--line); border-radius: 10px;
+  background: #fff; padding: 11px 13px;
+  font-size: 13px; transition: border-color .15s ease, background .15s ease;
+}
+.topic:has(input:checked) { border-color: var(--blue); background: #eef3ff; }
+.topic input { width: 15px; height: 15px; }
+.rss-card {
+  display: flex; gap: 16px; align-items: flex-start;
+  background: #f2eee2; border: 1px solid var(--line);
+  border-radius: 12px; padding: 16px; margin-bottom: 22px;
+}
+.rss-mark {
+  flex: 0 0 auto; background: var(--ink); color: #ffb84d;
+  border-radius: 8px; padding: 8px 10px; font-size: 12px; font-weight: 800;
+  letter-spacing: .08em;
+}
+.rss-copy { flex: 1; min-width: 0; }
+.rss-copy strong { display: block; font-size: 14px; margin-bottom: 3px; }
+.rss-copy p { margin: 0 0 9px; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+.rss-url-row { display: flex; gap: 6px; align-items: center; }
+.rss-url-row code {
+  flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  background: #fff; border: 1px solid var(--line); border-radius: 6px;
+  padding: 6px 8px; font-size: 11.5px; color: #4b453a;
+}
+.copy-rss {
+  border: 1px solid rgba(31,94,255,.3); background: #fff; color: var(--blue);
+  border-radius: 6px; padding: 6px 10px; font: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer;
+}
+.subscribe-actions { display: flex; align-items: center; justify-content: flex-end; gap: 18px; }
+.subscribe-cancel {
+  border: 0; background: transparent; color: var(--muted);
+  font: inherit; font-size: 13px; cursor: pointer;
+}
+.subscribe-save { padding: 10px 17px; border-radius: 9px; }
+@media (max-width: 700px) {
+  .subscribe-card { padding: 28px 20px 24px; }
+  .subscribe-card h2 { font-size: 34px; }
+  .topic-grid { grid-template-columns: 1fr; }
+  .subscribe-actions { justify-content: space-between; }
+  .subscribe-open { padding: 7px 11px; }
+}
