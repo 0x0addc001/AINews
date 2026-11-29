@@ -43,10 +43,13 @@
       input.type = "checkbox";
       input.value = topic.code;
       input.checked = selectedTopics.has(topic.code);
+      label.classList.toggle("is-selected", input.checked);
       input.addEventListener("change", () => {
         if (input.checked) selectedTopics.add(topic.code);
         else selectedTopics.delete(topic.code);
+        label.classList.toggle("is-selected", input.checked);
         updateSubscribeLabel();
+        updateTopicCount();
       });
       const text = document.createElement("span");
       text.className = "topic-text";
@@ -64,8 +67,15 @@
     }
   };
 
+  const updateTopicCount = () => {
+    const count = document.querySelector("#topic-count");
+    if (count) count.textContent = selectedTopics.size ? `${selectedTopics.size} selected` : "None selected";
+  };
+
   const openSubscribe = () => {
+    selectedTopics = new Set(readTopics());
     renderTopics();
+    updateTopicCount();
     subscribeModal?.classList.add("is-open");
     subscribeModal?.setAttribute("aria-hidden", "false");
   };
@@ -82,6 +92,7 @@
   subscribeSave?.addEventListener("click", () => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify([...selectedTopics]));
     updateSubscribeLabel();
+    updateTopicCount();
     closeSubscribe();
   });
   document.querySelector("#subscribe-cancel")?.addEventListener("click", () => {
