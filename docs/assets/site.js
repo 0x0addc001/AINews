@@ -31,7 +31,7 @@
 
   const updateSubscribeLabel = () => {
     if (!subscribeButton) return;
-    subscribeButton.textContent = `${selectedTopics.size} following`;
+    subscribeButton.textContent = "Subscriptions";
   };
 
   const renderTopics = () => {
