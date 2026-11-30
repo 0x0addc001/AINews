@@ -300,6 +300,7 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               language: "en",
+              mode: "ainews",
               context: buildContext(paper, query),
               messages: history,
             }),
