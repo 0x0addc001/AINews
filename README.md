@@ -23,8 +23,9 @@ YouTube episode, paper summaries and the archive. The runner rebuilds and
 pushes the page after every episode.
 
 Each paper card has **Ask AI**, which opens a right-side drawer with one tab
-per paper. Answers are extracted from cached arXiv HTML text, so the page needs
-no API key or backend; this is grounded retrieval, not a generative LLM.
+per paper. The page sends the retrieved paper context and per-tab history to
+the existing Cloudflare Worker from the personal site; if that worker is
+unavailable it falls back to local passage extraction.
 
 The **Subscribe** panel lets a reader choose arXiv topics (`cs.AI`, `cs.LG`,
 `cs.CL`, etc.). The selection is stored in that browser, and the RSS feed
