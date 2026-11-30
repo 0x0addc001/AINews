@@ -6,7 +6,7 @@
   <string>com.ainews.daily</string>
   <key>ProgramArguments</key>
   <array>
-    <string>/bin/bash</string>
+    <string>/bin/zsh</string>
     <string>/Users/jerryli/Documents/GitHub/0x0addc001/AINews/run-daily.sh</string>
   </array>
   <key>WorkingDirectory</key>

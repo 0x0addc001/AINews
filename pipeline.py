@@ -891,7 +891,7 @@ def main() -> None:
     for index, story in enumerate(data["stories"]):
         image, authors, institutions = fetch_paper_visuals(story, work, f"story-{index + 1}")
         candidate = by_url.get(story["url"], {})
-        story["image"] = image
+        story["image"] = str(image) if image else None
         story["authors"] = authors or candidate.get("authors", [])
         story["institutions"] = institutions
         story["abstract"] = candidate.get("abstract") or story.get("narration", "")
@@ -988,6 +988,8 @@ def main() -> None:
         f"{data['episode_title']}",
         "",
         "Five arXiv papers from the last 24 hours, explained like a morning whiteboard stand-up.",
+        "",
+        "Daily page: https://0x0addc001.github.io/AINews/",
         "",
         "Papers:",
     ]
