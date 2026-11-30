@@ -7,10 +7,10 @@
   <key>ProgramArguments</key>
   <array>
     <string>/bin/zsh</string>
-    <string>/Users/jerryli/Documents/GitHub/0x0addc001/AINews/run-daily.sh</string>
+    <string>/Users/jerryli/AINews/run-daily.sh</string>
   </array>
   <key>WorkingDirectory</key>
-  <string>/Users/jerryli/Documents/GitHub/0x0addc001/AINews</string>
+  <string>/Users/jerryli/AINews</string>
   <key>StartCalendarInterval</key>
   <dict>
     <key>Hour</key>

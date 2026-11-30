@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO="/Users/jerryli/Documents/GitHub/0x0addc001/AINews"
+REPO="$(cd "$(dirname "$0")" && pwd)"
 DATE="$(date +%F)"
 OUT="$REPO/episodes/$DATE"
 LOG="$HOME/Library/Logs/ainews-daily.log"

@@ -38,11 +38,14 @@ ARXIV_URL = (
     "&sortBy=submittedDate&sortOrder=descending&max_results=100"
 )
 def env_value(name: str) -> str | None:
-    env_file = VIDEOAGENT_ROOT / "services" / "api" / ".env"
-    if env_file.exists():
-        for line in env_file.read_text().splitlines():
-            if line.startswith(f"{name}="):
-                return line.split("=", 1)[1].strip()
+    for env_file in (
+        PROJECT_ROOT / ".env",
+        VIDEOAGENT_ROOT / "services" / "api" / ".env",
+    ):
+        if env_file.exists():
+            for line in env_file.read_text().splitlines():
+                if line.startswith(f"{name}="):
+                    return line.split("=", 1)[1].strip()
     return os.environ.get(name)
 
 

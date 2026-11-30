@@ -91,7 +91,7 @@ launchctl print gui/$(id -u)/com.ainews.daily | grep -E 'state|runs'
 ## Manual run
 
 ```bash
-cd ~/Documents/GitHub/0x0addc001/AINews
+cd ~/AINews
 uv run --with httpx --with feedparser --with beautifulsoup4 --with edge-tts \
   python pipeline.py --date "$(date +%F)"
 ```
@@ -137,8 +137,7 @@ First published episode: <https://youtu.be/WG-kqwd2B3o>
 ## Requirements
 
 - macOS with Chrome, FFmpeg/ffprobe, `uv`
-- Access to the DashScope-compatible LLM configured in
-  `VideoAgent/services/api/.env`
+- LLM credentials in the local `AINews/.env` (copied from VideoAgent, gitignored)
 - Network access to arXiv and Edge TTS
 
 ## Layout
