@@ -1,5 +1,7 @@
 (() => {
   const prefix = document.body.dataset.prefix || "";
+  const AI_CONFIG = window.AINEWS_CHAT_CONFIG || {};
+  const AI_BASE = String(AI_CONFIG.apiBaseUrl || "").replace(/\/$/, "");
   const DEFAULT_TOPICS = ["cs.AI", "cs.LG", "cs.CL"];
   const TOPICS = [
     { code: "cs.AI", name: "Artificial Intelligence", desc: "agents, reasoning, planning" },
@@ -252,6 +254,32 @@
     return ranked[0] || null;
   };
 
+  const buildContext = (paper, query) => {
+    const terms = words(query);
+    const sections = (paper.sections || [])
+      .filter((section) => !IGNORED_SECTION.test(section.heading || ""))
+      .filter((section) => section.text && !CODE_LIKE.test(section.text.slice(0, 500)))
+      .map((section) => {
+        const lower = `${section.heading || ""} ${section.text}`.toLowerCase();
+        const score = terms.reduce((total, term) => total + (lower.split(term).length - 1), 0);
+        return { section, score };
+      })
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 6);
+    const parts = [
+      `Paper: ${paper.title}`,
+      `Authors: ${(paper.authors || []).join(", ")}`,
+      `Institutions: ${(paper.institutions || []).join(" · ")}`,
+      `arXiv: ${paper.url}`,
+      `Abstract: ${paper.abstract || ""}`,
+      "",
+    ];
+    for (const { section } of sections) {
+      parts.push(`## ${section.heading || "Paper"}\n${section.text}`);
+    }
+    return parts.join("\n").slice(0, 12000);
+  };
+
   const answerQuestion = async (chat, query) => {
     chat.messages.push({ role: "user", text: query });
     renderMessages();
@@ -260,19 +288,51 @@
     renderMessages();
     try {
       const paper = await loadPaper(chat);
-      const hit = retrieve(paper, query);
+      const history = chat.messages
+        .filter((message) => !message.loading && message.text)
+        .slice(-6)
+        .map((message) => ({ role: message.role, content: message.text }));
+      let reply = null;
+      if (AI_BASE) {
+        try {
+          const response = await fetch(`${AI_BASE}/chat`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              language: "en",
+              context: buildContext(paper, query),
+              messages: history,
+            }),
+          });
+          if (response.ok) {
+            const data = await response.json();
+            reply = String(data.reply || "").trim() || null;
+          }
+        } catch (error) {
+          reply = null;
+        }
+      }
       chat.messages.pop();
-      if (!hit) {
+      if (reply) {
         chat.messages.push({
           role: "assistant",
-          text: "I couldn't find a passage about that in the paper. Try naming the method, dataset, metric or section you want to understand.",
+          text: reply,
+          cite: `AI answer grounded in ${paper.title} · ${paper.url}`,
         });
       } else {
-        chat.messages.push({
-          role: "assistant",
-          text: `According to the paper, in “${hit.section.heading}”: ${hit.sentence}`,
-          cite: `Grounded in ${paper.title} · ${paper.url}`,
-        });
+        const hit = retrieve(paper, query);
+        if (!hit) {
+          chat.messages.push({
+            role: "assistant",
+            text: "I couldn't find a passage about that in the paper. Try naming the method, dataset, metric or section you want to understand.",
+          });
+        } else {
+          chat.messages.push({
+            role: "assistant",
+            text: `According to the paper, in “${hit.section.heading}”: ${hit.sentence}`,
+            cite: `Grounded in ${paper.title} · ${paper.url}`,
+          });
+        }
       }
     } catch (error) {
       chat.messages.pop();
