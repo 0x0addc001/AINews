@@ -71,30 +71,48 @@ def clean_description(path: Path) -> str:
 
 
 def highlight_html(text: str, keywords: list[str]) -> str:
-    """Mark the most relevant whole sentences with a translucent blue marker."""
-    value = re.sub(r"[*`]", "", text or "").strip()
-    if not value:
+    """Mark one or two short key phrases, never whole sentences."""
+    raw = re.sub(r"[*`]", "", text or "").strip()
+    if not raw:
         return ""
-    terms = [str(term).strip().lower() for term in keywords or [] if str(term).strip()]
-    sentences = [part.strip() for part in re.split(r"(?<=[.!?])\s+", value) if part.strip()]
-    scored = []
-    for index, sentence in enumerate(sentences):
-        lower = sentence.lower()
-        score = sum(3 for term in terms if term in lower)
-        if re.search(r"\d", sentence):
-            score += 1
-        if re.search(r"\b[A-Z]{2,}\b", sentence):
-            score += 1
-        if re.search(r"\b(first|novel|propose|introduce|improv|outperform|key|main|contribution)\b", lower):
-            score += 1
-        scored.append((score, index))
-    selected = {index for score, index in sorted(scored, reverse=True)[:2] if score > 0}
-    if not selected:
-        selected = {0}
-    return " ".join(
-        f"<mark>{html.escape(sentence)}</mark>" if index in selected else html.escape(sentence)
-        for index, sentence in enumerate(sentences)
-    )
+    tokens = list(re.finditer(r"\S+", raw))
+    terms = [str(term).strip() for term in keywords or [] if str(term).strip()]
+    found = []
+    if terms:
+        pattern = re.compile(
+            r"(?<![\w-])(?:" + "|".join(re.escape(term) for term in sorted(terms, key=len, reverse=True)) + r")(?:s|es)?(?![\w-])",
+            re.IGNORECASE,
+        )
+        for match in pattern.finditer(raw):
+            found.append((match.start(), match.end()))
+            if len(found) >= 2:
+                break
+    if not found:
+        number = re.search(r"(?<![\w.])\d+(?:\.\d+)?\s?(?:%|GB|TB|B|x)?(?![\w.])", raw)
+        if number:
+            found.append((number.start(), number.end()))
+    spans = []
+    for start, end in found:
+        indexes = [index for index, token in enumerate(tokens) if token.start() < end and token.end() > start]
+        if not indexes:
+            continue
+        first, last = indexes[0], indexes[-1]
+        span_start = tokens[max(0, first - 1)].start()
+        span_end = tokens[min(len(tokens) - 1, last + 1)].end()
+        if spans and span_start <= spans[-1][1]:
+            spans[-1] = (spans[-1][0], max(spans[-1][1], span_end))
+        else:
+            spans.append((span_start, span_end))
+    if not spans:
+        return html.escape(raw)
+    parts = []
+    position = 0
+    for start, end in spans:
+        parts.append(html.escape(raw[position:start]))
+        parts.append(f"<mark>{html.escape(raw[start:end])}</mark>")
+        position = end
+    parts.append(html.escape(raw[position:]))
+    return "".join(parts)
 
 def short_authors(authors: list[str]) -> str:
     authors = [name for name in authors if name]
@@ -230,9 +248,11 @@ def cards_html(episode: dict) -> str:
             if story.get("has_image")
             else ""
         )
-        keywords = "".join(f"<span>{html.escape(word)}</span>" for word in story.get("keywords", []))
+        keywords = '<strong class="keyword-label">Keywords:</strong>' + "".join(
+            f"<span>{html.escape(word)}</span>" for word in story.get("keywords", [])
+        )
         fields_html = "".join(
-            f'<div class="paper-field"><span>{html.escape(field.get("label", ""))}:</span> {highlight_html(field.get("text", ""), story.get("keywords", []))}</div>'
+            f'<div class="paper-field"><strong>{html.escape(field.get("label", ""))}:</strong> {highlight_html(field.get("text", ""), story.get("keywords", []))}</div>'
             for field in story.get("fields", [])
         )
         cards.append(
