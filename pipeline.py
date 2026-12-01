@@ -87,6 +87,8 @@ def highlight_html(text: str, keywords: list[str]) -> str:
             spans[-1] = (spans[-1][0], max(spans[-1][1], span_end))
         else:
             spans.append((span_start, span_end))
+    if not spans and tokens:
+        spans.append((tokens[0].start(), tokens[min(2, len(tokens) - 1)].end()))
     if not spans:
         return html.escape(raw)
     parts = []
