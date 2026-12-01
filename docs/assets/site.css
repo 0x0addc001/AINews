@@ -331,3 +331,8 @@ footer { max-width: 1180px; margin: 0 auto; padding: 26px 28px 60px; border-top:
 /* Four fields stacked vertically */
 .paper-fields { grid-template-columns: 1fr; gap: 12px; }
 .paper-field { font-size: 14px; line-height: 1.5; }
+
+/* Uniform vertical rhythm for all paper metadata rows */
+.paper-fields { margin: 0 0 6px; gap: 6px; }
+.paper-field { margin: 0; }
+.keywords { margin: 0 0 6px; }
