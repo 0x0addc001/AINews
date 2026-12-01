@@ -188,7 +188,7 @@ def cards_html(episode: dict) -> str:
     <h3>{html.escape(story["heading"])}</h3>
     <p class="meta"><strong>Authors:</strong> {html.escape(short_authors(story.get("authors", [])) or "Not listed in the paper")}</p>
     <p class="meta"><strong>Institutions:</strong> {html.escape(" · ".join(story.get("institutions", [])) or "Not listed in the paper")}</p>
-    <p class="abstract">{html.escape(story.get("abstract", "")[:520])}</p>
+    <p class="abstract">{html.escape(story.get("abstract", ""))}</p>
     <div class="keywords">{keywords}</div>
     <div class="paper-actions">
       <button class="ask-ai" type="button" data-paper="{html.escape(story.get("paper_id", ""))}" data-title="{html.escape(story["heading"])}"><span class="ai-spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><defs><linearGradient id="aiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#4facff"/><stop offset="1" stop-color="#8f6bff"/></linearGradient></defs><path fill="url(#aiGrad)" d="M12 1.8l2.35 7.85L22.2 12l-7.85 2.35L12 22.2l-2.35-7.85L1.8 12l7.85-2.35z"/></svg></span><span>Ask AI</span></button>

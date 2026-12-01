@@ -87,7 +87,7 @@ def add_item(
             "title": title[:200],
             "url": url,
             "summary": strip_html(summary)[:600],
-            "abstract": strip_html(summary)[:1200],
+            "abstract": strip_html(summary)[:6000],
             "authors": [name for name in (authors or []) if name][:8],
             "keywords": [word for word in (keywords or []) if word][:8],
             "published": (published or datetime.now(UTC)).isoformat(),
@@ -640,8 +640,7 @@ def slide_html(section: dict, *, date_label: str, kind: str, index: int, total: 
         authors = authors[:4] + ["et al."]
     institutions = [name for name in section.get("institutions", []) if name][:3]
     abstract = re.sub(r"\s+", " ", section.get("abstract", "")).strip()
-    if len(abstract) > 470:
-        abstract = abstract[:470].rsplit(".", 1)[0] + "."
+    abstract = abstract[:2400]
     meta_html = (
         f'<div class="meta"><span class="label">Authors:</span> {html.escape(", ".join(authors) or "Not listed")}</div>'
         f'<div class="meta"><span class="label">Institutions:</span> {html.escape(" · ".join(institutions) or "Not listed in the arXiv HTML")}</div>'
@@ -709,7 +708,8 @@ li::marker {{ color:var(--red); }}
 .intro .sub {{ font-size:38px; color:#5b554a; margin-top:22px; }}
 .meta {{ font-size:29px; line-height:1.25; color:#3b3425; max-width:1380px; margin:0 0 12px; }}
 .label {{ display:inline; font-family:inherit; font-size:29px; letter-spacing:0; text-transform:none; color:var(--blue); margin-right:6px; }}
-.abstract {{ font-size:30px; line-height:1.34; color:var(--ink); max-width:1380px; margin-top:12px; }}
+.abstract {{ font-size:17.5px; line-height:1.27; color:var(--ink); max-width:1380px; margin-top:8px; column-count:4; column-gap:22px; column-rule:1px solid rgba(28,26,22,.12); }}
+.abstract .label {{ display:block; column-span:all; margin-bottom:5px; }}
 .keywords {{ font-size:26px; line-height:1.3; color:var(--ink); max-width:1380px; margin-top:10px; }}
 .link {{ font-size:25px; line-height:1.3; color:var(--blue); max-width:1380px; margin-top:10px; }}
 .link .url {{ font-family:inherit; word-break:break-all; color:var(--blue); }}
@@ -718,6 +718,7 @@ li::marker {{ color:var(--red); }}
 .ref-title {{ font-size:34px; line-height:1.2; }}
 .ref-url {{ font-size:25px; line-height:1.3; color:var(--blue); font-family:inherit; word-break:break-all; }}
 .content .sub {{ font-size:30px; color:#5b554a; margin-top:16px; }}
+.story {{ justify-content:flex-start; }}
 .outro {{ justify-content:flex-start; }}
 .outro h1 {{ font-size:100px; margin:0 0 6px; }}
 </style>
