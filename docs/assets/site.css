@@ -331,4 +331,3 @@ footer { max-width: 1180px; margin: 0 auto; padding: 26px 28px 60px; border-top:
 /* Four fields stacked vertically */
 .paper-fields { grid-template-columns: 1fr; gap: 12px; }
 .paper-field { font-size: 14px; line-height: 1.5; }
-.paper-field mark { background: rgba(31,94,255,.28); color: inherit; padding: 0 2px; border-radius: 2px; }

@@ -55,50 +55,8 @@ def strip_html(value: str) -> str:
 
 
 def highlight_html(text: str, keywords: list[str]) -> str:
-    """Mark one or two short key phrases, never whole sentences."""
-    raw = re.sub(r"[*`]", "", text or "").strip()
-    if not raw:
-        return ""
-    tokens = list(re.finditer(r"\S+", raw))
-    terms = [str(term).strip() for term in keywords or [] if str(term).strip()]
-    found = []
-    if terms:
-        pattern = re.compile(
-            r"(?<![\w-])(?:" + "|".join(re.escape(term) for term in sorted(terms, key=len, reverse=True)) + r")(?:s|es)?(?![\w-])",
-            re.IGNORECASE,
-        )
-        for match in pattern.finditer(raw):
-            found.append((match.start(), match.end()))
-            if len(found) >= 2:
-                break
-    if not found:
-        number = re.search(r"(?<![\w.])\d+(?:\.\d+)?\s?(?:%|GB|TB|B|x)?(?![\w.])", raw)
-        if number:
-            found.append((number.start(), number.end()))
-    spans = []
-    for start, end in found:
-        indexes = [index for index, token in enumerate(tokens) if token.start() < end and token.end() > start]
-        if not indexes:
-            continue
-        first, last = indexes[0], indexes[-1]
-        span_start = tokens[max(0, first - 1)].start()
-        span_end = tokens[min(len(tokens) - 1, last + 1)].end()
-        if spans and span_start <= spans[-1][1]:
-            spans[-1] = (spans[-1][0], max(spans[-1][1], span_end))
-        else:
-            spans.append((span_start, span_end))
-    if not spans and tokens:
-        spans.append((tokens[0].start(), tokens[min(2, len(tokens) - 1)].end()))
-    if not spans:
-        return html.escape(raw)
-    parts = []
-    position = 0
-    for start, end in spans:
-        parts.append(html.escape(raw[position:start]))
-        parts.append(f"<mark>{html.escape(raw[start:end])}</mark>")
-        position = end
-    parts.append(html.escape(raw[position:]))
-    return "".join(parts)
+    """Leave text unhighlighted; kept as the single formatting entry point."""
+    return html.escape(re.sub(r"[*`]", "", text or "").strip())
 
 def parse_date(value: str | None) -> datetime | None:
     if not value:
@@ -764,7 +722,6 @@ li::marker {{ color:var(--red); }}
 .field.current {{ border-left-color:var(--blue); background:rgba(31,94,255,.055); }}
 .field .label {{ font-size:29px; margin-right:4px; }}
 .field-text {{ font-size:17px; line-height:1.3; color:var(--ink); }}
-.field mark, .paper-field mark {{ background:rgba(31,94,255,.28); color:inherit; padding:0 2px; border-radius:2px; }}
 .keywords {{ font-size:24px; line-height:1.3; color:var(--ink); max-width:1380px; margin-top:10px; }}
 .link {{ font-size:23px; line-height:1.3; color:var(--blue); max-width:1380px; margin-top:10px; }}
 .link .url {{ font-family:inherit; word-break:break-all; color:var(--blue); }}

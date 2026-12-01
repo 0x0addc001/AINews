@@ -71,50 +71,8 @@ def clean_description(path: Path) -> str:
 
 
 def highlight_html(text: str, keywords: list[str]) -> str:
-    """Mark one or two short key phrases, never whole sentences."""
-    raw = re.sub(r"[*`]", "", text or "").strip()
-    if not raw:
-        return ""
-    tokens = list(re.finditer(r"\S+", raw))
-    terms = [str(term).strip() for term in keywords or [] if str(term).strip()]
-    found = []
-    if terms:
-        pattern = re.compile(
-            r"(?<![\w-])(?:" + "|".join(re.escape(term) for term in sorted(terms, key=len, reverse=True)) + r")(?:s|es)?(?![\w-])",
-            re.IGNORECASE,
-        )
-        for match in pattern.finditer(raw):
-            found.append((match.start(), match.end()))
-            if len(found) >= 2:
-                break
-    if not found:
-        number = re.search(r"(?<![\w.])\d+(?:\.\d+)?\s?(?:%|GB|TB|B|x)?(?![\w.])", raw)
-        if number:
-            found.append((number.start(), number.end()))
-    spans = []
-    for start, end in found:
-        indexes = [index for index, token in enumerate(tokens) if token.start() < end and token.end() > start]
-        if not indexes:
-            continue
-        first, last = indexes[0], indexes[-1]
-        span_start = tokens[max(0, first - 1)].start()
-        span_end = tokens[min(len(tokens) - 1, last + 1)].end()
-        if spans and span_start <= spans[-1][1]:
-            spans[-1] = (spans[-1][0], max(spans[-1][1], span_end))
-        else:
-            spans.append((span_start, span_end))
-    if not spans and tokens:
-        spans.append((tokens[0].start(), tokens[min(2, len(tokens) - 1)].end()))
-    if not spans:
-        return html.escape(raw)
-    parts = []
-    position = 0
-    for start, end in spans:
-        parts.append(html.escape(raw[position:start]))
-        parts.append(f"<mark>{html.escape(raw[start:end])}</mark>")
-        position = end
-    parts.append(html.escape(raw[position:]))
-    return "".join(parts)
+    """Leave text unhighlighted; kept as the single formatting entry point."""
+    return html.escape(re.sub(r"[*`]", "", text or "").strip())
 
 def short_authors(authors: list[str]) -> str:
     authors = [name for name in authors if name]
