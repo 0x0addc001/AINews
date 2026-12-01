@@ -159,7 +159,7 @@ Date: {date_label}
 All candidates are arXiv papers submitted in the last 24 hours. Pick exactly {count} papers that matter most for AI researchers and engineers: a novel capability, a strong empirical result, a new benchmark, or a result that changes how we build systems. Skip incremental tweaks.
 
 Write a 5-minute English whiteboard briefing. Total spoken narration must be 700-760 words (about 5 minutes at 150 wpm).
-Each paper has exactly 3 beats. Each beat narration is 42-50 words; each bullet is at most 10 words. Explain the problem, the method, the result, and why it matters.
+Each paper has exactly four spoken fields: problem, inputs, outputs and why_selected. Problem is 24-32 words; inputs and outputs are each 10-16 words; why_selected is 32-44 words. Do not read the whole abstract; explain the work in your own words. Keep the five papers together within the 600-680 word narration budget.
 For every selected paper also return "keywords" (4-6 technical terms copied or closely paraphrased from the abstract), "importance_score" (1-5) and "selection_reason" (one sentence). Score novelty, strength of evidence, breadth of relevance and practical impact. Sound like a sharp researcher walking through a paper, not a press release. Use short sentences, one rhetorical question per episode, and concrete numbers where the abstract provides them. Avoid clichés.
 The intro must only greet the viewer and preview the themes; never list the papers.
 Never mention weekdays, time zones, or a publishing time. Use only the date label above.
@@ -172,11 +172,10 @@ Return ONLY JSON with this shape:
   "stories": [
     {{"heading": "short whiteboard title", "source": "arXiv", "url": "exact candidate url", "importance_score": 4, "selection_reason": "...",
       "keywords": ["4-6 technical keywords from the abstract"],
-      "beats": [
-        {{"narration": "42-50 words, one spoken beat", "bullet": "max 10 words on the whiteboard"}},
-        {{"narration": "42-50 words", "bullet": "max 10 words"}},
-        {{"narration": "42-50 words", "bullet": "max 10 words"}}
-      ]}}
+      "problem": "2-3 sentences in your own words: what problem does the approach target?",
+      "inputs": "one sentence: what does the approach take as input?",
+      "outputs": "one sentence: what does it produce?",
+      "why_selected": "2-3 sentences in your own words: the killer contribution, judged against usefulness, novelty/impact and elegance. Do not copy the paper's contribution list."}}
   ],
   "outro": {{"heading": "That's the brief.", "narration": "...", "bullets": ["Links in the description", "..."]}}
 }}
@@ -639,12 +638,18 @@ def slide_html(section: dict, *, date_label: str, kind: str, index: int, total: 
     if len(authors) > 4:
         authors = authors[:4] + ["et al."]
     institutions = [name for name in section.get("institutions", []) if name][:3]
-    abstract = re.sub(r"\s+", " ", section.get("abstract", "")).strip()
-    abstract = abstract[:2400]
+    fields = section.get("fields", [])
+    current_field = section.get("current_field", "")
+    fields_html = "".join(
+        f'<div class="field{" current" if field.get("key") == current_field else ""}">'
+        f'<div class="field-label">{html.escape(field.get("label", ""))}</div>'
+        f'<p>{html.escape(field.get("text", ""))}</p></div>'
+        for field in fields
+    )
     meta_html = (
         f'<div class="meta"><span class="label">Authors:</span> {html.escape(", ".join(authors) or "Not listed")}</div>'
         f'<div class="meta"><span class="label">Institutions:</span> {html.escape(" · ".join(institutions) or "Not listed in the arXiv HTML")}</div>'
-        f'<div class="abstract"><span class="label">Abstract:</span> {html.escape(abstract)}</div>'
+        f'<div class="fields">{fields_html}</div>'
         f'<div class="keywords"><span class="label">Keywords:</span> {html.escape(" · ".join(section.get("keywords", [])) or "Not listed")}</div>'
         f'<div class="link"><span class="label">Link:</span> <span class="url">{html.escape(url)}</span></div>'
     )
@@ -708,8 +713,12 @@ li::marker {{ color:var(--red); }}
 .intro .sub {{ font-size:38px; color:#5b554a; margin-top:22px; }}
 .meta {{ font-size:29px; line-height:1.25; color:#3b3425; max-width:1380px; margin:0 0 12px; }}
 .label {{ display:inline; font-family:inherit; font-size:29px; letter-spacing:0; text-transform:none; color:var(--blue); margin-right:6px; }}
-.abstract {{ font-size:17.5px; line-height:1.27; color:var(--ink); max-width:1380px; margin-top:8px; column-count:4; column-gap:22px; column-rule:1px solid rgba(28,26,22,.12); }}
-.abstract .label {{ display:block; column-span:all; margin-bottom:5px; }}
+.fields {{ display:grid; grid-template-columns:1fr 1fr; gap:12px 26px; max-width:1380px; margin-top:10px; }}
+.field {{ padding:10px 14px; border-left:5px solid rgba(31,94,255,.32); background:rgba(255,255,255,.36); }}
+.field.current {{ border-left-color:var(--red); background:#fff5bf; }}
+.field-label {{ font-size:20px; color:var(--blue); margin-bottom:3px; }}
+.field.current .field-label {{ color:var(--red); }}
+.field p {{ margin:0; font-size:20px; line-height:1.32; color:var(--ink); }}
 .keywords {{ font-size:26px; line-height:1.3; color:var(--ink); max-width:1380px; margin-top:10px; }}
 .link {{ font-size:25px; line-height:1.3; color:var(--blue); max-width:1380px; margin-top:10px; }}
 .link .url {{ font-family:inherit; word-break:break-all; color:var(--blue); }}
@@ -833,6 +842,28 @@ def burn_subtitles(video: Path, ass: Path, target: Path) -> None:
         ],
         check=True,
     )
+
+
+FIELD_SPECS = [
+    ("problem", "Problem"),
+    ("inputs", "Inputs"),
+    ("outputs", "Outputs"),
+    ("why_selected", "Why selected"),
+]
+
+
+def normalize_fields(story: dict) -> list[dict]:
+    values = {key: str(story.get(key, "")).strip() for key, _label in FIELD_SPECS}
+    if not all(values.values()):
+        beats = story.get("beats") or []
+        sentences = [part.strip() for part in re.split(r"(?<=[.!?])\s+", story.get("abstract", "")) if part.strip()]
+        while len(sentences) < 3:
+            sentences.append(story.get("heading", "The paper"))
+        values["problem"] = values["problem"] or " ".join(sentences[:1])
+        values["inputs"] = values["inputs"] or "The approach takes the paper's task and data as input."
+        values["outputs"] = values["outputs"] or "It produces a method and evaluated results for that task."
+        values["why_selected"] = values["why_selected"] or (beats[-1].get("narration", "") if beats else " ".join(sentences[1:3]))
+    return [{"key": key, "label": label, "text": values[key]} for key, label in FIELD_SPECS]
 
 
 def fallback_script(items: list[dict], count: int, date_label: str) -> dict:
@@ -968,16 +999,16 @@ def main() -> None:
     intro = {**data["intro"], "agenda": [story["heading"] for story in data["stories"]]}
     sections: list[tuple[str, dict]] = [("intro", intro)]
     for story_index, story in enumerate(data["stories"]):
-        all_bullets = [beat["bullet"] for beat in story["beats"]]
-        for beat_index, beat in enumerate(story["beats"]):
+        story["fields"] = normalize_fields(story)
+        for field_index, field in enumerate(story["fields"]):
             sections.append(
                 (
-                    f"story-{story_index + 1}-{beat_index + 1}",
+                    f"story-{story_index + 1}-{field_index + 1}",
                     {
                         **story,
-                        "narration": beat["narration"],
-                        "bullets": all_bullets,
-                        "current": beat["bullet"],
+                        "narration": f"{field['label']}. {field['text']}",
+                        "fields": story["fields"],
+                        "current_field": field["key"],
                         "story_index": story_index,
                     },
                 )
