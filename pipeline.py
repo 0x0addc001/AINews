@@ -851,7 +851,7 @@ FIELD_SPECS = [
     ("problem", "Problem"),
     ("inputs", "Inputs"),
     ("outputs", "Outputs"),
-    ("why_selected", "Why selected"),
+    ("why_selected", "Why recommend"),
 ]
 
 

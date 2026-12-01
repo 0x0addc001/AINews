@@ -136,14 +136,17 @@ FIELD_LABELS = [
     ("problem", "Problem"),
     ("inputs", "Inputs"),
     ("outputs", "Outputs"),
-    ("why_selected", "Why selected"),
+    ("why_selected", "Why recommend"),
 ]
 
 
 def story_fields(story: dict) -> list[dict]:
     existing = story.get("fields") or []
     if isinstance(existing, list) and existing and all(isinstance(item, dict) for item in existing):
-        return existing
+        return [
+            {**item, "label": "Why recommend" if item.get("key") == "why_selected" else item.get("label", "")}
+            for item in existing
+        ]
     values = {key: str(story.get(key, "")).strip() for key, _label in FIELD_LABELS}
     beats = story.get("beats") or []
     abstract = str(story.get("abstract", "")).strip()

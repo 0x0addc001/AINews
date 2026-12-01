@@ -7,7 +7,7 @@ Every day at 08:00, fetch AI news and produce a five-minute English whiteboard b
 1. **Fetch**: only arXiv `cs.AI` / `cs.LG` / `cs.CL` papers submitted in the last 24 hours. If arXiv is quiet (weekend), fall back to the newest 24-hour submission batch and say so in the log.
 2. **Edit**: call the DashScope-compatible LLM configured in `services/api/.env`; select five stories and write a 650–720 word script. Every URL must come from the fetched candidate set.
 3. **Narrate**: Edge TTS `en-US-AndrewNeural` male voice; one audio/SRT per beat so the whiteboard and narration stay in lockstep.
-4. **Whiteboard**: render 1920×1080 slides with Chrome headless: a five-paper agenda, `Authors:`, `Institutions:`, `Problem:`, `Inputs:`, `Outputs:`, `Why selected:`, `Keywords:` and `Link:` in the same blue handwritten style, a method/experiment figure from the paper; the closing slide lists references.
+4. **Whiteboard**: render 1920×1080 slides with Chrome headless: a five-paper agenda, `Authors:`, `Institutions:`, `Problem:`, `Inputs:`, `Outputs:`, `Why recommend:`, `Keywords:` and `Link:` in the same blue handwritten style, a method/experiment figure from the paper; the closing slide lists references.
 5. **Compose**: concatenate the sections with FFmpeg, burn the bottom captions, and emit a 1080p MP4 plus `captions.srt`, `description.txt` and `sources.json`.
 6. **Publish**: the daily runner attempts YouTube upload and appends to the `AI Morning Brief` playlist; without OAuth it keeps the episode local.
 
