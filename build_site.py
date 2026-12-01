@@ -128,6 +128,29 @@ def cache_paper_text(episode: dict) -> None:
         target.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
 
 
+FIELD_LABELS = [
+    ("problem", "Problem"),
+    ("inputs", "Inputs"),
+    ("outputs", "Outputs"),
+    ("why_selected", "Why selected"),
+]
+
+
+def story_fields(story: dict) -> list[dict]:
+    existing = story.get("fields") or []
+    if isinstance(existing, list) and existing and all(isinstance(item, dict) for item in existing):
+        return existing
+    values = {key: str(story.get(key, "")).strip() for key, _label in FIELD_LABELS}
+    beats = story.get("beats") or []
+    abstract = str(story.get("abstract", "")).strip()
+    sentences = [part.strip() for part in re.split(r"(?<=[.!?])\s+", abstract) if part.strip()]
+    values["problem"] = values["problem"] or (beats[0].get("narration", "") if beats else " ".join(sentences[:1]))
+    values["inputs"] = values["inputs"] or "The approach takes the paper's task and data as input."
+    values["outputs"] = values["outputs"] or "It produces a method and evaluated results for that task."
+    values["why_selected"] = values["why_selected"] or (beats[-1].get("narration", "") if beats else " ".join(sentences[1:3]))
+    return [{"key": key, "label": label, "text": values[key]} for key, label in FIELD_LABELS]
+
+
 def parse_episode(path: Path) -> dict:
     script = load_json(path / "script.json")
     sources = load_json(path / "sources.json")
@@ -139,6 +162,7 @@ def parse_episode(path: Path) -> dict:
                 "authors": story.get("authors", []),
                 "institutions": story.get("institutions", []),
                 "abstract": story.get("abstract", ""),
+                "fields": story_fields(story),
                 "keywords": story.get("keywords", []),
                 "url": story.get("url", ""),
                 "image": f"assets/episodes/{path.name}/story-{index + 1}.jpg",
@@ -181,6 +205,10 @@ def cards_html(episode: dict) -> str:
             else ""
         )
         keywords = "".join(f"<span>{html.escape(word)}</span>" for word in story.get("keywords", []))
+        fields_html = "".join(
+            f'<div class="paper-field"><span>{html.escape(field.get("label", ""))}:</span> {html.escape(field.get("text", ""))}</div>'
+            for field in story.get("fields", [])
+        )
         cards.append(
             f'''<article class="paper">
   {image}
@@ -188,7 +216,7 @@ def cards_html(episode: dict) -> str:
     <h3>{html.escape(story["heading"])}</h3>
     <p class="meta"><strong>Authors:</strong> {html.escape(short_authors(story.get("authors", [])) or "Not listed in the paper")}</p>
     <p class="meta"><strong>Institutions:</strong> {html.escape(" · ".join(story.get("institutions", [])) or "Not listed in the paper")}</p>
-    <p class="abstract">{html.escape(story.get("abstract", ""))}</p>
+    <div class="paper-fields">{fields_html}</div>
     <div class="keywords">{keywords}</div>
     <div class="paper-actions">
       <button class="ask-ai" type="button" data-paper="{html.escape(story.get("paper_id", ""))}" data-title="{html.escape(story["heading"])}"><span class="ai-spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><defs><linearGradient id="aiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#4facff"/><stop offset="1" stop-color="#8f6bff"/></linearGradient></defs><path fill="url(#aiGrad)" d="M12 1.8l2.35 7.85L22.2 12l-7.85 2.35L12 22.2l-2.35-7.85L1.8 12l7.85-2.35z"/></svg></span><span>Ask AI</span></button>

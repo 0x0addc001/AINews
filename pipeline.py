@@ -1015,6 +1015,7 @@ def main() -> None:
             )
     outro = {**data["outro"], "references": sources}
     sections.append(("outro", outro))
+    (out / "script.json").write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
     if args.skip_video:
         print("skip-video set; stopping after script")
         return
