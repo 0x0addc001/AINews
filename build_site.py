@@ -62,7 +62,7 @@ def clean_description(path: Path) -> str:
                 paragraphs.append(" ".join(current))
                 current = []
             continue
-        if stripped.startswith("AI Morning Brief"):
+        if stripped.startswith("AI Morning Brief") or stripped.lower().startswith("daily page:"):
             continue
         current.append(stripped)
     if current:
