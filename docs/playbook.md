@@ -14,7 +14,7 @@
 ## 运行
 
 ```bash
-cd ~/Documents/GitHub/0x0addc001/VideoAgent
+cd ~/AINews
 uv run --with httpx --with feedparser --with beautifulsoup4 --with edge-tts \
   python pipeline.py --date "$(date +%F)"
 ```
