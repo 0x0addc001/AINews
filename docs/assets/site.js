@@ -169,6 +169,65 @@
     }
   };
 
+  const escapeHtml = (value) => String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+
+  const renderMarkdown = (value) => {
+    const codeBlocks = [];
+    let text = escapeHtml(value || "");
+    text = text.replace(/```(?:[a-z0-9]+)?\n([\s\S]*?)```/gi, (_, code) => {
+      codeBlocks.push(`<pre><code>${code.trim()}</code></pre>`);
+      return `@@CODE${codeBlocks.length - 1}@@`;
+    });
+    text = text.replace(/`([^`]+)`/g, "<code>$1</code>");
+    text = text.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    text = text.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+    text = text.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noreferrer">$1</a>');
+    const lines = text.split("\n");
+    const out = [];
+    let list = false;
+    for (const raw of lines) {
+      const line = raw.trimEnd();
+      if (/^###\s+/.test(line)) { if (list) { out.push("</ul>"); list = false; } out.push(`<h3>${line.replace(/^###\s+/, "")}</h3>`); }
+      else if (/^##\s+/.test(line)) { if (list) { out.push("</ul>"); list = false; } out.push(`<h2>${line.replace(/^##\s+/, "")}</h2>`); }
+      else if (/^#\s+/.test(line)) { if (list) { out.push("</ul>"); list = false; } out.push(`<h1>${line.replace(/^#\s+/, "")}</h1>`); }
+      else if (/^[-*]\s+/.test(line)) { if (!list) { out.push("<ul>"); list = true; } out.push(`<li>${line.replace(/^[-*]\s+/, "")}</li>`); }
+      else if (!line.trim()) { if (list) { out.push("</ul>"); list = false; } }
+      else { if (list) { out.push("</ul>"); list = false; } out.push(`<p>${line}</p>`); }
+    }
+    if (list) out.push("</ul>");
+    return out.join("").replace(/@@CODE(\d+)@@/g, (_, index) => codeBlocks[Number(index)] || "");
+  };
+
+  const readSSE = async (response, onDelta) => {
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "";
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      let split;
+      while ((split = buffer.indexOf("\n\n")) >= 0) {
+        const event = buffer.slice(0, split);
+        buffer = buffer.slice(split + 2);
+        for (const line of event.split("\n")) {
+          if (!line.startsWith("data:")) continue;
+          const raw = line.slice(5).trim();
+          if (!raw) continue;
+          try {
+            const data = JSON.parse(raw);
+            if (data.delta) onDelta(data.delta);
+          } catch {}
+        }
+      }
+    }
+  };
+
   const renderMessages = () => {
     if (!chatBody) return;
     const chat = chats.get(activeId);
@@ -183,8 +242,10 @@
     for (const message of chat.messages) {
       const bubble = document.createElement("div");
       bubble.className = `message ${message.role}`;
-      const text = document.createElement("p");
-      text.textContent = message.text;
+      const text = document.createElement("div");
+      text.className = "message-body";
+      if (message.role === "assistant") text.innerHTML = renderMarkdown(message.text);
+      else text.textContent = message.text;
       bubble.append(text);
       if (message.cite) {
         const cite = document.createElement("small");
@@ -301,13 +362,23 @@
             body: JSON.stringify({
               language: "en",
               mode: "ainews",
+              stream: true,
               context: buildContext(paper, query),
               messages: history,
             }),
           });
-          if (response.ok) {
-            const data = await response.json();
-            reply = String(data.reply || "").trim() || null;
+          if (response.ok && response.body) {
+            let received = false;
+            await readSSE(response, (delta) => {
+              if (!received) {
+                loading.loading = false;
+                loading.text = "";
+                received = true;
+              }
+              loading.text += delta;
+              renderMessages();
+            });
+            if (received) reply = loading.text.trim() || null;
           }
         } catch (error) {
           reply = null;

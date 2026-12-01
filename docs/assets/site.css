@@ -295,3 +295,28 @@ footer { max-width: 1180px; margin: 0 auto; padding: 26px 28px 60px; border-top:
   color: var(--muted); margin: 0; padding: 0; background: transparent; border: 0;
 }
 .subscribe-open.following-count:hover { color: var(--blue); text-decoration: underline; }
+
+/* Assistant Markdown */
+.message-body { line-height: 1.6; }
+.message-body p { margin: 0 0 8px; white-space: normal; }
+.message-body p:last-child { margin-bottom: 0; }
+.message-body h1, .message-body h2, .message-body h3 {
+  margin: 10px 0 6px; line-height: 1.2; letter-spacing: -.02em;
+  font-family: "Avenir Next", "Helvetica Neue", sans-serif;
+}
+.message-body h1 { font-size: 20px; }
+.message-body h2 { font-size: 18px; }
+.message-body h3 { font-size: 16px; }
+.message-body ul { margin: 4px 0 8px; padding-left: 20px; list-style: disc; }
+.message-body li { margin: 2px 0; }
+.message-body code {
+  padding: 1px 5px; border-radius: 4px; background: rgba(28,26,22,.08);
+  font-family: "SFMono-Regular", Consolas, monospace; font-size: 12.5px;
+}
+.message-body pre {
+  margin: 8px 0; padding: 10px 12px; overflow-x: auto;
+  background: #1c1a16; color: #f7f4e9; border-radius: 8px;
+}
+.message-body pre code { padding: 0; background: transparent; color: inherit; }
+.message-body a { color: var(--blue); text-decoration: underline; }
+.message-body strong { font-weight: 750; }
