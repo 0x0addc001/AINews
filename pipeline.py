@@ -55,37 +55,30 @@ def strip_html(value: str) -> str:
 
 
 def highlight_html(text: str, keywords: list[str]) -> str:
-    value = html.escape(re.sub(r"[*`]", "", text or ""))
-    terms = [re.escape(str(term).strip()) for term in keywords or [] if str(term).strip()]
-    marks = 0
-    if terms:
-        pattern = re.compile(r"(?<![\w-])(?:" + "|".join(sorted(terms, key=len, reverse=True)) + r")(?![\w-])", re.IGNORECASE)
-        value = pattern.sub(lambda match: f"<mark>{match.group(0)}</mark>", value, count=2)
-        marks = value.count("<mark>")
-
-    def add_first(pattern: str) -> bool:
-        nonlocal value
-        parts = re.split(r"(<mark>.*?</mark>)", value, flags=re.DOTALL)
-        for index, part in enumerate(parts):
-            if part.startswith("<mark>"):
-                continue
-            match = re.search(pattern, part)
-            if match:
-                parts[index] = part[:match.start()] + f"<mark>{match.group(0)}</mark>" + part[match.end():]
-                value = "".join(parts)
-                return True
-        return False
-
-    for pattern in (
-        r"(?<![\w.])\d+(?:\.\d+)?%?(?![\w.])",
-        r"\b[A-Z][A-Z0-9-]{1,}\b",
-        r"\b[a-z]{7,}\b",
-    ):
-        if marks >= 2:
-            break
-        if add_first(pattern):
-            marks = value.count("<mark>")
-    return value
+    """Mark the most relevant whole sentences with a translucent blue marker."""
+    value = re.sub(r"[*`]", "", text or "").strip()
+    if not value:
+        return ""
+    terms = [str(term).strip().lower() for term in keywords or [] if str(term).strip()]
+    sentences = [part.strip() for part in re.split(r"(?<=[.!?])\s+", value) if part.strip()]
+    scored = []
+    for index, sentence in enumerate(sentences):
+        lower = sentence.lower()
+        score = sum(3 for term in terms if term in lower)
+        if re.search(r"\d", sentence):
+            score += 1
+        if re.search(r"\b[A-Z]{2,}\b", sentence):
+            score += 1
+        if re.search(r"\b(first|novel|propose|introduce|improv|outperform|key|main|contribution)\b", lower):
+            score += 1
+        scored.append((score, index))
+    selected = {index for score, index in sorted(scored, reverse=True)[:2] if score > 0}
+    if not selected:
+        selected = {0}
+    return " ".join(
+        f"<mark>{html.escape(sentence)}</mark>" if index in selected else html.escape(sentence)
+        for index, sentence in enumerate(sentences)
+    )
 
 def parse_date(value: str | None) -> datetime | None:
     if not value:
@@ -748,11 +741,11 @@ li::marker {{ color:var(--red); }}
 .label {{ display:inline; font-family:inherit; font-size:29px; letter-spacing:0; text-transform:none; color:var(--blue); margin-right:6px; }}
 .fields {{ display:grid; grid-template-columns:1fr; gap:6px; max-width:1380px; margin-top:8px; }}
 .field {{ padding:5px 10px; border-left:5px solid rgba(31,94,255,.32); background:rgba(255,255,255,.36); }}
-.field.current {{ border-left-color:var(--red); background:#fff5bf; }}
+.field.current {{ border-left-color:var(--blue); background:rgba(31,94,255,.055); }}
 .field-label {{ font-size:18px; color:var(--blue); margin-bottom:3px; }}
-.field.current .field-label {{ color:var(--red); }}
+.field.current .field-label {{ color:var(--blue); }}
 .field p {{ margin:0; font-size:17px; line-height:1.24; color:var(--ink); }}
-.field mark, .paper-field mark {{ background:linear-gradient(transparent 45%, #ffe066 45%); color:inherit; padding:0 1px; }}
+.field mark, .paper-field mark {{ background:rgba(31,94,255,.28); color:inherit; padding:0 2px; border-radius:2px; }}
 .keywords {{ font-size:24px; line-height:1.3; color:var(--ink); max-width:1380px; margin-top:10px; }}
 .link {{ font-size:23px; line-height:1.3; color:var(--blue); max-width:1380px; margin-top:10px; }}
 .link .url {{ font-family:inherit; word-break:break-all; color:var(--blue); }}

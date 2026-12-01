@@ -12,7 +12,7 @@
     { code: "cs.NE", name: "Neural & Evolutionary Computing", desc: "neuroevolution, optimization" },
     { code: "stat.ML", name: "Machine Learning (Statistics)", desc: "statistical learning theory" },
   ];
-  const STORAGE_KEY = "ainews.topics";
+  const STORAGE_KEY = "ainews.topics.v2";
 
   const readTopics = () => {
     try {
