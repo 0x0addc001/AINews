@@ -184,21 +184,33 @@ Return ONLY JSON with this shape:
 Candidates:
 {catalogue}
 """
-    response = httpx.post(
-        f"{base.rstrip('/')}/chat/completions",
-        headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
-        json={
-            "model": model,
-            "messages": [
-                {"role": "system", "content": "You are a precise research editor. Output valid JSON only."},
-                {"role": "user", "content": prompt},
-            ],
-            "temperature": 0.4,
-            "max_tokens": 4000,
-        },
-        timeout=120,
-    )
-    response.raise_for_status()
+    response = None
+    last_error: Exception | None = None
+    for attempt in range(3):
+        try:
+            response = httpx.post(
+                f"{base.rstrip('/')}/chat/completions",
+                headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+                json={
+                    "model": model,
+                    "messages": [
+                        {"role": "system", "content": "You are a precise research editor. Output valid JSON only."},
+                        {"role": "user", "content": prompt},
+                    ],
+                    "temperature": 0.4,
+                    "max_tokens": 4000,
+                },
+                timeout=90,
+            )
+            response.raise_for_status()
+            break
+        except Exception as exc:
+            last_error = exc
+            print(f"[editor] attempt {attempt + 1} failed: {exc}")
+            if attempt < 2:
+                time.sleep(6 * (attempt + 1))
+    if response is None or response.status_code >= 400:
+        raise RuntimeError(f"LLM request failed: {last_error}")
     content = response.json()["choices"][0]["message"]["content"]
     content = re.sub(r"^```(?:json)?|```$", "", content.strip(), flags=re.MULTILINE).strip()
     data = json.loads(content)
@@ -821,6 +833,46 @@ def burn_subtitles(video: Path, ass: Path, target: Path) -> None:
     )
 
 
+def fallback_script(items: list[dict], count: int, date_label: str) -> dict:
+    """Keep the daily episode alive when the editor LLM is unavailable."""
+    stories = []
+    for item in items[:count]:
+        sentences = [part.strip() for part in re.split(r"(?<=[.!?])\s+", item["summary"]) if len(part.strip()) > 40]
+        while len(sentences) < 3:
+            sentences.append(item["summary"] or item["title"])
+        chunk = max(1, len(sentences) // 3)
+        beats = []
+        for index in range(3):
+            text = " ".join(sentences[index * chunk : (index + 1) * chunk]) if index < 2 else " ".join(sentences[2 * chunk :])
+            beats.append({"narration": text or item["title"], "bullet": item["title"][:80]})
+        stories.append(
+            {
+                "heading": item["title"][:90],
+                "source": "arXiv",
+                "url": item["url"],
+                "authors": item.get("authors", []),
+                "keywords": item.get("keywords", []),
+                "importance_score": 0,
+                "selection_reason": "Editor LLM unavailable; selected by recency.",
+                "beats": beats,
+            }
+        )
+    return {
+        "episode_title": f"AI Morning Brief - {date_label}",
+        "intro": {
+            "heading": "AI MORNING BRIEF",
+            "narration": f"Good morning. Here are {len(stories)} recent arXiv papers worth your attention.",
+            "bullets": [],
+        },
+        "stories": stories,
+        "outro": {
+            "heading": "That's the brief.",
+            "narration": "Links are on screen and in the description. See you tomorrow.",
+            "bullets": ["Links in the description"],
+        },
+    }
+
+
 def upload_youtube(video: Path, title: str, description: str, privacy: str, thumbnail: Path | None = None) -> str | None:
     if not os.environ.get("DAILY_NEWS_UPLOAD", "0") == "1":
         return None
@@ -871,7 +923,11 @@ def main() -> None:
     count = min(args.stories, len(items))
     if count < 1:
         raise SystemExit("No arXiv papers in the last 24 hours.")
-    data = call_llm(items, date_label, count)
+    try:
+        data = call_llm(items, date_label, count)
+    except Exception as exc:
+        print(f"[editor] LLM unavailable, using extracted fallback: {exc}")
+        data = fallback_script(items, count, date_label)
     (out / "script.json").write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
     selection = [
         {
