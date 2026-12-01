@@ -729,8 +729,8 @@ li::marker {{ color:var(--red); }}
 .field-text {{ font-size:17px; line-height:1.3; color:var(--ink); }}
 .keywords {{ font-size:24px; line-height:1.3; color:var(--ink); max-width:1380px; margin-top:12px; }}
 .keywords .tag {{ margin-right:10px; }}
-.keywords .k0 {{ color:#c8402b; }} .keywords .k1 {{ color:#b06a3b; }} .keywords .k2 {{ color:#0a7b3e; }}
-.keywords .k3 {{ color:#6b3fa0; }} .keywords .k4 {{ color:#0a6f8a; }} .keywords .k5 {{ color:#a32b72; }}
+.keywords .k0 {{ color:#e63946; }} .keywords .k1 {{ color:#e07a1f; }} .keywords .k2 {{ color:#00a651; }}
+.keywords .k3 {{ color:#7c4dff; }} .keywords .k4 {{ color:#008fc7; }} .keywords .k5 {{ color:#d81b8c; }}
 .link {{ font-size:23px; line-height:1.3; color:var(--blue); max-width:1380px; margin-top:12px; }}
 .link .url {{ font-family:inherit; word-break:break-all; color:var(--blue); }}
 .refs {{ list-style:none; padding:0; margin:14px 0 0; display:grid; gap:14px; max-width:1540px; }}
