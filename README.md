@@ -1,6 +1,6 @@
 # AINews
 
-A daily five-minute arXiv briefing. At 06:00 the pipeline picks the most
+A daily five-minute arXiv briefing. At 08:00 the pipeline picks the most
 important AI papers from the last 24 hours, writes a research-style script,
 narrates it, renders a whiteboard with the paper's own method/experiment
 figure, authors, institutions and abstract, and writes a captioned MP4 plus a
@@ -74,7 +74,7 @@ inputs. The score is a sorting aid, not a scientific ranking.
 
 ## Schedule
 
-The macOS launchd job `com.ainews.daily` runs `run-daily.sh` at **06:00 local
+The macOS launchd job `com.ainews.daily` runs `run-daily.sh` at **08:00 local
 time** every day.
 
 ```bash
@@ -85,7 +85,7 @@ launchctl print gui/$(id -u)/com.ainews.daily | grep -E 'state|runs'
 ```
 
 - Log: `~/Library/Logs/ainews-daily.log`
-- If the Mac is asleep at 06:00, launchd runs the job on the next wake.
+- If the Mac is asleep at 08:00, launchd runs the job on the next wake.
 - If the Mac is powered off, the missed day is not backfilled.
 - The job is independent of whether the VideoAgent app or this editor is open.
 

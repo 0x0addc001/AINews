@@ -1,6 +1,6 @@
 # 每日 AI 晨会视频
 
-每天 06:00 自动抓取 AI 新闻，生成一条约 5 分钟的英文白板讲解视频；开头先列今日目录，字幕烧进画面，选题附带真实链接。
+每天 08:00 自动抓取 AI 新闻，生成一条约 5 分钟的英文白板讲解视频；开头先列今日目录，字幕烧进画面，选题附带真实链接。
 
 ## 流水线
 
@@ -23,7 +23,7 @@ uv run --with httpx --with feedparser --with beautifulsoup4 --with edge-tts \
 
 ## 定时
 
-launchd 任务 `com.ainews.daily` 每天 06:00 运行 `run-daily.sh`。Mac 睡眠时会在下次唤醒执行；关机不会补跑。
+launchd 任务 `com.ainews.daily` 每天 08:00 运行 `run-daily.sh`。Mac 睡眠时会在下次唤醒执行；关机不会补跑。
 
 ```bash
 cp com.ainews.daily.plist ~/Library/LaunchAgents/

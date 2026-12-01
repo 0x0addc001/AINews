@@ -1,6 +1,6 @@
 # Daily AI Morning Brief
 
-Every day at 06:00, fetch AI news and produce a five-minute English whiteboard briefing. The opening lists the day's stories, captions are burned in, and every story keeps its real source link.
+Every day at 08:00, fetch AI news and produce a five-minute English whiteboard briefing. The opening lists the day's stories, captions are burned in, and every story keeps its real source link.
 
 ## Pipeline
 
@@ -23,7 +23,7 @@ Output: `episodes/YYYY-MM-DD/`.
 
 ## Schedule
 
-The launchd job `com.ainews.daily` runs `run-daily.sh` at 06:00 daily. A sleeping Mac runs it on the next wake; a powered-off Mac does not backfill.
+The launchd job `com.ainews.daily` runs `run-daily.sh` at 08:00 daily. A sleeping Mac runs it on the next wake; a powered-off Mac does not backfill.
 
 ```bash
 cp com.ainews.daily.plist ~/Library/LaunchAgents/
