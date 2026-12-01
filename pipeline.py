@@ -1029,10 +1029,11 @@ def main() -> None:
     total_seconds = sum(duration(audio) for _, _, audio, _ in audio_paths)
     print(f"[tts] total {total_seconds:.1f}s")
 
-    if args.target_seconds > 0 and total_seconds > args.target_seconds * 1.06:
-        rate_percent = max(0, min(30, round((total_seconds / args.target_seconds - 1) * 100)))
+    audio_target = max(60.0, args.target_seconds - 0.6 * len(audio_paths)) if args.target_seconds > 0 else 0
+    if audio_target and total_seconds > audio_target * 1.02:
+        rate_percent = max(0, min(30, round((total_seconds / audio_target - 1) * 100)))
         rate = f"{rate_percent:+d}%"
-        print(f"[tts] speeding up to {rate} for a {args.target_seconds}s target")
+        print(f"[tts] speeding up to {rate} for a {args.target_seconds}s video target")
         audio_paths = []
         for stem, section in sections:
             text = section.get("narration", "").strip()
