@@ -212,7 +212,8 @@ def cards_html(episode: dict) -> str:
             else ""
         )
         keywords = '<strong class="keyword-label">Keywords:</strong>' + "".join(
-            f"<span>#{html.escape(word)}</span>" for word in story.get("keywords", [])
+            f'<span class="keyword-tag k{index % 6}"># {html.escape(word)}</span>'
+            for index, word in enumerate(story.get("keywords", []))
         )
         fields_html = "".join(
             f'<div class="paper-field"><strong>{html.escape(field.get("label", ""))}:</strong> {highlight_html(field.get("text", ""), story.get("keywords", []))}</div>'

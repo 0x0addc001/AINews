@@ -336,3 +336,11 @@ footer { max-width: 1180px; margin: 0 auto; padding: 26px 28px 60px; border-top:
 .paper-fields { margin: 0 0 6px; gap: 6px; }
 .paper-field { margin: 0; }
 .keywords { margin: 0 0 6px; }
+
+/* Distinct keyword tag colors */
+.keywords .keyword-tag.k0 { color: #b42318; border-color: rgba(180,35,24,.35); background: rgba(180,35,24,.06); }
+.keywords .keyword-tag.k1 { color: #9a5b13; border-color: rgba(154,91,19,.35); background: rgba(154,91,19,.06); }
+.keywords .keyword-tag.k2 { color: #0a7b3e; border-color: rgba(10,123,62,.35); background: rgba(10,123,62,.06); }
+.keywords .keyword-tag.k3 { color: #6b3fa0; border-color: rgba(107,63,160,.35); background: rgba(107,63,160,.06); }
+.keywords .keyword-tag.k4 { color: #0a6f8a; border-color: rgba(10,111,138,.35); background: rgba(10,111,138,.06); }
+.keywords .keyword-tag.k5 { color: #a32b72; border-color: rgba(163,43,114,.35); background: rgba(163,43,114,.06); }
