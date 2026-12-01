@@ -70,6 +70,39 @@ def clean_description(path: Path) -> str:
     return " ".join(paragraphs).strip()
 
 
+def highlight_html(text: str, keywords: list[str]) -> str:
+    value = html.escape(re.sub(r"[*`]", "", text or ""))
+    terms = [re.escape(str(term).strip()) for term in keywords or [] if str(term).strip()]
+    marks = 0
+    if terms:
+        pattern = re.compile(r"(?<![\w-])(?:" + "|".join(sorted(terms, key=len, reverse=True)) + r")(?![\w-])", re.IGNORECASE)
+        value = pattern.sub(lambda match: f"<mark>{match.group(0)}</mark>", value, count=2)
+        marks = value.count("<mark>")
+
+    def add_first(pattern: str) -> bool:
+        nonlocal value
+        parts = re.split(r"(<mark>.*?</mark>)", value, flags=re.DOTALL)
+        for index, part in enumerate(parts):
+            if part.startswith("<mark>"):
+                continue
+            match = re.search(pattern, part)
+            if match:
+                parts[index] = part[:match.start()] + f"<mark>{match.group(0)}</mark>" + part[match.end():]
+                value = "".join(parts)
+                return True
+        return False
+
+    for pattern in (
+        r"(?<![\w.])\d+(?:\.\d+)?%?(?![\w.])",
+        r"\b[A-Z][A-Z0-9-]{1,}\b",
+        r"\b[a-z]{7,}\b",
+    ):
+        if marks >= 2:
+            break
+        if add_first(pattern):
+            marks = value.count("<mark>")
+    return value
+
 def short_authors(authors: list[str]) -> str:
     authors = [name for name in authors if name]
     if len(authors) > 4:
@@ -206,7 +239,7 @@ def cards_html(episode: dict) -> str:
         )
         keywords = "".join(f"<span>{html.escape(word)}</span>" for word in story.get("keywords", []))
         fields_html = "".join(
-            f'<div class="paper-field"><span>{html.escape(field.get("label", ""))}:</span> {html.escape(field.get("text", ""))}</div>'
+            f'<div class="paper-field"><span>{html.escape(field.get("label", ""))}:</span> {highlight_html(field.get("text", ""), story.get("keywords", []))}</div>'
             for field in story.get("fields", [])
         )
         cards.append(

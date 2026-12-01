@@ -326,3 +326,8 @@ footer { max-width: 1180px; margin: 0 auto; padding: 26px 28px 60px; border-top:
 .paper-field { font-size: 13px; line-height: 1.5; color: #3b3425; }
 .paper-field span { display: block; color: var(--blue); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 2px; }
 @media (max-width: 800px) { .paper-fields { grid-template-columns: 1fr; } }
+
+/* Four fields stacked vertically */
+.paper-fields { grid-template-columns: 1fr; gap: 12px; }
+.paper-field { font-size: 14px; line-height: 1.5; }
+.paper-field mark { background: linear-gradient(transparent 45%, #ffe066 45%); color: inherit; padding: 0 1px; }

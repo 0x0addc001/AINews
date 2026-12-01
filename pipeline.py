@@ -54,6 +54,39 @@ def strip_html(value: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(text)).strip()
 
 
+def highlight_html(text: str, keywords: list[str]) -> str:
+    value = html.escape(re.sub(r"[*`]", "", text or ""))
+    terms = [re.escape(str(term).strip()) for term in keywords or [] if str(term).strip()]
+    marks = 0
+    if terms:
+        pattern = re.compile(r"(?<![\w-])(?:" + "|".join(sorted(terms, key=len, reverse=True)) + r")(?![\w-])", re.IGNORECASE)
+        value = pattern.sub(lambda match: f"<mark>{match.group(0)}</mark>", value, count=2)
+        marks = value.count("<mark>")
+
+    def add_first(pattern: str) -> bool:
+        nonlocal value
+        parts = re.split(r"(<mark>.*?</mark>)", value, flags=re.DOTALL)
+        for index, part in enumerate(parts):
+            if part.startswith("<mark>"):
+                continue
+            match = re.search(pattern, part)
+            if match:
+                parts[index] = part[:match.start()] + f"<mark>{match.group(0)}</mark>" + part[match.end():]
+                value = "".join(parts)
+                return True
+        return False
+
+    for pattern in (
+        r"(?<![\w.])\d+(?:\.\d+)?%?(?![\w.])",
+        r"\b[A-Z][A-Z0-9-]{1,}\b",
+        r"\b[a-z]{7,}\b",
+    ):
+        if marks >= 2:
+            break
+        if add_first(pattern):
+            marks = value.count("<mark>")
+    return value
+
 def parse_date(value: str | None) -> datetime | None:
     if not value:
         return None
@@ -643,7 +676,7 @@ def slide_html(section: dict, *, date_label: str, kind: str, index: int, total: 
     fields_html = "".join(
         f'<div class="field{" current" if field.get("key") == current_field else ""}">'
         f'<div class="field-label">{html.escape(field.get("label", ""))}</div>'
-        f'<p>{html.escape(field.get("text", ""))}</p></div>'
+        f'<p>{highlight_html(field.get("text", ""), section.get("keywords", []))}</p></div>'
         for field in fields
     )
     meta_html = (
@@ -713,14 +746,15 @@ li::marker {{ color:var(--red); }}
 .intro .sub {{ font-size:38px; color:#5b554a; margin-top:22px; }}
 .meta {{ font-size:29px; line-height:1.25; color:#3b3425; max-width:1380px; margin:0 0 12px; }}
 .label {{ display:inline; font-family:inherit; font-size:29px; letter-spacing:0; text-transform:none; color:var(--blue); margin-right:6px; }}
-.fields {{ display:grid; grid-template-columns:1fr 1fr; gap:12px 26px; max-width:1380px; margin-top:10px; }}
-.field {{ padding:10px 14px; border-left:5px solid rgba(31,94,255,.32); background:rgba(255,255,255,.36); }}
+.fields {{ display:grid; grid-template-columns:1fr; gap:6px; max-width:1380px; margin-top:8px; }}
+.field {{ padding:5px 10px; border-left:5px solid rgba(31,94,255,.32); background:rgba(255,255,255,.36); }}
 .field.current {{ border-left-color:var(--red); background:#fff5bf; }}
-.field-label {{ font-size:20px; color:var(--blue); margin-bottom:3px; }}
+.field-label {{ font-size:18px; color:var(--blue); margin-bottom:3px; }}
 .field.current .field-label {{ color:var(--red); }}
-.field p {{ margin:0; font-size:20px; line-height:1.32; color:var(--ink); }}
-.keywords {{ font-size:26px; line-height:1.3; color:var(--ink); max-width:1380px; margin-top:10px; }}
-.link {{ font-size:25px; line-height:1.3; color:var(--blue); max-width:1380px; margin-top:10px; }}
+.field p {{ margin:0; font-size:17px; line-height:1.24; color:var(--ink); }}
+.field mark, .paper-field mark {{ background:linear-gradient(transparent 45%, #ffe066 45%); color:inherit; padding:0 1px; }}
+.keywords {{ font-size:24px; line-height:1.3; color:var(--ink); max-width:1380px; margin-top:10px; }}
+.link {{ font-size:23px; line-height:1.3; color:var(--blue); max-width:1380px; margin-top:10px; }}
 .link .url {{ font-family:inherit; word-break:break-all; color:var(--blue); }}
 .refs {{ list-style:none; padding:0; margin:14px 0 0; display:grid; gap:14px; max-width:1540px; }}
 .refs li {{ border-left:7px solid var(--blue); padding-left:20px; }}
