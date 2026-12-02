@@ -33,7 +33,7 @@ CHROME = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 VOICE = "en-US-AndrewNeural"
 OUTPUT_ROOT = PROJECT_ROOT / "episodes"
 ARXIV_URL = (
-    "http://export.arxiv.org/api/query?"
+    "https://export.arxiv.org/api/query?"
     "search_query=cat:cs.AI+OR+cat:cs.LG+OR+cat:cs.CL"
     "&sortBy=submittedDate&sortOrder=descending&max_results=100"
 )
@@ -103,6 +103,10 @@ def fetch_arxiv() -> list[dict]:
     items: list[dict] = []
     try:
         feed = feedparser.parse(ARXIV_URL)
+        if not feed.entries:
+            print(f"[fetch] arXiv returned no entries (HTTP {getattr(feed, 'status', 'unknown')}); retrying")
+            time.sleep(3)
+            feed = feedparser.parse(ARXIV_URL)
         for entry in feed.entries[:80]:
             add_item(
                 items,
@@ -115,7 +119,32 @@ def fetch_arxiv() -> list[dict]:
                 keywords=[tag.get("term", "") for tag in entry.get("tags", [])],
             )
     except Exception as exc:
-        print(f"[fetch] arXiv failed: {exc}")
+        print(f"[fetch] arXiv API failed: {exc}")
+    if items:
+        return items
+
+    # The export API is sometimes blocked from residential IPs; the RSS feeds
+    # carry the same new-submission records and remain reachable.
+    for category in ("cs.AI", "cs.LG", "cs.CL"):
+        feed = feedparser.parse(f"https://rss.arxiv.org/rss/{category}")
+        for entry in feed.entries[:80]:
+            announce = str(entry.get("arxiv_announce_type", "")).lower()
+            if announce and announce not in {"new", "replace"}:
+                continue
+            summary = entry.get("summary", "")
+            summary = re.sub(r"^\s*arXiv:\S+\s+Announce Type:\s*\w+\s*", "", summary, flags=re.IGNORECASE)
+            summary = re.sub(r"^\s*Abstract:\s*", "", summary, flags=re.IGNORECASE)
+            add_item(
+                items,
+                source="arXiv",
+                title=entry.get("title", ""),
+                url=entry.get("link", ""),
+                summary=summary,
+                published=parse_date(entry.get("published")),
+                authors=[author.get("name", "") for author in entry.get("authors", [])],
+                keywords=[tag.get("term", "") for tag in entry.get("tags", [])],
+            )
+    print(f"[fetch] arXiv RSS fallback: {len(items)} entries")
     return items
 
 
