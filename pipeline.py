@@ -731,7 +731,7 @@ body {{
 .top .dot {{ width:14px; height:14px; border-radius:50%; background:var(--red); }}
 .date {{ position:absolute; right:72px; top:48px; font-size:24px; color:#6c665b; }}
 .rule {{ position:absolute; left:72px; right:72px; top:96px; height:3px; background:var(--ink); opacity:.22; }}
-.content {{ position:absolute; left:72px; top:140px; bottom:300px; width:1380px; display:flex; flex-direction:column; justify-content:center; }}
+.content {{ position:absolute; left:72px; top:140px; bottom:300px; width:1776px; display:flex; flex-direction:column; justify-content:center; }}
 .number {{ font-family:"Chalkboard","Bradley Hand",cursive; font-size:150px; line-height:.85; color:var(--blue); opacity:.9; margin-bottom:4px; }}
 h1 {{ margin:6px 0 28px; font-size:88px; line-height:1.0; max-width:1320px; }}
 ul {{ margin:0; padding-left:44px; }}
@@ -749,18 +749,18 @@ li::marker {{ color:var(--red); }}
 .badge {{ position:absolute; right:88px; top:170px; font-size:22px; letter-spacing:.12em; color:var(--blue); text-transform:uppercase; }}
 .intro h1 {{ font-size:120px; max-width:1280px; }}
 .intro .sub {{ font-size:38px; color:#5b554a; margin-top:22px; }}
-.meta {{ font-size:29px; line-height:1.25; color:#3b3425; max-width:1380px; margin:0 0 12px; }}
-.label {{ display:inline; font-family:inherit; font-size:29px; letter-spacing:0; text-transform:none; color:var(--blue); margin-right:6px; }}
-.fields {{ display:grid; grid-template-columns:1fr; gap:12px; max-width:1380px; margin-top:12px; }}
+.meta {{ font-size:34px; line-height:1.25; color:#3b3425; max-width:1760px; margin:0 0 12px; }}
+.label {{ display:inline; font-family:inherit; font-size:34px; letter-spacing:0; text-transform:none; color:var(--blue); margin-right:6px; }}
+.fields {{ display:grid; grid-template-columns:1fr; gap:8px; max-width:1760px; margin-top:10px; }}
 .field {{ padding:0 10px; border-left:5px solid rgba(31,94,255,.32); background:rgba(255,255,255,.36); }}
 .field.current {{ border-left-color:var(--blue); background:rgba(31,94,255,.055); }}
-.field .label {{ font-size:29px; margin-right:4px; }}
-.field-text {{ font-size:17px; line-height:1.3; color:var(--ink); }}
-.keywords {{ font-size:24px; line-height:1.3; color:var(--ink); max-width:1380px; margin-top:12px; }}
+.field .label {{ font-size:34px; margin-right:4px; }}
+.field-text {{ font-size:20px; line-height:1.28; color:var(--ink); }}
+.keywords {{ font-size:26px; line-height:1.3; color:var(--ink); max-width:1760px; margin-top:8px; }}
 .keywords .tag {{ margin-right:10px; }}
 .keywords .k0 {{ color:#e63946; }} .keywords .k1 {{ color:#e07a1f; }} .keywords .k2 {{ color:#00a651; }}
 .keywords .k3 {{ color:#7c4dff; }} .keywords .k4 {{ color:#008fc7; }} .keywords .k5 {{ color:#d81b8c; }}
-.link {{ font-size:23px; line-height:1.3; color:var(--blue); max-width:1380px; margin-top:12px; }}
+.link {{ font-size:25px; line-height:1.3; color:var(--blue); max-width:1760px; margin-top:8px; }}
 .link .url {{ font-family:inherit; word-break:break-all; color:var(--blue); }}
 .refs {{ list-style:none; padding:0; margin:14px 0 0; display:grid; gap:14px; max-width:1540px; }}
 .refs li {{ border-left:7px solid var(--blue); padding-left:20px; }}
