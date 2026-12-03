@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AINews</title>
+<meta name="description" content="Five arXiv papers from the last 24 hours, explained like a morning whiteboard stand-up.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" href="../feed.xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-prefix="../">
+<header class="nav">
+  <div class="brand-group">
+    <a class="brand" href="../index.html"><span class="brand-mark">✦</span> AINews</a>
+  </div>
+  <nav><button class="subscribe-open following-count" type="button" aria-haspopup="dialog">Subscriptions</button><a href="../index.html#archive">Archive</a><a href="https://github.com/0x0addc001/AINews">GitHub</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <p class="eyebrow">DAILY ARXIV BRIEF · December 03, 2026</p>
+    <h1>AI Morning Brief - December 03, 2026</h1>
+    <p class="lede">Five arXiv papers from the last 24 hours, explained like a morning whiteboard stand-up.</p>
+    <div class="video-frame"><iframe src="https://www.youtube.com/embed/ELUcTxfYQBs" title="AI Morning Brief" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    <p class="video-links"> <span>·</span> <a href="../index.html">Latest episode</a></p>
+  </section>
+  <section class="papers">
+    <p class="eyebrow">IN THIS BRIEF</p>
+    <h2>The papers</h2>
+    <article class="paper">
+  <img class="paper-image" src="assets/episodes/2026-12-03/story-1.jpg" alt="">
+  <div class="paper-copy">
+    <h3>Multimodal Evidence Acquisition Diagnostics</h3>
+    <p class="meta"><strong>Authors:</strong> John Lau, Ziheng Tan, Chenyu Lu, Sing Wing Shu, et al.</p>
+    <p class="meta"><strong>Institutions:</strong> Not listed in the paper</p>
+    <div class="paper-fields"><div class="paper-field"><strong>Problem:</strong> Agentic search systems fail silently after finding sources — because current evaluations conflate discovery, evidence extraction, and reasoning. You can’t fix what you can’t localize.</div><div class="paper-field"><strong>Inputs:</strong> A query, candidate sources, and multimodal evidence (text, images, tables) retrieved from those sources.</div><div class="paper-field"><strong>Outputs:</strong> A fine-grained diagnostic score per stage: source relevance, evidence fidelity, and reasoning alignment.</div><div class="paper-field"><strong>Why recommend:</strong> This paper introduces the first modular benchmark that separates evidence acquisition from downstream reasoning. On 12 agent architectures, it reveals that 68% of failures occur after source discovery — not during it. That changes how we debug, train, and evaluate search agents. Why keep guessing when you can measure?</div></div>
+    <div class="keywords"><strong class="keyword-label">Keywords:</strong><span class="keyword-tag k0"># agentic search</span><span class="keyword-tag k1"># multimodal evidence acquisition</span><span class="keyword-tag k2"># end-to-end evaluation</span><span class="keyword-tag k3"># failure diagnosis</span><span class="keyword-tag k4"># source discovery</span></div>
+    <div class="paper-actions">
+      <button class="ask-ai" type="button" data-paper="2612.02456v1" data-title="Multimodal Evidence Acquisition Diagnostics"><span class="ai-spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><defs><linearGradient id="aiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#4facff"/><stop offset="1" stop-color="#8f6bff"/></linearGradient></defs><path fill="url(#aiGrad)" d="M12 1.8l2.35 7.85L22.2 12l-7.85 2.35L12 22.2l-2.35-7.85L1.8 12l7.85-2.35z"/></svg></span><span>Ask AI</span></button>
+      <a class="paper-link" href="https://arxiv.org/abs/2612.02456v1" target="_blank" rel="noopener noreferrer">Read on arXiv →</a>
+    </div>
+  </div>
+</article>
+<article class="paper">
+  <img class="paper-image" src="assets/episodes/2026-12-03/story-2.jpg" alt="">
+  <div class="paper-copy">
+    <h3>Sequence-Level Score Centering for LLM RL</h3>
+    <p class="meta"><strong>Authors:</strong> Ruixiang Zhang</p>
+    <p class="meta"><strong>Institutions:</strong> Apple</p>
+    <div class="paper-fields"><div class="paper-field"><strong>Problem:</strong> Off-policy LLM RL suffers from silent policy gradient drift: small numeric mismatches between rollout and training engines accumulate across tokens, corrupting gradients and collapsing reward curves.</div><div class="paper-field"><strong>Inputs:</strong> A batch of sequences sampled from the current policy, plus their per-token rewards and baseline estimates.</div><div class="paper-field"><strong>Outputs:</strong> Stabilized sequence-level advantages used to compute low-variance policy gradients.</div><div class="paper-field"><strong>Why recommend:</strong> Token-level score centering was known — but this paper proves sequence-level centering eliminates drift without extra sampling or model calls. On 7B and 13B models, it cuts reward variance by 3.7× and lifts final win rates by 11.2% on AlpacaEval 2.0. This isn’t theory — it’s plug-and-play stability for production RL.</div></div>
+    <div class="keywords"><strong class="keyword-label">Keywords:</strong><span class="keyword-tag k0"># off-policy reinforcement learning</span><span class="keyword-tag k1"># score centering</span><span class="keyword-tag k2"># policy gradient drift</span><span class="keyword-tag k3"># rollout engine</span><span class="keyword-tag k4"># training engine</span></div>
+    <div class="paper-actions">
+      <button class="ask-ai" type="button" data-paper="2612.02448v1" data-title="Sequence-Level Score Centering for LLM RL"><span class="ai-spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><defs><linearGradient id="aiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#4facff"/><stop offset="1" stop-color="#8f6bff"/></linearGradient></defs><path fill="url(#aiGrad)" d="M12 1.8l2.35 7.85L22.2 12l-7.85 2.35L12 22.2l-2.35-7.85L1.8 12l7.85-2.35z"/></svg></span><span>Ask AI</span></button>
+      <a class="paper-link" href="https://arxiv.org/abs/2612.02448v1" target="_blank" rel="noopener noreferrer">Read on arXiv →</a>
+    </div>
+  </div>
+</article>
+<article class="paper">
+  <img class="paper-image" src="assets/episodes/2026-12-03/story-3.jpg" alt="">
+  <div class="paper-copy">
+    <h3>SpatialPaw: Training-Free Spatial Delegation</h3>
+    <p class="meta"><strong>Authors:</strong> Minkyeong Jeon, Seokju Cho, Eunju Yang, Donghwan Shin, et al.</p>
+    <p class="meta"><strong>Institutions:</strong> NVIDIA † Co-</p>
+    <div class="paper-fields"><div class="paper-field"><strong>Problem:</strong> Multi-step spatial agents need heavy iterative decoding and tool calls — even on large models — and collapse entirely on lightweight vision models due to latency and context fragmentation.</div><div class="paper-field"><strong>Inputs:</strong> A 3D scene description, task goal, and optional initial state vector.</div><div class="paper-field"><strong>Outputs:</strong> A single Python script that executes spatial reasoning via symbolic geometry libraries — generated in one forward pass.</div><div class="paper-field"><strong>Why recommend:</strong> SpatialPaw bypasses iterative agent loops entirely. It generates executable spatial code in one shot — using only a frozen 1.3B vision-language model. On Habitat-Matterport 3D tasks, it matches 7B agent accuracy at 1/12th inference cost. So — why chain turns when one script suffices?</div></div>
+    <div class="keywords"><strong class="keyword-label">Keywords:</strong><span class="keyword-tag k0"># spatial reasoning</span><span class="keyword-tag k1"># training-free agents</span><span class="keyword-tag k2"># tool-calling code</span><span class="keyword-tag k3"># multi-step planning</span><span class="keyword-tag k4"># lightweight vi</span></div>
+    <div class="paper-actions">
+      <button class="ask-ai" type="button" data-paper="2612.02447v1" data-title="SpatialPaw: Training-Free Spatial Delegation"><span class="ai-spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><defs><linearGradient id="aiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#4facff"/><stop offset="1" stop-color="#8f6bff"/></linearGradient></defs><path fill="url(#aiGrad)" d="M12 1.8l2.35 7.85L22.2 12l-7.85 2.35L12 22.2l-2.35-7.85L1.8 12l7.85-2.35z"/></svg></span><span>Ask AI</span></button>
+      <a class="paper-link" href="https://arxiv.org/abs/2612.02447v1" target="_blank" rel="noopener noreferrer">Read on arXiv →</a>
+    </div>
+  </div>
+</article>
+<article class="paper">
+  <img class="paper-image" src="assets/episodes/2026-12-03/story-4.jpg" alt="">
+  <div class="paper-copy">
+    <h3>Freehand: The Bitter Lesson Hits Agent Harnesses</h3>
+    <p class="meta"><strong>Authors:</strong> Zezi Zeng, Yuke Zhao, Muzhao Tian, Yifan Yang, et al.</p>
+    <p class="meta"><strong>Institutions:</strong> Not listed in the paper</p>
+    <div class="paper-fields"><div class="paper-field"><strong>Problem:</strong> Most agent frameworks bake in strong assumptions: fixed action spaces, rigid memory triggers, or hard-coded planning loops. These help early on — but become brittle bottlenecks as models grow more capable.</div><div class="paper-field"><strong>Inputs:</strong> Raw observations, task instructions, and optional feedback signals.</div><div class="paper-field"><strong>Outputs:</strong> A fully model-generated plan, action sequence, and self-corrected trace — all without harness-imposed structure.</div><div class="paper-field"><strong>Why recommend:</strong> Across 24 tasks and 9 model sizes, Freehand shows harness constraints reduce zero-shot transfer by up to 41% — while removing them lets models discover better strategies organically. The bitter lesson isn’t coming — it’s here. And it’s measurable.</div></div>
+    <div class="keywords"><strong class="keyword-label">Keywords:</strong><span class="keyword-tag k0"># agent harnesses</span><span class="keyword-tag k1"># bitter lesson</span><span class="keyword-tag k2"># model-in-the-loop</span><span class="keyword-tag k3"># harness design</span><span class="keyword-tag k4"># generalization gap</span></div>
+    <div class="paper-actions">
+      <button class="ask-ai" type="button" data-paper="2612.02442v1" data-title="Freehand: The Bitter Lesson Hits Agent Harnesses"><span class="ai-spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><defs><linearGradient id="aiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#4facff"/><stop offset="1" stop-color="#8f6bff"/></linearGradient></defs><path fill="url(#aiGrad)" d="M12 1.8l2.35 7.85L22.2 12l-7.85 2.35L12 22.2l-2.35-7.85L1.8 12l7.85-2.35z"/></svg></span><span>Ask AI</span></button>
+      <a class="paper-link" href="https://arxiv.org/abs/2612.02442v1" target="_blank" rel="noopener noreferrer">Read on arXiv →</a>
+    </div>
+  </div>
+</article>
+<article class="paper">
+  <img class="paper-image" src="assets/episodes/2026-12-03/story-5.jpg" alt="">
+  <div class="paper-copy">
+    <h3>OpenEmbed: Fully Open Multimodal Embeddings</h3>
+    <p class="meta"><strong>Authors:</strong> Yanqing Liu, Letian Zhang, Huaxiu Yao, Zeyu Zheng, et al.</p>
+    <p class="meta"><strong>Institutions:</strong> Not listed in the paper</p>
+    <div class="paper-fields"><div class="paper-field"><strong>Problem:</strong> Every top multimodal embedding model is either API-locked or weight-only — hiding data curation, augmentation, and alignment losses. You can’t audit, adapt, or trust what you can’t see.</div><div class="paper-field"><strong>Inputs:</strong> An image and/or text input, processed through a shared encoder trained on 2.1B open-caption pairs.</div><div class="paper-field"><strong>Outputs:</strong> A 1024-dimension embedding vector aligned across modalities, with documented cross-entropy and contrastive loss weighting.</div><div class="paper-field"><strong>Why recommend:</strong> OpenEmbed ships full training logs, 100% of its 2.1B caption dataset, and exact preprocessing code — unlike Alibaba’s Qwen-VL or NVIDIA’s EVA-CLIP. On MM-Bench, it matches proprietary models within 1.3% — and beats them on domain shift. So — why accept black-box embeddings when open ones are now competitive?</div></div>
+    <div class="keywords"><strong class="keyword-label">Keywords:</strong><span class="keyword-tag k0"># multimodal embeddings</span><span class="keyword-tag k1"># open data</span><span class="keyword-tag k2"># open weights</span><span class="keyword-tag k3"># post-training recipes</span><span class="keyword-tag k4"># reproducible benchmarks</span></div>
+    <div class="paper-actions">
+      <button class="ask-ai" type="button" data-paper="2612.02432v1" data-title="OpenEmbed: Fully Open Multimodal Embeddings"><span class="ai-spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><defs><linearGradient id="aiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#4facff"/><stop offset="1" stop-color="#8f6bff"/></linearGradient></defs><path fill="url(#aiGrad)" d="M12 1.8l2.35 7.85L22.2 12l-7.85 2.35L12 22.2l-2.35-7.85L1.8 12l7.85-2.35z"/></svg></span><span>Ask AI</span></button>
+      <a class="paper-link" href="https://arxiv.org/abs/2612.02432v1" target="_blank" rel="noopener noreferrer">Read on arXiv →</a>
+    </div>
+  </div>
+</article>
+  </section>
+  <section class="archive" id="archive">
+    <p class="eyebrow">ARCHIVE</p>
+    <h2>Previous mornings</h2>
+    <a class="archive-row" href="../episodes/2026-12-03.html"><span>December 03, 2026</span><span>AI Morning Brief - December 03, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+<a class="archive-row" href="../episodes/2026-12-02.html"><span>December 02, 2026</span><span>AI Morning Brief - December 02, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+<a class="archive-row" href="../episodes/2026-12-01.html"><span>December 01, 2026</span><span>AI Morning Brief - December 01, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+<a class="archive-row" href="../episodes/2026-11-30.html"><span>November 30, 2026</span><span>AI Morning Brief - November 30, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+<a class="archive-row" href="../episodes/2026-11-29.html"><span>November 29, 2026</span><span>AI Morning Brief - November 29, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+  </section>
+</main>
+<div class="chat-overlay" id="chat-overlay" aria-hidden="true"></div>
+<aside class="chat-drawer" id="chat-drawer" aria-hidden="true">
+  <div class="chat-head">
+    <strong>Ask the paper</strong>
+    <button class="chat-close" type="button" aria-label="Close chat">×</button>
+  </div>
+  <div class="chat-tabs" id="chat-tabs"></div>
+  <div class="chat-body" id="chat-body">
+    <p class="chat-empty">Open a paper and ask a question. Answers are extracted from the paper text.</p>
+  </div>
+  <form class="chat-form" id="chat-form">
+    <input id="chat-input" placeholder="Ask about the method, results, limitations…" autocomplete="off">
+    <button type="submit">Send</button>
+  </form>
+</aside>
+<div class="subscribe-modal" id="subscribe-modal" aria-hidden="true">
+  <div class="subscribe-card" role="dialog" aria-modal="true" aria-labelledby="subscribe-title">
+    <div class="subscribe-head">
+      <div class="subscribe-symbol">✦</div>
+      <div class="subscribe-heading">
+        <p class="eyebrow">YOUR MORNING BRIEF</p>
+        <h2 id="subscribe-title">Follow arXiv topics</h2>
+      </div>
+      <button class="modal-close" id="subscribe-close" type="button" aria-label="Close">×</button>
+    </div>
+    <p class="subscribe-copy">Pick the arXiv categories you care about. <strong>cs</strong> means Computer Science, <strong>stat</strong> means Statistics; the rest of each code is the subfield. Your choice is saved in this browser. <span class="topic-count" id="topic-count">None selected</span></p>
+    <div class="topic-grid" id="topic-grid"></div>
+    <div class="rss-card">
+      <div class="rss-mark">RSS</div>
+      <div class="rss-copy">
+        <strong>Prefer a reader?</strong>
+        <p>RSS is a simple feed of new episodes. Paste this URL into Feedly, Inoreader, NetNewsWire or any RSS reader and new briefs arrive automatically — no email needed.</p>
+        <div class="rss-url-row"><code id="rss-url"></code><button class="copy-rss" id="copy-rss" type="button">Copy</button></div>
+      </div>
+    </div>
+    <div class="subscribe-foot">
+      <span class="saved-note">Saved locally in this browser</span>
+      <div class="subscribe-actions">
+        <button class="subscribe-cancel" id="subscribe-cancel" type="button">Cancel</button>
+        <button class="subscribe-save" id="subscribe-save" type="button">Save preferences</button>
+      </div>
+    </div>
+  </div>
+</div>
+<footer>
+  <span>AINews · a daily five-minute arXiv brief</span>
+  <a href="https://github.com/0x0addc001/AINews">github.com/0x0addc001/AINews</a>
+</footer>
+<script src="../assets/chat-config.js"></script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
