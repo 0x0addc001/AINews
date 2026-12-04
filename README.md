@@ -43,12 +43,13 @@ the static page does not pretend otherwise.
    one-sentence selection reason for each.
 3. **Enrich** each paper from its arXiv HTML: authors, affiliations, abstract,
    and the figure whose caption best matches method/architecture/results.
-4. **Write** four spoken fields per paper — problem, inputs, outputs and why
-   selected — plus a title agenda and a References closing.
+4. **Write** five spoken fields per paper — problem, insight, inputs, outputs
+   and why recommend — plus a title agenda and a References closing.
 5. **Narrate** with the `en-US-AndrewNeural` voice; captions are generated per
    beat and burned into a bottom band.
-6. **Render** a 1920×1080 whiteboard per beat with the figure, `Authors:`,
-   `Institutions:`, `Abstract:` and `Link:` labels.
+6. **Render** a 1920×1080 whiteboard per field with the figure, `Authors:`,
+   `Institutions:`, `Problem:`, `Insight:`, `Inputs:`, `Outputs:`,
+   `Why recommend:`, `Keywords:` and `Link:` labels.
 7. **Compose** the MP4 and write the episode metadata.
 
 ## How importance is measured

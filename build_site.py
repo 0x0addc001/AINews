@@ -134,6 +134,7 @@ def cache_paper_text(episode: dict) -> None:
 
 FIELD_LABELS = [
     ("problem", "Problem"),
+    ("insight", "Insight"),
     ("inputs", "Inputs"),
     ("outputs", "Outputs"),
     ("why_selected", "Why recommend"),
@@ -143,15 +144,15 @@ FIELD_LABELS = [
 def story_fields(story: dict) -> list[dict]:
     existing = story.get("fields") or []
     if isinstance(existing, list) and existing and all(isinstance(item, dict) for item in existing):
-        return [
-            {**item, "label": "Why recommend" if item.get("key") == "why_selected" else item.get("label", "")}
-            for item in existing
-        ]
-    values = {key: str(story.get(key, "")).strip() for key, _label in FIELD_LABELS}
+        by_key = {item.get("key"): item.get("text", "") for item in existing}
+        values = {key: str(story.get(key, "")).strip() or str(by_key.get(key, "")).strip() for key, _label in FIELD_LABELS}
+    else:
+        values = {key: str(story.get(key, "")).strip() for key, _label in FIELD_LABELS}
     beats = story.get("beats") or []
     abstract = str(story.get("abstract", "")).strip()
     sentences = [part.strip() for part in re.split(r"(?<=[.!?])\s+", abstract) if part.strip()]
     values["problem"] = values["problem"] or (beats[0].get("narration", "") if beats else " ".join(sentences[:1]))
+    values["insight"] = values["insight"] or (beats[0].get("narration", "") if beats else " ".join(sentences[:1]))
     values["inputs"] = values["inputs"] or "The approach takes the paper's task and data as input."
     values["outputs"] = values["outputs"] or "It produces a method and evaluated results for that task."
     values["why_selected"] = values["why_selected"] or (beats[-1].get("narration", "") if beats else " ".join(sentences[1:3]))

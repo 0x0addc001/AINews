@@ -7,7 +7,7 @@
 1. **抓取**：只抓 arXiv `cs.AI` / `cs.LG` / `cs.CL` 过去 24 小时提交的论文；arXiv 周末安静时回退到最新一批 24 小时投稿，并在日志中说明。
 2. **编辑**：调用 `services/api/.env` 中配置的 DashScope 兼容 LLM，选出 5 条，写 650–720 词口播稿；所有 URL 必须来自抓取候选集。
 3. **配音**：Edge TTS `en-US-AndrewNeural` 男声；每个讲解节拍单独生成音频和 SRT，画面与声音逐拍对齐。
-4. **白板**：Chrome headless 渲染 1920×1080 白板页，包含标题、开头的 5 条目录、`Authors:`、`Institutions:`、`Problem:`、`Inputs:`、`Outputs:`、`Why recommend:`、`Keywords:`、`Link:`、论文方法/实验配图；标签与正文统一手写字体、蓝色、带冒号；结尾统一列 References。
+4. **白板**：Chrome headless 渲染 1920×1080 白板页，包含标题、开头的 5 条目录、`Authors:`、`Institutions:`、`Problem:`、`Insight:`、`Inputs:`、`Outputs:`、`Why recommend:`、`Keywords:`、`Link:`、论文方法/实验配图；标签与正文统一手写字体、蓝色、带冒号；结尾统一列 References。
 5. **合成**：FFmpeg 拼接分段，烧入底部字幕，输出 1080p MP4，并保留 `captions.srt`、`description.txt`、`sources.json`。
 6. **发布**：`run-daily.sh` 默认尝试上传 YouTube，并加入 `AI Morning Brief` playlist；没有 OAuth 凭据时只保留本地成片。
 

@@ -192,7 +192,7 @@ Date: {date_label}
 All candidates are arXiv papers submitted in the last 24 hours. Pick exactly {count} papers that matter most for AI researchers and engineers: a novel capability, a strong empirical result, a new benchmark, or a result that changes how we build systems. Skip incremental tweaks.
 
 Write a 5-minute English whiteboard briefing. Total spoken narration must be 700-760 words (about 5 minutes at 150 wpm).
-Each paper has exactly four spoken fields: problem, inputs, outputs and why_selected. Problem is 24-32 words; inputs and outputs are each 10-16 words; why_selected is 32-44 words. Do not read the whole abstract; explain the work in your own words. Keep the five papers together within the 600-680 word narration budget.
+Each paper has exactly five spoken fields: problem, insight, inputs, outputs and why_selected. Problem is 20-28 words; insight is 18-28 words; inputs and outputs are each 8-14 words; why_selected is 28-38 words. Insight explains the paper's core idea or key mechanism in your own words, not a restatement of the problem. Keep the five papers together within the 650-740 word narration budget.
 For every selected paper also return "keywords" (4-6 technical terms copied or closely paraphrased from the abstract), "importance_score" (1-5) and "selection_reason" (one sentence). Score novelty, strength of evidence, breadth of relevance and practical impact. Sound like a sharp researcher walking through a paper, not a press release. Use short sentences, one rhetorical question per episode, and concrete numbers where the abstract provides them. Avoid clichés.
 The intro must only greet the viewer and preview the themes; never list the papers.
 Never mention weekdays, time zones, or a publishing time. Use only the date label above.
@@ -206,6 +206,7 @@ Return ONLY JSON with this shape:
     {{"heading": "short whiteboard title", "source": "arXiv", "url": "exact candidate url", "importance_score": 4, "selection_reason": "...",
       "keywords": ["4-6 technical keywords from the abstract"],
       "problem": "2-3 sentences in your own words: what problem does the approach target?",
+      "insight": "1-2 sentences in your own words: the core idea or key mechanism that solves the problem. Start directly with the idea; do not say 'The authors introduce' or 'This paper presents'.",
       "inputs": "one sentence: what does the approach take as input?",
       "outputs": "one sentence: what does it produce?",
       "why_selected": "2-3 sentences in your own words: the killer contribution, judged against usefulness, novelty/impact and elegance. Do not copy the paper's contribution list."}}
@@ -886,6 +887,7 @@ def burn_subtitles(video: Path, ass: Path, target: Path) -> None:
 
 FIELD_SPECS = [
     ("problem", "Problem"),
+    ("insight", "Insight"),
     ("inputs", "Inputs"),
     ("outputs", "Outputs"),
     ("why_selected", "Why recommend"),
@@ -900,6 +902,9 @@ def normalize_fields(story: dict) -> list[dict]:
         while len(sentences) < 3:
             sentences.append(story.get("heading", "The paper"))
         values["problem"] = values["problem"] or " ".join(sentences[:1])
+        values["insight"] = values["insight"] or (
+            beats[0].get("narration", "") if beats else " ".join(sentences[:1])
+        )
         values["inputs"] = values["inputs"] or "The approach takes the paper's task and data as input."
         values["outputs"] = values["outputs"] or "It produces a method and evaluated results for that task."
         values["why_selected"] = values["why_selected"] or (beats[-1].get("narration", "") if beats else " ".join(sentences[1:3]))
