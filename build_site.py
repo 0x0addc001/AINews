@@ -401,6 +401,9 @@ def rss(episodes: list[dict]) -> str:
 
 
 def publish() -> None:
+    # Pack loose objects before pushing. GitHub rejects large loose-object
+    # pushes when a repository has never been repacked.
+    subprocess.run([GIT, "gc", "--quiet"], cwd=ROOT, check=False)
     subprocess.run([GIT, "add", "docs"], cwd=ROOT, check=True)
     diff = subprocess.run([GIT, "diff", "--cached", "--quiet"], cwd=ROOT)
     if diff.returncode == 0:

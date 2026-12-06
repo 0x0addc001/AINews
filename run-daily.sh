@@ -10,6 +10,8 @@ UV="$HOME/.local/bin/uv"
 export DAILY_NEWS_UPLOAD="${DAILY_NEWS_UPLOAD:-1}"
 
 export PATH="/Applications/GitHub Desktop.app/Contents/Resources/app/git/bin:$HOME/.local/bin:$HOME/homebrew/bin:/Applications/Google Chrome.app/Contents/MacOS:$PATH"
+export GIT_EXEC_PATH="/Applications/GitHub Desktop.app/Contents/Resources/app/git/libexec/git-core"
+export GIT_TEMPLATE_DIR="/Applications/GitHub Desktop.app/Contents/Resources/app/git/share/git-core/templates"
 mkdir -p "$OUT" "$(dirname "$LOG")"
 cd "$REPO"
 
