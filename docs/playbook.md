@@ -9,7 +9,7 @@
 3. **配音**：Edge TTS `en-US-AndrewNeural` 男声；每个讲解节拍单独生成音频和 SRT，画面与声音逐拍对齐。
 4. **白板**：Chrome headless 渲染 1920×1080 白板页，包含标题、开头的 5 条目录、`Authors:`、`Institutions:`、`Problem:`、`Insight:`、`Inputs:`、`Outputs:`、`Why recommend:`、`Keywords:`、`Link:`、论文方法/实验配图；标签与正文统一手写字体、蓝色、带冒号；结尾统一列 References。
 5. **合成**：FFmpeg 拼接分段，烧入底部字幕，输出 1080p MP4，并保留 `captions.srt`、`description.txt`、`sources.json`。
-6. **发布**：`run-daily.sh` 默认尝试上传 YouTube，并加入 `AI Morning Brief` playlist；没有 OAuth 凭据时只保留本地成片。
+6. **发布**：`run-daily.sh` 默认尝试上传 YouTube，并加入 `AI Breakfast` playlist；没有 OAuth 凭据时只保留本地成片。
 
 ## 运行
 
@@ -34,7 +34,7 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.ainews.daily.plist
 
 ## YouTube
 
-上传和 playlist 默认 public；playlist 标题 `AI Morning Brief`，首次上传自动创建。
+上传和 playlist 默认 public；playlist 标题 `AI Breakfast`，首次上传自动创建。
 
 需要一次性 OAuth：
 
