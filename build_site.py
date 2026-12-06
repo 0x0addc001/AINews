@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -15,6 +16,10 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 ROOT = Path(__file__).resolve().parent
+GIT = os.environ.get("GIT_BINARY", "")
+if not GIT:
+    bundled = Path("/Applications/GitHub Desktop.app/Contents/Resources/app/git/bin/git")
+    GIT = str(bundled) if bundled.is_file() else (shutil.which("git") or "git")
 EPISODES = ROOT / "episodes"
 DOCS = ROOT / "docs"
 SITE_URL = "https://0x0addc001.github.io/AINews"
@@ -396,17 +401,17 @@ def rss(episodes: list[dict]) -> str:
 
 
 def publish() -> None:
-    subprocess.run(["git", "add", "docs"], cwd=ROOT, check=True)
-    diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT)
+    subprocess.run([GIT, "add", "docs"], cwd=ROOT, check=True)
+    diff = subprocess.run([GIT, "diff", "--cached", "--quiet"], cwd=ROOT)
     if diff.returncode == 0:
         print("[site] no site changes to publish")
         return
     subprocess.run(
-        ["git", "commit", "-m", "chore(site): update episode page", "docs"],
+        [GIT, "commit", "-m", "chore(site): update episode page", "docs"],
         cwd=ROOT,
         check=True,
     )
-    subprocess.run(["git", "push", "origin", "main"], cwd=ROOT, check=True)
+    subprocess.run([GIT, "push", "origin", "main"], cwd=ROOT, check=True)
     print("[site] pushed")
 
 

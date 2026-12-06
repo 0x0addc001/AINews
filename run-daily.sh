@@ -9,7 +9,7 @@ UV="$HOME/.local/bin/uv"
 # Set to 1 once the YouTube OAuth token exists; missing credentials fail closed.
 export DAILY_NEWS_UPLOAD="${DAILY_NEWS_UPLOAD:-1}"
 
-export PATH="$HOME/.local/bin:$HOME/homebrew/bin:/Applications/Google Chrome.app/Contents/MacOS:$PATH"
+export PATH="/Applications/GitHub Desktop.app/Contents/Resources/app/git/bin:$HOME/.local/bin:$HOME/homebrew/bin:/Applications/Google Chrome.app/Contents/MacOS:$PATH"
 mkdir -p "$OUT" "$(dirname "$LOG")"
 cd "$REPO"
 
