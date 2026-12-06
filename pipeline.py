@@ -19,7 +19,7 @@ import subprocess
 import tempfile
 import time
 import xml.etree.ElementTree as ET
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
@@ -148,33 +148,55 @@ def fetch_arxiv() -> list[dict]:
     return items
 
 
-def collect_items() -> list[dict]:
-    items = fetch_arxiv()
-    cutoff = datetime.now(UTC) - timedelta(hours=24)
-    recent = [
-        item
-        for item in items
-        if (parse_date(item["published"]) or datetime.now(UTC)) >= cutoff
-    ]
-    if not recent and items:
-        newest = max((parse_date(item["published"]) for item in items), default=None)
-        if newest is not None:
-            print(f"[fetch] no papers in the last 24h; using the latest arXiv batch from {newest.isoformat()}")
-            recent = [
-                item
-                for item in items
-                if (parse_date(item["published"]) or datetime.now(UTC)) >= newest - timedelta(hours=24)
-            ]
-    seen: set[str] = set()
-    deduped: list[dict] = []
-    for item in sorted(recent, key=lambda value: value["published"], reverse=True):
-        key = re.sub(r"\W+", "", item["title"].lower())[:80]
-        if key in seen:
-            continue
-        seen.add(key)
-        deduped.append(item)
-    return deduped[:40]
+def arxiv_id(url: str) -> str | None:
+    match = re.search(r"arxiv\.org/(?:abs|pdf)/([^/?#]+)", url)
+    if match is None:
+        return None
+    return re.sub(r"v\d+$", "", match.group(1))
 
+
+def completed_arxiv_ids(current_out: Path | None = None) -> set[str]:
+    """Return papers that already appeared in a published episode."""
+    ids: set[str] = set()
+    if not OUTPUT_ROOT.exists():
+        return ids
+    for episode in OUTPUT_ROOT.iterdir():
+        if not episode.is_dir() or episode == current_out:
+            continue
+        # Only exclude episodes that actually completed and were uploaded.
+        if not (episode / "youtube-url.txt").is_file():
+            continue
+        sources_path = episode / "sources.json"
+        if not sources_path.is_file():
+            continue
+        try:
+            sources = json.loads(sources_path.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        for source in sources:
+            if isinstance(source, dict) and (identifier := arxiv_id(str(source.get("url", "")))):
+                ids.add(identifier)
+    return ids
+
+
+def collect_items(current_out: Path | None = None) -> list[dict]:
+    items = fetch_arxiv()
+    used = completed_arxiv_ids(current_out)
+    if used:
+        print(f"[fetch] excluding {len(used)} papers already used in published episodes")
+    seen_titles: set[str] = set()
+    deduped: list[dict] = []
+    for item in sorted(items, key=lambda value: value["published"], reverse=True):
+        identifier = arxiv_id(str(item.get("url", "")))
+        if identifier and identifier in used:
+            continue
+        key = re.sub(r"\W+", "", item["title"].lower())[:80]
+        if key in seen_titles:
+            continue
+        seen_titles.add(key)
+        deduped.append(item)
+    print(f"[fetch] {len(deduped)} candidates after history dedupe")
+    return deduped[:40]
 
 def call_llm(items: list[dict], date_label: str, count: int) -> dict:
     base = env_value("VIDEOAGENT_LLM_BASE_URL") or "https://dashscope.aliyuncs.com/compatible-mode/v1"
@@ -994,13 +1016,13 @@ def main() -> None:
     date_label = datetime.strptime(args.date, "%Y-%m-%d").strftime("%B %d, %Y")
 
     print(f"[1/6] fetching sources -> {out}")
-    items = collect_items()
+    items = collect_items(out)
     (out / "candidates.json").write_text(json.dumps(items, indent=2), encoding="utf-8")
     print(f"[fetch] {len(items)} candidates")
     print("[2/6] editor pass")
     count = min(args.stories, len(items))
     if count < 1:
-        raise SystemExit("No arXiv papers in the last 24 hours.")
+        raise SystemExit("No new arXiv papers since the last published episode.")
     try:
         data = call_llm(items, date_label, count)
     except Exception as exc:
