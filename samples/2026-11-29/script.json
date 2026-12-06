@@ -1,7 +1,7 @@
 {
-  "episode_title": "AI Morning Brief - November 29, 2026",
+  "episode_title": "AI Breakfast - November 29, 2026",
   "intro": {
-    "heading": "AI MORNING BRIEF",
+    "heading": "AI BREAKFAST",
     "narration": "Good morning. Today’s brief cuts across four urgent frontiers: how we *evaluate* AI safety monitors, whether *tokenisation is fundamentally inapproximable*, what *visual reasoning really requires*, how *mathematical reasoning traces can be diversified beyond verifier bias*, and why *biological fidelity—not just task accuracy—matters for pathology models*. No fluff. Just leverage.",
     "bullets": [
       "Safety evaluation is broken",

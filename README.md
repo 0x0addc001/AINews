@@ -10,7 +10,7 @@ references slide.
 
 Each episode sits under `episodes/YYYY-MM-DD/` (gitignored) and contains:
 
-- `AI-Morning-Brief-YYYY-MM-DD.mp4` — 1920×1080, about five minutes
+- `AI-Breakfast-YYYY-MM-DD.mp4` — 1920×1080, about five minutes
 - `captions.srt`, `description.txt`, `sources.json`
 - `selection.json` — the five chosen papers, their 1–5 score and the reason
 - `script.json`, `candidates.json`, `work/` — intermediate assets
@@ -107,7 +107,7 @@ Useful flags: `--stories 5`, `--target-seconds 300`, `--skip-video`,
 ## YouTube
 
 The daily runner sets `DAILY_NEWS_UPLOAD=1`, so it uploads and adds the episode
-to the **AI Morning Brief** playlist after rendering. If OAuth credentials are
+to the **AI Breakfast** playlist after rendering. If OAuth credentials are
 missing, it logs a warning and keeps the local episode; rendering never fails
 because of YouTube.
 
@@ -131,7 +131,7 @@ after changing scopes.
 
 The opening agenda slide is converted to a 1280×720 JPEG and set as the
 YouTube thumbnail, so every episode shows the paper list instead of an
-arbitrary mid-video frame. The playlist title is `AI Morning Brief`; it is
+arbitrary mid-video frame. The playlist title is `AI Breakfast`; it is
 created on first upload and reused afterwards. Uploads and the playlist default to **public**. Override
 with `--playlist`, `--playlist-privacy` or the episode `--privacy` flag.
 

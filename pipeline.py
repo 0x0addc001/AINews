@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Daily AI morning brief: fetch -> edit -> TTS -> whiteboard -> 5 min video.
+"""Daily AI breakfast: fetch -> edit -> TTS -> whiteboard -> 5 min video.
 
 Run:
   uv run --with httpx --with feedparser --with beautifulsoup4 --with edge-tts \
@@ -222,8 +222,8 @@ Every paper must use one of the exact candidate URLs below. Never invent a URL.
 
 Return ONLY JSON with this shape:
 {{
-  "episode_title": "AI Morning Brief - {date_label}",
-  "intro": {{"heading": "AI MORNING BRIEF", "narration": "...", "bullets": ["...", "..."]}},
+  "episode_title": "AI Breakfast - {date_label}",
+  "intro": {{"heading": "AI BREAKFAST", "narration": "...", "bullets": ["...", "..."]}},
   "stories": [
     {{"heading": "short whiteboard title", "source": "arXiv", "url": "exact candidate url", "importance_score": 4, "selection_reason": "...",
       "keywords": ["4-6 technical keywords from the abstract"],
@@ -688,7 +688,7 @@ def slide_html(section: dict, *, date_label: str, kind: str, index: int, total: 
     )
     image = section.get("image")
     image_html = f'<img class="news" src="file://{image}">' if image else ""
-    tag = "AI MORNING BRIEF"
+    tag = "AI BREAKFAST"
 
     authors = [name for name in section.get("authors", []) if name]
     if len(authors) > 4:
@@ -958,9 +958,9 @@ def fallback_script(items: list[dict], count: int, date_label: str) -> dict:
             }
         )
     return {
-        "episode_title": f"AI Morning Brief - {date_label}",
+        "episode_title": f"AI Breakfast - {date_label}",
         "intro": {
-            "heading": "AI MORNING BRIEF",
+            "heading": "AI BREAKFAST",
             "narration": f"Good morning. Here are {len(stories)} recent arXiv papers worth your attention.",
             "bullets": [],
         },
@@ -985,7 +985,7 @@ def upload_youtube(video: Path, title: str, description: str, privacy: str, thum
         "uv", "run", "--with", "google-api-python-client", "--with", "google-auth-oauthlib",
         "python", str(PROJECT_ROOT / "upload_youtube.py"),
         "--file", str(video), "--title", title[:100], "--description", description[:5000],
-        "--privacy", privacy, "--playlist", "AI Morning Brief", "--playlist-privacy", privacy,
+        "--privacy", privacy, "--playlist", "AI Breakfast", "--playlist-privacy", privacy,
     ]
     if thumbnail and thumbnail.exists():
         command.extend(["--thumbnail", str(thumbnail)])
@@ -1137,7 +1137,7 @@ def main() -> None:
     merge_srt(srt_parts, full_srt)
     captions = work / "captions.ass"
     write_ass(full_srt, captions)
-    final = out / f"AI-Morning-Brief-{args.date}.mp4"
+    final = out / f"AI-Breakfast-{args.date}.mp4"
     try:
         burn_subtitles(merged, captions, final)
     except Exception as exc:

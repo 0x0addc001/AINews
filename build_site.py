@@ -67,7 +67,7 @@ def clean_description(path: Path) -> str:
                 paragraphs.append(" ".join(current))
                 current = []
             continue
-        if stripped.startswith("AI Morning Brief") or stripped.lower().startswith("daily page:"):
+        if stripped.startswith(("AI Breakfast", "AI Morning Brief")) or stripped.lower().startswith("daily page:"):
             continue
         current.append(stripped)
     if current:
@@ -185,7 +185,9 @@ def parse_episode(path: Path) -> dict:
     return {
         "date": path.name,
         "date_label": datetime.strptime(path.name, "%Y-%m-%d").strftime("%B %d, %Y"),
-        "title": script.get("episode_title") or f"AI Morning Brief - {path.name}",
+        "title": (script.get("episode_title") or f"AI Breakfast - {path.name}")
+        .replace("AI Morning Brief", "AI Breakfast")
+        .replace("AI MORNING BRIEF", "AI BREAKFAST"),
         "description": clean_description(path / "description.txt"),
         "youtube_id": youtube_id(path / "youtube-url.txt"),
         "playlist": (path / "youtube-playlist.txt").read_text(encoding="utf-8").strip()
@@ -265,7 +267,7 @@ def video_html(episode: dict) -> str:
     if episode.get("youtube_id"):
         return (
             f'<div class="video-frame"><iframe src="https://www.youtube.com/embed/{episode["youtube_id"]}" '
-            'title="AI Morning Brief" allow="accelerometer; autoplay; clipboard-write; encrypted-media; '
+            'title="AI Breakfast" allow="accelerometer; autoplay; clipboard-write; encrypted-media; '
             'gyroscope; picture-in-picture" allowfullscreen></iframe></div>'
         )
     return '<div class="video-missing">Today’s YouTube upload is still pending.</div>'
@@ -330,7 +332,7 @@ def page(episode: dict, episodes: list[dict], *, prefix: str) -> str:
     <div class="subscribe-head">
       <div class="subscribe-symbol">✦</div>
       <div class="subscribe-heading">
-        <p class="eyebrow">YOUR MORNING BRIEF</p>
+        <p class="eyebrow">YOUR AI BREAKFAST</p>
         <h2 id="subscribe-title">Follow arXiv topics</h2>
       </div>
       <button class="modal-close" id="subscribe-close" type="button" aria-label="Close">×</button>
