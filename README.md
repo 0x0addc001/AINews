@@ -1,7 +1,7 @@
 # AINews
 
-A daily five-minute arXiv briefing. At 08:00 the pipeline picks the most
-important AI papers from the last 24 hours, writes a research-style script,
+A weekday five-minute arXiv briefing. At 09:30 HKT the pipeline picks the most
+important new AI papers, writes a research-style script,
 narrates it, renders a whiteboard with the paper's own method/experiment
 figure, authors, institutions and abstract, and writes a captioned MP4 plus a
 references slide.
@@ -36,9 +36,9 @@ the static page does not pretend otherwise.
 ## Pipeline
 
 1. **Fetch** up to 100 latest arXiv `cs.AI` / `cs.LG` / `cs.CL` submissions,
-   keep the newest 40 unique papers from the last 24 hours, then rank them.
-   If arXiv has no new submissions (weekend/holiday), fall back to the newest
-   24-hour submission batch and log it.
+   exclude papers already used in a published episode, keep the newest 40
+   unseen papers, then rank them. If there is no new batch, no episode is
+   published; the old batch is never reused.
 2. **Select** five papers with the configured LLM; require a score and a
    one-sentence selection reason for each.
 3. **Enrich** each paper from its arXiv HTML: authors, affiliations, abstract,
@@ -76,8 +76,10 @@ inputs. The score is a sorting aid, not a scientific ranking.
 
 ## Schedule
 
-The macOS launchd job `com.ainews.daily` runs `run-daily.sh` at **08:00 local
-time** every day.
+The macOS launchd job `com.ainews.daily` runs `run-daily.sh` at **09:30 HKT,
+Monday–Friday**. It skips Saturday and Sunday because arXiv has no Friday or
+Saturday announcement. The extra 30 minutes after arXiv's 20:00 ET announcement
+gives the batch time to become available.
 
 ```bash
 cp com.ainews.daily.plist ~/Library/LaunchAgents/
@@ -87,7 +89,7 @@ launchctl print gui/$(id -u)/com.ainews.daily | grep -E 'state|runs'
 ```
 
 - Log: `~/Library/Logs/ainews-daily.log`
-- If the Mac is asleep at 08:00, launchd runs the job on the next wake.
+- If the Mac is asleep at 09:30, launchd runs the job on the next wake.
 - If the Mac is powered off, the missed day is not backfilled.
 - The job is independent of whether the VideoAgent app or this editor is open.
 

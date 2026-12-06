@@ -16,6 +16,11 @@ mkdir -p "$OUT" "$(dirname "$LOG")"
 cd "$REPO"
 
 echo "=== $(date '+%F %T') daily AI brief $DATE ===" >> "$LOG"
+DOW="$(date +%u)"
+if [ "$DOW" -ge 6 ]; then
+  echo "=== weekend skip (arXiv has no Friday/Saturday announcement) ===" >> "$LOG"
+  exit 0
+fi
 "$UV" run \
   --with httpx --with feedparser --with beautifulsoup4 --with edge-tts \
   python "$REPO/pipeline.py" \
