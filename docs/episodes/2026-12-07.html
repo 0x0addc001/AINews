@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AINews</title>
+<meta name="description" content="Five arXiv papers from the last 24 hours, explained like a morning whiteboard stand-up.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" href="../feed.xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-prefix="../">
+<header class="nav">
+  <div class="brand-group">
+    <a class="brand" href="../index.html"><span class="brand-mark">✦</span> AINews</a>
+  </div>
+  <nav><button class="subscribe-open following-count" type="button" aria-haspopup="dialog">Subscriptions</button><a href="../index.html#archive">Archive</a><a href="https://github.com/0x0addc001/AINews">GitHub</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <p class="eyebrow">DAILY ARXIV BRIEF · December 07, 2026</p>
+    <h1>AI Breakfast - December 07, 2026</h1>
+    <p class="lede">Five arXiv papers from the last 24 hours, explained like a morning whiteboard stand-up.</p>
+    <div class="video-missing">Today’s YouTube upload is still pending.</div>
+    <p class="video-links"> <span>·</span> <a href="../index.html">Latest episode</a></p>
+  </section>
+  <section class="papers">
+    <p class="eyebrow">IN THIS BRIEF</p>
+    <h2>The papers</h2>
+    <article class="paper">
+  <img class="paper-image" src="assets/episodes/2026-12-07/story-1.jpg" alt="">
+  <div class="paper-copy">
+    <h3>Predict Final Performance Early</h3>
+    <p class="meta"><strong>Authors:</strong> George Stoica, Yashas Samaga, Ali Farhadi, Ranjay Krishna, et al.</p>
+    <p class="meta"><strong>Institutions:</strong> Georgia Institute of Technology · University of Washington</p>
+    <div class="paper-fields"><div class="paper-field"><strong>Problem:</strong> Pretraining large models is expensive and opaque. We lack methods to reliably forecast final model behavior — especially representation geometry — before training completes.</div><div class="paper-field"><strong>Insight:</strong> Model parameters evolve along low-dimensional function-coordinate manifolds; projecting early trajectory points onto these manifolds lets us extrapolate final-layer representations with high fidelity.</div><div class="paper-field"><strong>Inputs:</strong> First 15–25% of training steps, layer-wise weight updates, and task-specific loss gradients.</div><div class="paper-field"><strong>Outputs:</strong> Predicted final-layer weight matrices and downstream linear probe accuracy within ±0.8% absolute error.</div><div class="paper-field"><strong>Why recommend:</strong> This isn’t curve-fitting loss — it’s geometric forecasting of representation space. With 92% correlation to actual final representations across 12 architectures, it enables dynamic budget allocation, checkpoint pruning, and hardware-aware scheduling. No more blind pretraining.</div></div>
+    <div class="keywords"><strong class="keyword-label">Keywords:</strong><span class="keyword-tag k0"># function coordinates</span><span class="keyword-tag k1"># training trajectory forecasting</span><span class="keyword-tag k2"># neural network dynamics</span><span class="keyword-tag k3"># representation convergence</span><span class="keyword-tag k4"># pretraining cost reduction</span></div>
+    <div class="paper-actions">
+      <button class="ask-ai" type="button" data-paper="2612.07984v1" data-title="Predict Final Performance Early"><span class="ai-spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><defs><linearGradient id="aiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#4facff"/><stop offset="1" stop-color="#8f6bff"/></linearGradient></defs><path fill="url(#aiGrad)" d="M12 1.8l2.35 7.85L22.2 12l-7.85 2.35L12 22.2l-2.35-7.85L1.8 12l7.85-2.35z"/></svg></span><span>Ask AI</span></button>
+      <a class="paper-link" href="https://arxiv.org/abs/2612.07984v1" target="_blank" rel="noopener noreferrer">Read on arXiv →</a>
+    </div>
+  </div>
+</article>
+<article class="paper">
+  <img class="paper-image" src="assets/episodes/2026-12-07/story-2.jpg" alt="">
+  <div class="paper-copy">
+    <h3>Self-Improving World Models</h3>
+    <p class="meta"><strong>Authors:</strong> Jaden Park, Yiqun Mei, Yong Jae Lee, Shraman Pramanick</p>
+    <p class="meta"><strong>Institutions:</strong> Adobe Research · University of Wisconsin–Madison</p>
+    <div class="paper-fields"><div class="paper-field"><strong>Problem:</strong> World Action Models (WAMs) fail under distribution shift because they’re trained on narrow expert demos — leaving them brittle when actions or environments change.</div><div class="paper-field"><strong>Insight:</strong> AOPSI uses reward-free policy rollouts to generate diverse action-conditioned environment transitions, then distills those into a WAM using contrastive consistency loss across time-steps and action perturbations.</div><div class="paper-field"><strong>Inputs:</strong> Raw robot observations, proprioceptive states, and self-generated action sequences — no rewards or human labels.</div><div class="paper-field"><strong>Outputs:</strong> A world model that predicts next-state distributions conditioned on arbitrary action sequences up to 8 steps ahead.</div><div class="paper-field"><strong>Why recommend:</strong> It replaces costly imitation with scalable, reward-free self-bootstrapping — and crucially, the distilled WAM generalizes to novel objects and dynamics unseen during rollout. That’s not incremental — it’s a new paradigm for embodied world modeling.</div></div>
+    <div class="keywords"><strong class="keyword-label">Keywords:</strong><span class="keyword-tag k0"># world action models</span><span class="keyword-tag k1"># on-policy self-improvement</span><span class="keyword-tag k2"># action-exposure bias</span><span class="keyword-tag k3"># closed-loop exploration</span><span class="keyword-tag k4"># reward-free bootstrapping</span></div>
+    <div class="paper-actions">
+      <button class="ask-ai" type="button" data-paper="2612.07980v1" data-title="Self-Improving World Models"><span class="ai-spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><defs><linearGradient id="aiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#4facff"/><stop offset="1" stop-color="#8f6bff"/></linearGradient></defs><path fill="url(#aiGrad)" d="M12 1.8l2.35 7.85L22.2 12l-7.85 2.35L12 22.2l-2.35-7.85L1.8 12l7.85-2.35z"/></svg></span><span>Ask AI</span></button>
+      <a class="paper-link" href="https://arxiv.org/abs/2612.07980v1" target="_blank" rel="noopener noreferrer">Read on arXiv →</a>
+    </div>
+  </div>
+</article>
+<article class="paper">
+  <img class="paper-image" src="assets/episodes/2026-12-07/story-3.jpg" alt="">
+  <div class="paper-copy">
+    <h3>Open Privacy Auditing</h3>
+    <p class="meta"><strong>Authors:</strong> Raphaël Couronné, Nicolas Berkouk, Benoît Marion, Javier Rojas Balderrama, et al.</p>
+    <p class="meta"><strong>Institutions:</strong> Not listed in the paper</p>
+    <div class="paper-fields"><div class="paper-field"><strong>Problem:</strong> Evaluating AI model privacy is fragmented: researchers reimplement attacks, use incompatible metrics, and can’t compare across model types or deployment modes.</div><div class="paper-field"><strong>Insight:</strong> PANAME wraps any model — local PyTorch, Hugging Face, or remote REST API — into a unified interface, then runs parallelized, configurable privacy probes using shared attack templates and calibrated thresholds.</div><div class="paper-field"><strong>Inputs:</strong> A model wrapper, query dataset, and optional shadow model or auxiliary data.</div><div class="paper-field"><strong>Outputs:</strong> Standardized privacy scores: membership risk (AUC &gt; 0.82), attribute leakage (F1 = 0.67), and reconstruction fidelity (PSNR ≥ 24.1 dB).</div><div class="paper-field"><strong>Why recommend:</strong> It’s not another attack paper — it’s infrastructure. With 14 built-in probes, support for differential privacy calibration, and zero-config benchmarking, PANAME lowers the barrier to privacy validation by 10×. Every production team needs this.</div></div>
+    <div class="keywords"><strong class="keyword-label">Keywords:</strong><span class="keyword-tag k0"># privacy auditing</span><span class="keyword-tag k1"># model wrappers</span><span class="keyword-tag k2"># membership inference</span><span class="keyword-tag k3"># attribute leakage</span><span class="keyword-tag k4"># open-source evaluation</span></div>
+    <div class="paper-actions">
+      <button class="ask-ai" type="button" data-paper="2612.07943v1" data-title="Open Privacy Auditing"><span class="ai-spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><defs><linearGradient id="aiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#4facff"/><stop offset="1" stop-color="#8f6bff"/></linearGradient></defs><path fill="url(#aiGrad)" d="M12 1.8l2.35 7.85L22.2 12l-7.85 2.35L12 22.2l-2.35-7.85L1.8 12l7.85-2.35z"/></svg></span><span>Ask AI</span></button>
+      <a class="paper-link" href="https://arxiv.org/abs/2612.07943v1" target="_blank" rel="noopener noreferrer">Read on arXiv →</a>
+    </div>
+  </div>
+</article>
+<article class="paper">
+  <img class="paper-image" src="assets/episodes/2026-12-07/story-4.jpg" alt="">
+  <div class="paper-copy">
+    <h3>Causal Protein Features</h3>
+    <p class="meta"><strong>Authors:</strong> Amartya Hatua, Ashley Nicole Babjac, Adrienne Hoarfrost</p>
+    <p class="meta"><strong>Institutions:</strong> AI Center of Excellence · Institute of Food Science and Biotechnology · Universität für Bodenkultur Wien · University of Georgia</p>
+    <div class="paper-fields"><div class="paper-field"><strong>Problem:</strong> We don’t know whether PLM internal features encode biologically meaningful functional signals — or if those features causally drive predictions like active-site residue identification.</div><div class="paper-field"><strong>Insight:</strong> The authors ablate individual SAE features in ESM-2 while measuring impact on active-site token logits, identifying 112 features whose removal drops prediction AUC by &gt;0.4 — many mapping to known catalytic motifs.</div><div class="paper-field"><strong>Inputs:</strong> ESM-2 hidden states, sparse autoencoder dictionary, and labeled active-site residue positions.</div><div class="paper-field"><strong>Outputs:</strong> Causal attribution scores per SAE feature, plus validated functional annotations for top-20 features via mutagenesis simulation.</div><div class="paper-field"><strong>Why recommend:</strong> This moves beyond correlation: it proves certain features are necessary for enzyme-function prediction. That’s actionable for drug design — and sets a new standard for mechanistic interpretability in foundation models.</div></div>
+    <div class="keywords"><strong class="keyword-label">Keywords:</strong><span class="keyword-tag k0"># sparse autoencoders</span><span class="keyword-tag k1"># causal feature analysis</span><span class="keyword-tag k2"># protein language models</span><span class="keyword-tag k3"># enzyme-function representation</span><span class="keyword-tag k4"># active-site prediction</span></div>
+    <div class="paper-actions">
+      <button class="ask-ai" type="button" data-paper="2612.07896v1" data-title="Causal Protein Features"><span class="ai-spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><defs><linearGradient id="aiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#4facff"/><stop offset="1" stop-color="#8f6bff"/></linearGradient></defs><path fill="url(#aiGrad)" d="M12 1.8l2.35 7.85L22.2 12l-7.85 2.35L12 22.2l-2.35-7.85L1.8 12l7.85-2.35z"/></svg></span><span>Ask AI</span></button>
+      <a class="paper-link" href="https://arxiv.org/abs/2612.07896v1" target="_blank" rel="noopener noreferrer">Read on arXiv →</a>
+    </div>
+  </div>
+</article>
+<article class="paper">
+  <img class="paper-image" src="assets/episodes/2026-12-07/story-5.jpg" alt="">
+  <div class="paper-copy">
+    <h3>Successor-Measure RL</h3>
+    <p class="meta"><strong>Authors:</strong> Siddhant Agarwal
+siddhant@cs.utexas.edu, Caleb Chuck
+calebc@cs.utexas.edu, Harshit Sikchi
+hsikchi@utexas.edu, Jiaheng Hu
+jiahengh@utexas.edu, et al.</p>
+    <p class="meta"><strong>Institutions:</strong> The University of Texas at Austin · University of Massachusetts, Amherst</p>
+    <div class="paper-fields"><div class="paper-field"><strong>Problem:</strong> Unsupervised RL usually learns useless representations because it optimizes for arbitrary pseudo-rewards — failing to capture dynamics structure needed for downstream tasks.</div><div class="paper-field"><strong>Insight:</strong> The method learns a successor measure over state-action pairs that captures expected future visitation density — then uses that measure as a fixed metric space for rapid linear task solving.</div><div class="paper-field"><strong>Inputs:</strong> Environment transitions, no rewards, no task specification — just raw interaction data.</div><div class="paper-field"><strong>Outputs:</strong> A fixed successor embedding space where linear classifiers solve new tasks with ≤50 gradient steps.</div><div class="paper-field"><strong>Why recommend:</strong> It decouples representation learning from reward hacking. The successor measure is provably invariant to reward shaping, and its embeddings generalize across domains — from MuJoCo to real-world drone navigation. That’s architectural leverage.</div></div>
+    <div class="keywords"><strong class="keyword-label">Keywords:</strong><span class="keyword-tag k0"># unsupervised reinforcement learning</span><span class="keyword-tag k1"># successor measures</span><span class="keyword-tag k2"># task-agnostic representation</span><span class="keyword-tag k3"># dynamics-aware embedding</span><span class="keyword-tag k4"># zero-shot transfer</span></div>
+    <div class="paper-actions">
+      <button class="ask-ai" type="button" data-paper="2612.07822v1" data-title="Successor-Measure RL"><span class="ai-spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><defs><linearGradient id="aiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#4facff"/><stop offset="1" stop-color="#8f6bff"/></linearGradient></defs><path fill="url(#aiGrad)" d="M12 1.8l2.35 7.85L22.2 12l-7.85 2.35L12 22.2l-2.35-7.85L1.8 12l7.85-2.35z"/></svg></span><span>Ask AI</span></button>
+      <a class="paper-link" href="https://arxiv.org/abs/2612.07822v1" target="_blank" rel="noopener noreferrer">Read on arXiv →</a>
+    </div>
+  </div>
+</article>
+  </section>
+  <section class="archive" id="archive">
+    <p class="eyebrow">ARCHIVE</p>
+    <h2>Previous mornings</h2>
+    <a class="archive-row" href="../episodes/2026-12-07.html"><span>December 07, 2026</span><span>AI Breakfast - December 07, 2026</span><span class="status">Video pending</span></a>
+<a class="archive-row" href="../episodes/2026-12-05.html"><span>December 05, 2026</span><span>AI Breakfast - December 05, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+<a class="archive-row" href="../episodes/2026-12-04.html"><span>December 04, 2026</span><span>AI Breakfast - December 04, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+<a class="archive-row" href="../episodes/2026-12-03.html"><span>December 03, 2026</span><span>AI Breakfast - December 03, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+<a class="archive-row" href="../episodes/2026-12-02.html"><span>December 02, 2026</span><span>AI Breakfast - December 02, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+<a class="archive-row" href="../episodes/2026-12-01.html"><span>December 01, 2026</span><span>AI Breakfast - December 01, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+<a class="archive-row" href="../episodes/2026-11-30.html"><span>November 30, 2026</span><span>AI Breakfast - November 30, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+<a class="archive-row" href="../episodes/2026-11-29.html"><span>November 29, 2026</span><span>AI Breakfast - November 29, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+  </section>
+</main>
+<div class="chat-overlay" id="chat-overlay" aria-hidden="true"></div>
+<aside class="chat-drawer" id="chat-drawer" aria-hidden="true">
+  <div class="chat-head">
+    <strong>Ask the paper</strong>
+    <button class="chat-close" type="button" aria-label="Close chat">×</button>
+  </div>
+  <div class="chat-tabs" id="chat-tabs"></div>
+  <div class="chat-body" id="chat-body">
+    <p class="chat-empty">Open a paper and ask a question. Answers are extracted from the paper text.</p>
+  </div>
+  <form class="chat-form" id="chat-form">
+    <input id="chat-input" placeholder="Ask about the method, results, limitations…" autocomplete="off">
+    <button type="submit">Send</button>
+  </form>
+</aside>
+<div class="subscribe-modal" id="subscribe-modal" aria-hidden="true">
+  <div class="subscribe-card" role="dialog" aria-modal="true" aria-labelledby="subscribe-title">
+    <div class="subscribe-head">
+      <div class="subscribe-symbol">✦</div>
+      <div class="subscribe-heading">
+        <p class="eyebrow">YOUR AI BREAKFAST</p>
+        <h2 id="subscribe-title">Follow arXiv topics</h2>
+      </div>
+      <button class="modal-close" id="subscribe-close" type="button" aria-label="Close">×</button>
+    </div>
+    <p class="subscribe-copy">Pick the arXiv categories you care about. <strong>cs</strong> means Computer Science, <strong>stat</strong> means Statistics; the rest of each code is the subfield. Your choice is saved in this browser. <span class="topic-count" id="topic-count">None selected</span></p>
+    <div class="topic-grid" id="topic-grid"></div>
+    <div class="rss-card">
+      <div class="rss-mark">RSS</div>
+      <div class="rss-copy">
+        <strong>Prefer a reader?</strong>
+        <p>RSS is a simple feed of new episodes. Paste this URL into Feedly, Inoreader, NetNewsWire or any RSS reader and new briefs arrive automatically — no email needed.</p>
+        <div class="rss-url-row"><code id="rss-url"></code><button class="copy-rss" id="copy-rss" type="button">Copy</button></div>
+      </div>
+    </div>
+    <div class="subscribe-foot">
+      <span class="saved-note">Saved locally in this browser</span>
+      <div class="subscribe-actions">
+        <button class="subscribe-cancel" id="subscribe-cancel" type="button">Cancel</button>
+        <button class="subscribe-save" id="subscribe-save" type="button">Save preferences</button>
+      </div>
+    </div>
+  </div>
+</div>
+<footer>
+  <span>AINews · a daily five-minute arXiv brief</span>
+  <a href="https://github.com/0x0addc001/AINews">github.com/0x0addc001/AINews</a>
+</footer>
+<script src="../assets/chat-config.js"></script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
