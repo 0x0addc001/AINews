@@ -102,22 +102,28 @@ def add_item(
 def fetch_arxiv() -> list[dict]:
     items: list[dict] = []
     try:
-        feed = feedparser.parse(ARXIV_URL)
-        if not feed.entries:
-            print(f"[fetch] arXiv returned no entries (HTTP {getattr(feed, 'status', 'unknown')}); retrying")
-            time.sleep(3)
+        feed = None
+        for attempt in range(4):
             feed = feedparser.parse(ARXIV_URL)
-        for entry in feed.entries[:80]:
-            add_item(
-                items,
-                source="arXiv",
-                title=entry.get("title", ""),
-                url=entry.get("link", ""),
-                summary=entry.get("summary", ""),
-                published=parse_date(entry.get("published")),
-                authors=[author.get("name", "") for author in entry.get("authors", [])],
-                keywords=[tag.get("term", "") for tag in entry.get("tags", [])],
-            )
+            if feed.entries:
+                break
+            status = getattr(feed, "status", "unknown")
+            delay = 5 * (2 ** attempt)
+            print(f"[fetch] arXiv returned no entries (HTTP {status}); retry {attempt + 1}/4 in {delay}s")
+            if attempt < 3:
+                time.sleep(delay)
+        if feed is not None and feed.entries:
+            for entry in feed.entries[:80]:
+                add_item(
+                    items,
+                    source="arXiv",
+                    title=entry.get("title", ""),
+                    url=entry.get("link", ""),
+                    summary=entry.get("summary", ""),
+                    published=parse_date(entry.get("published")),
+                    authors=[author.get("name", "") for author in entry.get("authors", [])],
+                    keywords=[tag.get("term", "") for tag in entry.get("tags", [])],
+                )
     except Exception as exc:
         print(f"[fetch] arXiv API failed: {exc}")
     if items:
