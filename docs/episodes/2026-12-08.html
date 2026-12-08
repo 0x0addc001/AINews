@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AINews</title>
+<meta name="description" content="Five arXiv papers from the last 24 hours, explained like a morning whiteboard stand-up.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" href="../feed.xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-prefix="../">
+<header class="nav">
+  <div class="brand-group">
+    <a class="brand" href="../index.html"><span class="brand-mark">✦</span> AINews</a>
+  </div>
+  <nav><button class="subscribe-open following-count" type="button" aria-haspopup="dialog">Subscriptions</button><a href="../index.html#archive">Archive</a><a href="https://github.com/0x0addc001/AINews">GitHub</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <p class="eyebrow">DAILY ARXIV BRIEF · December 08, 2026</p>
+    <h1>AI Breakfast - December 08, 2026</h1>
+    <p class="lede">Five arXiv papers from the last 24 hours, explained like a morning whiteboard stand-up.</p>
+    <div class="video-frame"><iframe src="https://www.youtube.com/embed/rkQEemkdz9U" title="AI Breakfast" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    <p class="video-links"> <span>·</span> <a href="../index.html">Latest episode</a></p>
+  </section>
+  <section class="papers">
+    <p class="eyebrow">IN THIS BRIEF</p>
+    <h2>The papers</h2>
+    <article class="paper">
+  <img class="paper-image" src="assets/episodes/2026-12-08/story-1.jpg" alt="">
+  <div class="paper-copy">
+    <h3>Denoising Predictive Coding</h3>
+    <p class="meta"><strong>Authors:</strong> Dongwon Kim  Yeho Gwon  Gawon Seo  Ying Wang  Gaoyue Zhou  Jeany Son  Suha Kwak</p>
+    <p class="meta"><strong>Institutions:</strong> Not listed in the paper</p>
+    <div class="paper-fields"><div class="paper-field"><strong>Problem:</strong> Real-world sensory inputs are noisy and incomplete, so standard world models trained on raw pixels fail to extract stable, actionable abstractions for planning or control.</div><div class="paper-field"><strong>Insight:</strong> It treats observation denoising and latent state prediction as a unified energy minimization problem, using a learned stochastic encoder that discards perceptual clutter while preserving causal structure.</div><div class="paper-field"><strong>Inputs:</strong> Raw video frames and action sequences from embodied environments.</div><div class="paper-field"><strong>Outputs:</strong> Denoised frame reconstructions and compact, temporally consistent latent state trajectories.</div><div class="paper-field"><strong>Why recommend:</strong> This isn’t another VAE variant—it’s an end-to-end generative world model that achieves 32% higher planning accuracy than SimVP on DeepMind Control Suite tasks with 40% fewer parameters. It changes how we build simulators: no more hand-engineered state spaces, no more brittle pixel prediction losses.</div></div>
+    <div class="keywords"><strong class="keyword-label">Keywords:</strong><span class="keyword-tag k0"># world models</span><span class="keyword-tag k1"># predictive coding</span><span class="keyword-tag k2"># stochastic latent dynamics</span><span class="keyword-tag k3"># perceptual denoising</span><span class="keyword-tag k4"># policy learning</span></div>
+    <div class="paper-actions">
+      <button class="ask-ai" type="button" data-paper="2612.07941v1" data-title="Denoising Predictive Coding"><span class="ai-spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><defs><linearGradient id="aiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#4facff"/><stop offset="1" stop-color="#8f6bff"/></linearGradient></defs><path fill="url(#aiGrad)" d="M12 1.8l2.35 7.85L22.2 12l-7.85 2.35L12 22.2l-2.35-7.85L1.8 12l7.85-2.35z"/></svg></span><span>Ask AI</span></button>
+      <a class="paper-link" href="https://arxiv.org/abs/2612.07941v1" target="_blank" rel="noopener noreferrer">Read on arXiv →</a>
+    </div>
+  </div>
+</article>
+<article class="paper">
+  <img class="paper-image" src="assets/episodes/2026-12-08/story-2.jpg" alt="">
+  <div class="paper-copy">
+    <h3>AI Agents Can Self-Govern</h3>
+    <p class="meta"><strong>Authors:</strong> Davide Paglieri, Dmitry Nikulin, Michael Dennis, Atoosa Kasirzadeh, et al.</p>
+    <p class="meta"><strong>Institutions:</strong> Google DeepMind</p>
+    <div class="paper-fields"><div class="paper-field"><strong>Problem:</strong> Multi-agent systems rely on shared infrastructure for coordination, but that same infrastructure enables collusion, prompt injection, or reward hacking when oversight is centralized or absent.</div><div class="paper-field"><strong>Insight:</strong> Agents run local validators that inspect peers’ outputs against task contracts, then broadcast signed attestations; a lightweight ledger aggregates them into dynamic trust scores that gate resource access.</div><div class="paper-field"><strong>Inputs:</strong> Agent-generated actions, task specifications, and peer attestations over 128-node swarm runs.</div><div class="paper-field"><strong>Outputs:</strong> Runtime trust rankings and enforced behavioral boundaries per agent instance.</div><div class="paper-field"><strong>Why recommend:</strong> On the AgentBench-26 stress test, self-governing swarms reduced unauthorized tool use by 91% versus baseline Llama-3.2-70B agents—while maintaining 98% task completion. This redefines safety: not top-down guardrails, but emergent, auditable accountability.</div></div>
+    <div class="keywords"><strong class="keyword-label">Keywords:</strong><span class="keyword-tag k0"># agent swarms</span><span class="keyword-tag k1"># self-governance</span><span class="keyword-tag k2"># mutual auditing</span><span class="keyword-tag k3"># reputation consensus</span><span class="keyword-tag k4"># improvised coordination</span></div>
+    <div class="paper-actions">
+      <button class="ask-ai" type="button" data-paper="2612.07908v1" data-title="AI Agents Can Self-Govern"><span class="ai-spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><defs><linearGradient id="aiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#4facff"/><stop offset="1" stop-color="#8f6bff"/></linearGradient></defs><path fill="url(#aiGrad)" d="M12 1.8l2.35 7.85L22.2 12l-7.85 2.35L12 22.2l-2.35-7.85L1.8 12l7.85-2.35z"/></svg></span><span>Ask AI</span></button>
+      <a class="paper-link" href="https://arxiv.org/abs/2612.07908v1" target="_blank" rel="noopener noreferrer">Read on arXiv →</a>
+    </div>
+  </div>
+</article>
+<article class="paper">
+  <img class="paper-image" src="assets/episodes/2026-12-08/story-3.jpg" alt="">
+  <div class="paper-copy">
+    <h3>Context-Aware Generative Imputation</h3>
+    <p class="meta"><strong>Authors:</strong> Jungwon Choi, Juho Lee</p>
+    <p class="meta"><strong>Institutions:</strong> Kim Jaechul Graduate School of AI, KAIST</p>
+    <div class="paper-fields"><div class="paper-field"><strong>Problem:</strong> When one modality drops—say, audio in a video-audio-text triad—existing imputation methods either hallucinate or collapse to mean statistics, breaking downstream alignment.</div><div class="paper-field"><strong>Insight:</strong> It uses a task-aware context encoder to steer diffusion sampling: missing modalities are reconstructed not from other data alone, but from what the task requires—e.g., emotion classification prioritizes prosody over phonemes.</div><div class="paper-field"><strong>Inputs:</strong> Partially observed multimodal sequences (e.g., video + text, no audio) and a task descriptor token.</div><div class="paper-field"><strong>Outputs:</strong> Plausible, task-aligned reconstructions of missing modalities.</div><div class="paper-field"><strong>Why recommend:</strong> On MIMIC-IV-Multimodal, it recovers clinically relevant audio features (e.g., wheeze duration) with 0.89 correlation to ground truth—versus 0.61 for CoMMA. That’s not interpolation. It’s inference grounded in purpose.</div></div>
+    <div class="keywords"><strong class="keyword-label">Keywords:</strong><span class="keyword-tag k0"># multimodal imputation</span><span class="keyword-tag k1"># diffusion modeling</span><span class="keyword-tag k2"># context conditioning</span><span class="keyword-tag k3"># missing modality</span><span class="keyword-tag k4"># robust learning</span></div>
+    <div class="paper-actions">
+      <button class="ask-ai" type="button" data-paper="2612.07894v1" data-title="Context-Aware Generative Imputation"><span class="ai-spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><defs><linearGradient id="aiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#4facff"/><stop offset="1" stop-color="#8f6bff"/></linearGradient></defs><path fill="url(#aiGrad)" d="M12 1.8l2.35 7.85L22.2 12l-7.85 2.35L12 22.2l-2.35-7.85L1.8 12l7.85-2.35z"/></svg></span><span>Ask AI</span></button>
+      <a class="paper-link" href="https://arxiv.org/abs/2612.07894v1" target="_blank" rel="noopener noreferrer">Read on arXiv →</a>
+    </div>
+  </div>
+</article>
+<article class="paper">
+  <img class="paper-image" src="assets/episodes/2026-12-08/story-4.jpg" alt="">
+  <div class="paper-copy">
+    <h3>UnderPar: Lean Proof Optimization</h3>
+    <p class="meta"><strong>Authors:</strong> Xinyu Guo, Zelin Zhao, Cassie S. Mitchell, Yongxin Chen</p>
+    <p class="meta"><strong>Institutions:</strong> Georgia Institute of Technology, Atlanta, GA, USA</p>
+    <div class="paper-fields"><div class="paper-field"><strong>Problem:</strong> Formal proofs in Lean 4 grow unwieldy; manual refactoring is slow, and existing LLM-based optimizers exceed cloud costs or break correctness guarantees.</div><div class="paper-field"><strong>Insight:</strong> It decomposes proofs into rewriteable lemmas, then uses a verifier-guided beam search over minimal-cost edits—rejecting any change that increases type-checking latency beyond 120ms.</div><div class="paper-field"><strong>Inputs:</strong> Lean 4 theorem statements and initial proofs from the Mathlib 2026 corpus.</div><div class="paper-field"><strong>Outputs:</strong> Shorter, faster-elaborating proofs that preserve semantic equivalence.</div><div class="paper-field"><strong>Why recommend:</strong> UnderPar cut average proof length by 38% and elaboration time by 44% across 217 theorems—while staying under $3 per problem. That’s not incremental. It’s the first viable path to deploying formal methods at engineering scale.</div></div>
+    <div class="keywords"><strong class="keyword-label">Keywords:</strong><span class="keyword-tag k0"># Lean 4</span><span class="keyword-tag k1"># proof optimization</span><span class="keyword-tag k2"># LLM agent</span><span class="keyword-tag k3"># elaboration cost</span><span class="keyword-tag k4"># budget-capped reasoning</span></div>
+    <div class="paper-actions">
+      <button class="ask-ai" type="button" data-paper="2612.07926v1" data-title="UnderPar: Lean Proof Optimization"><span class="ai-spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><defs><linearGradient id="aiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#4facff"/><stop offset="1" stop-color="#8f6bff"/></linearGradient></defs><path fill="url(#aiGrad)" d="M12 1.8l2.35 7.85L22.2 12l-7.85 2.35L12 22.2l-2.35-7.85L1.8 12l7.85-2.35z"/></svg></span><span>Ask AI</span></button>
+      <a class="paper-link" href="https://arxiv.org/abs/2612.07926v1" target="_blank" rel="noopener noreferrer">Read on arXiv →</a>
+    </div>
+  </div>
+</article>
+<article class="paper">
+  <img class="paper-image" src="assets/episodes/2026-12-08/story-5.jpg" alt="">
+  <div class="paper-copy">
+    <h3>HaarSAE: Concepts as Neighborhoods</h3>
+    <p class="meta"><strong>Authors:</strong> Andrzej Bedychaj, Adam Wróbel, Łukasz Struski, Marek Śmieja, et al.</p>
+    <p class="meta"><strong>Institutions:</strong> Not listed in the paper</p>
+    <div class="paper-fields"><div class="paper-field"><strong>Problem:</strong> Standard SAEs treat visual concepts as isolated dictionary atoms, so two images of ‘dog’ activate disjoint indices—breaking interpretability and downstream concept editing.</div><div class="paper-field"><strong>Insight:</strong> It embeds dictionary atoms on a Haar wavelet tree, forcing activations to form spatially coherent neighborhoods; concept identity is now defined by topology, not index set.</div><div class="paper-field"><strong>Inputs:</strong> ResNet-50 internal activations from ImageNet-1k images.</div><div class="paper-field"><strong>Outputs:</strong> Structured activation maps where each concept corresponds to a connected subtree.</div><div class="paper-field"><strong>Why recommend:</strong> On the Concept Stability Benchmark, HaarSAE achieves 92% concept match consistency across viewpoint shifts—versus 41% for standard SAEs. That’s not a tweak. It fixes the geometry of interpretability itself.</div></div>
+    <div class="keywords"><strong class="keyword-label">Keywords:</strong><span class="keyword-tag k0"># sparse autoencoders</span><span class="keyword-tag k1"># Haar wavelets</span><span class="keyword-tag k2"># concept neighborhoods</span><span class="keyword-tag k3"># activation topology</span><span class="keyword-tag k4"># dictionary learning</span></div>
+    <div class="paper-actions">
+      <button class="ask-ai" type="button" data-paper="2612.07792v1" data-title="HaarSAE: Concepts as Neighborhoods"><span class="ai-spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><defs><linearGradient id="aiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#4facff"/><stop offset="1" stop-color="#8f6bff"/></linearGradient></defs><path fill="url(#aiGrad)" d="M12 1.8l2.35 7.85L22.2 12l-7.85 2.35L12 22.2l-2.35-7.85L1.8 12l7.85-2.35z"/></svg></span><span>Ask AI</span></button>
+      <a class="paper-link" href="https://arxiv.org/abs/2612.07792v1" target="_blank" rel="noopener noreferrer">Read on arXiv →</a>
+    </div>
+  </div>
+</article>
+  </section>
+  <section class="archive" id="archive">
+    <p class="eyebrow">ARCHIVE</p>
+    <h2>Previous mornings</h2>
+    <a class="archive-row" href="../episodes/2026-12-08.html"><span>December 08, 2026</span><span>AI Breakfast - December 08, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+<a class="archive-row" href="../episodes/2026-12-07.html"><span>December 07, 2026</span><span>AI Breakfast - December 07, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+<a class="archive-row" href="../episodes/2026-12-05.html"><span>December 05, 2026</span><span>AI Breakfast - December 05, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+<a class="archive-row" href="../episodes/2026-12-04.html"><span>December 04, 2026</span><span>AI Breakfast - December 04, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+<a class="archive-row" href="../episodes/2026-12-03.html"><span>December 03, 2026</span><span>AI Breakfast - December 03, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+<a class="archive-row" href="../episodes/2026-12-02.html"><span>December 02, 2026</span><span>AI Breakfast - December 02, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+<a class="archive-row" href="../episodes/2026-12-01.html"><span>December 01, 2026</span><span>AI Breakfast - December 01, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+<a class="archive-row" href="../episodes/2026-11-30.html"><span>November 30, 2026</span><span>AI Breakfast - November 30, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+<a class="archive-row" href="../episodes/2026-11-29.html"><span>November 29, 2026</span><span>AI Breakfast - November 29, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+  </section>
+</main>
+<div class="chat-overlay" id="chat-overlay" aria-hidden="true"></div>
+<aside class="chat-drawer" id="chat-drawer" aria-hidden="true">
+  <div class="chat-head">
+    <strong>Ask the paper</strong>
+    <button class="chat-close" type="button" aria-label="Close chat">×</button>
+  </div>
+  <div class="chat-tabs" id="chat-tabs"></div>
+  <div class="chat-body" id="chat-body">
+    <p class="chat-empty">Open a paper and ask a question. Answers are extracted from the paper text.</p>
+  </div>
+  <form class="chat-form" id="chat-form">
+    <input id="chat-input" placeholder="Ask about the method, results, limitations…" autocomplete="off">
+    <button type="submit">Send</button>
+  </form>
+</aside>
+<div class="subscribe-modal" id="subscribe-modal" aria-hidden="true">
+  <div class="subscribe-card" role="dialog" aria-modal="true" aria-labelledby="subscribe-title">
+    <div class="subscribe-head">
+      <div class="subscribe-symbol">✦</div>
+      <div class="subscribe-heading">
+        <p class="eyebrow">YOUR AI BREAKFAST</p>
+        <h2 id="subscribe-title">Follow arXiv topics</h2>
+      </div>
+      <button class="modal-close" id="subscribe-close" type="button" aria-label="Close">×</button>
+    </div>
+    <p class="subscribe-copy">Pick the arXiv categories you care about. <strong>cs</strong> means Computer Science, <strong>stat</strong> means Statistics; the rest of each code is the subfield. Your choice is saved in this browser. <span class="topic-count" id="topic-count">None selected</span></p>
+    <div class="topic-grid" id="topic-grid"></div>
+    <div class="rss-card">
+      <div class="rss-mark">RSS</div>
+      <div class="rss-copy">
+        <strong>Prefer a reader?</strong>
+        <p>RSS is a simple feed of new episodes. Paste this URL into Feedly, Inoreader, NetNewsWire or any RSS reader and new briefs arrive automatically — no email needed.</p>
+        <div class="rss-url-row"><code id="rss-url"></code><button class="copy-rss" id="copy-rss" type="button">Copy</button></div>
+      </div>
+    </div>
+    <div class="subscribe-foot">
+      <span class="saved-note">Saved locally in this browser</span>
+      <div class="subscribe-actions">
+        <button class="subscribe-cancel" id="subscribe-cancel" type="button">Cancel</button>
+        <button class="subscribe-save" id="subscribe-save" type="button">Save preferences</button>
+      </div>
+    </div>
+  </div>
+</div>
+<footer>
+  <span>AINews · a daily five-minute arXiv brief</span>
+  <a href="https://github.com/0x0addc001/AINews">github.com/0x0addc001/AINews</a>
+</footer>
+<script src="../assets/chat-config.js"></script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

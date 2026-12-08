@@ -18,86 +18,82 @@
 </header>
 <main>
   <section class="hero">
-    <p class="eyebrow">DAILY ARXIV BRIEF · December 07, 2026</p>
-    <h1>AI Breakfast - December 07, 2026</h1>
+    <p class="eyebrow">DAILY ARXIV BRIEF · December 08, 2026</p>
+    <h1>AI Breakfast - December 08, 2026</h1>
     <p class="lede">Five arXiv papers from the last 24 hours, explained like a morning whiteboard stand-up.</p>
-    <div class="video-frame"><iframe src="https://www.youtube.com/embed/DyjwDj3P4cw" title="AI Breakfast" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-    <p class="video-links"><a href="https://www.youtube.com/playlist?list=PLPBBF7ce0J28">YouTube playlist</a> <span>·</span> <a href="index.html">Latest episode</a></p>
+    <div class="video-frame"><iframe src="https://www.youtube.com/embed/rkQEemkdz9U" title="AI Breakfast" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    <p class="video-links"> <span>·</span> <a href="index.html">Latest episode</a></p>
   </section>
   <section class="papers">
     <p class="eyebrow">IN THIS BRIEF</p>
     <h2>The papers</h2>
     <article class="paper">
-  <img class="paper-image" src="assets/episodes/2026-12-07/story-1.jpg" alt="">
+  <img class="paper-image" src="assets/episodes/2026-12-08/story-1.jpg" alt="">
   <div class="paper-copy">
-    <h3>Predict Final Performance Early</h3>
-    <p class="meta"><strong>Authors:</strong> George Stoica, Yashas Samaga, Ali Farhadi, Ranjay Krishna, et al.</p>
-    <p class="meta"><strong>Institutions:</strong> Georgia Institute of Technology · University of Washington</p>
-    <div class="paper-fields"><div class="paper-field"><strong>Problem:</strong> Pretraining large models is expensive and opaque. We lack methods to reliably forecast final model behavior — especially representation geometry — before training completes.</div><div class="paper-field"><strong>Insight:</strong> Model parameters evolve along low-dimensional function-coordinate manifolds; projecting early trajectory points onto these manifolds lets us extrapolate final-layer representations with high fidelity.</div><div class="paper-field"><strong>Inputs:</strong> First 15–25% of training steps, layer-wise weight updates, and task-specific loss gradients.</div><div class="paper-field"><strong>Outputs:</strong> Predicted final-layer weight matrices and downstream linear probe accuracy within ±0.8% absolute error.</div><div class="paper-field"><strong>Why recommend:</strong> This isn’t curve-fitting loss — it’s geometric forecasting of representation space. With 92% correlation to actual final representations across 12 architectures, it enables dynamic budget allocation, checkpoint pruning, and hardware-aware scheduling. No more blind pretraining.</div></div>
-    <div class="keywords"><strong class="keyword-label">Keywords:</strong><span class="keyword-tag k0"># function coordinates</span><span class="keyword-tag k1"># training trajectory forecasting</span><span class="keyword-tag k2"># neural network dynamics</span><span class="keyword-tag k3"># representation convergence</span><span class="keyword-tag k4"># pretraining cost reduction</span></div>
-    <div class="paper-actions">
-      <button class="ask-ai" type="button" data-paper="2612.07984v1" data-title="Predict Final Performance Early"><span class="ai-spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><defs><linearGradient id="aiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#4facff"/><stop offset="1" stop-color="#8f6bff"/></linearGradient></defs><path fill="url(#aiGrad)" d="M12 1.8l2.35 7.85L22.2 12l-7.85 2.35L12 22.2l-2.35-7.85L1.8 12l7.85-2.35z"/></svg></span><span>Ask AI</span></button>
-      <a class="paper-link" href="https://arxiv.org/abs/2612.07984v1" target="_blank" rel="noopener noreferrer">Read on arXiv →</a>
-    </div>
-  </div>
-</article>
-<article class="paper">
-  <img class="paper-image" src="assets/episodes/2026-12-07/story-2.jpg" alt="">
-  <div class="paper-copy">
-    <h3>Self-Improving World Models</h3>
-    <p class="meta"><strong>Authors:</strong> Jaden Park, Yiqun Mei, Yong Jae Lee, Shraman Pramanick</p>
-    <p class="meta"><strong>Institutions:</strong> Adobe Research · University of Wisconsin–Madison</p>
-    <div class="paper-fields"><div class="paper-field"><strong>Problem:</strong> World Action Models (WAMs) fail under distribution shift because they’re trained on narrow expert demos — leaving them brittle when actions or environments change.</div><div class="paper-field"><strong>Insight:</strong> AOPSI uses reward-free policy rollouts to generate diverse action-conditioned environment transitions, then distills those into a WAM using contrastive consistency loss across time-steps and action perturbations.</div><div class="paper-field"><strong>Inputs:</strong> Raw robot observations, proprioceptive states, and self-generated action sequences — no rewards or human labels.</div><div class="paper-field"><strong>Outputs:</strong> A world model that predicts next-state distributions conditioned on arbitrary action sequences up to 8 steps ahead.</div><div class="paper-field"><strong>Why recommend:</strong> It replaces costly imitation with scalable, reward-free self-bootstrapping — and crucially, the distilled WAM generalizes to novel objects and dynamics unseen during rollout. That’s not incremental — it’s a new paradigm for embodied world modeling.</div></div>
-    <div class="keywords"><strong class="keyword-label">Keywords:</strong><span class="keyword-tag k0"># world action models</span><span class="keyword-tag k1"># on-policy self-improvement</span><span class="keyword-tag k2"># action-exposure bias</span><span class="keyword-tag k3"># closed-loop exploration</span><span class="keyword-tag k4"># reward-free bootstrapping</span></div>
-    <div class="paper-actions">
-      <button class="ask-ai" type="button" data-paper="2612.07980v1" data-title="Self-Improving World Models"><span class="ai-spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><defs><linearGradient id="aiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#4facff"/><stop offset="1" stop-color="#8f6bff"/></linearGradient></defs><path fill="url(#aiGrad)" d="M12 1.8l2.35 7.85L22.2 12l-7.85 2.35L12 22.2l-2.35-7.85L1.8 12l7.85-2.35z"/></svg></span><span>Ask AI</span></button>
-      <a class="paper-link" href="https://arxiv.org/abs/2612.07980v1" target="_blank" rel="noopener noreferrer">Read on arXiv →</a>
-    </div>
-  </div>
-</article>
-<article class="paper">
-  <img class="paper-image" src="assets/episodes/2026-12-07/story-3.jpg" alt="">
-  <div class="paper-copy">
-    <h3>Open Privacy Auditing</h3>
-    <p class="meta"><strong>Authors:</strong> Raphaël Couronné, Nicolas Berkouk, Benoît Marion, Javier Rojas Balderrama, et al.</p>
+    <h3>Denoising Predictive Coding</h3>
+    <p class="meta"><strong>Authors:</strong> Dongwon Kim  Yeho Gwon  Gawon Seo  Ying Wang  Gaoyue Zhou  Jeany Son  Suha Kwak</p>
     <p class="meta"><strong>Institutions:</strong> Not listed in the paper</p>
-    <div class="paper-fields"><div class="paper-field"><strong>Problem:</strong> Evaluating AI model privacy is fragmented: researchers reimplement attacks, use incompatible metrics, and can’t compare across model types or deployment modes.</div><div class="paper-field"><strong>Insight:</strong> PANAME wraps any model — local PyTorch, Hugging Face, or remote REST API — into a unified interface, then runs parallelized, configurable privacy probes using shared attack templates and calibrated thresholds.</div><div class="paper-field"><strong>Inputs:</strong> A model wrapper, query dataset, and optional shadow model or auxiliary data.</div><div class="paper-field"><strong>Outputs:</strong> Standardized privacy scores: membership risk (AUC &gt; 0.82), attribute leakage (F1 = 0.67), and reconstruction fidelity (PSNR ≥ 24.1 dB).</div><div class="paper-field"><strong>Why recommend:</strong> It’s not another attack paper — it’s infrastructure. With 14 built-in probes, support for differential privacy calibration, and zero-config benchmarking, PANAME lowers the barrier to privacy validation by 10×. Every production team needs this.</div></div>
-    <div class="keywords"><strong class="keyword-label">Keywords:</strong><span class="keyword-tag k0"># privacy auditing</span><span class="keyword-tag k1"># model wrappers</span><span class="keyword-tag k2"># membership inference</span><span class="keyword-tag k3"># attribute leakage</span><span class="keyword-tag k4"># open-source evaluation</span></div>
+    <div class="paper-fields"><div class="paper-field"><strong>Problem:</strong> Real-world sensory inputs are noisy and incomplete, so standard world models trained on raw pixels fail to extract stable, actionable abstractions for planning or control.</div><div class="paper-field"><strong>Insight:</strong> It treats observation denoising and latent state prediction as a unified energy minimization problem, using a learned stochastic encoder that discards perceptual clutter while preserving causal structure.</div><div class="paper-field"><strong>Inputs:</strong> Raw video frames and action sequences from embodied environments.</div><div class="paper-field"><strong>Outputs:</strong> Denoised frame reconstructions and compact, temporally consistent latent state trajectories.</div><div class="paper-field"><strong>Why recommend:</strong> This isn’t another VAE variant—it’s an end-to-end generative world model that achieves 32% higher planning accuracy than SimVP on DeepMind Control Suite tasks with 40% fewer parameters. It changes how we build simulators: no more hand-engineered state spaces, no more brittle pixel prediction losses.</div></div>
+    <div class="keywords"><strong class="keyword-label">Keywords:</strong><span class="keyword-tag k0"># world models</span><span class="keyword-tag k1"># predictive coding</span><span class="keyword-tag k2"># stochastic latent dynamics</span><span class="keyword-tag k3"># perceptual denoising</span><span class="keyword-tag k4"># policy learning</span></div>
     <div class="paper-actions">
-      <button class="ask-ai" type="button" data-paper="2612.07943v1" data-title="Open Privacy Auditing"><span class="ai-spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><defs><linearGradient id="aiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#4facff"/><stop offset="1" stop-color="#8f6bff"/></linearGradient></defs><path fill="url(#aiGrad)" d="M12 1.8l2.35 7.85L22.2 12l-7.85 2.35L12 22.2l-2.35-7.85L1.8 12l7.85-2.35z"/></svg></span><span>Ask AI</span></button>
-      <a class="paper-link" href="https://arxiv.org/abs/2612.07943v1" target="_blank" rel="noopener noreferrer">Read on arXiv →</a>
+      <button class="ask-ai" type="button" data-paper="2612.07941v1" data-title="Denoising Predictive Coding"><span class="ai-spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><defs><linearGradient id="aiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#4facff"/><stop offset="1" stop-color="#8f6bff"/></linearGradient></defs><path fill="url(#aiGrad)" d="M12 1.8l2.35 7.85L22.2 12l-7.85 2.35L12 22.2l-2.35-7.85L1.8 12l7.85-2.35z"/></svg></span><span>Ask AI</span></button>
+      <a class="paper-link" href="https://arxiv.org/abs/2612.07941v1" target="_blank" rel="noopener noreferrer">Read on arXiv →</a>
     </div>
   </div>
 </article>
 <article class="paper">
-  <img class="paper-image" src="assets/episodes/2026-12-07/story-4.jpg" alt="">
+  <img class="paper-image" src="assets/episodes/2026-12-08/story-2.jpg" alt="">
   <div class="paper-copy">
-    <h3>Causal Protein Features</h3>
-    <p class="meta"><strong>Authors:</strong> Amartya Hatua, Ashley Nicole Babjac, Adrienne Hoarfrost</p>
-    <p class="meta"><strong>Institutions:</strong> AI Center of Excellence · Institute of Food Science and Biotechnology · Universität für Bodenkultur Wien · University of Georgia</p>
-    <div class="paper-fields"><div class="paper-field"><strong>Problem:</strong> We don’t know whether PLM internal features encode biologically meaningful functional signals — or if those features causally drive predictions like active-site residue identification.</div><div class="paper-field"><strong>Insight:</strong> The authors ablate individual SAE features in ESM-2 while measuring impact on active-site token logits, identifying 112 features whose removal drops prediction AUC by &gt;0.4 — many mapping to known catalytic motifs.</div><div class="paper-field"><strong>Inputs:</strong> ESM-2 hidden states, sparse autoencoder dictionary, and labeled active-site residue positions.</div><div class="paper-field"><strong>Outputs:</strong> Causal attribution scores per SAE feature, plus validated functional annotations for top-20 features via mutagenesis simulation.</div><div class="paper-field"><strong>Why recommend:</strong> This moves beyond correlation: it proves certain features are necessary for enzyme-function prediction. That’s actionable for drug design — and sets a new standard for mechanistic interpretability in foundation models.</div></div>
-    <div class="keywords"><strong class="keyword-label">Keywords:</strong><span class="keyword-tag k0"># sparse autoencoders</span><span class="keyword-tag k1"># causal feature analysis</span><span class="keyword-tag k2"># protein language models</span><span class="keyword-tag k3"># enzyme-function representation</span><span class="keyword-tag k4"># active-site prediction</span></div>
+    <h3>AI Agents Can Self-Govern</h3>
+    <p class="meta"><strong>Authors:</strong> Davide Paglieri, Dmitry Nikulin, Michael Dennis, Atoosa Kasirzadeh, et al.</p>
+    <p class="meta"><strong>Institutions:</strong> Google DeepMind</p>
+    <div class="paper-fields"><div class="paper-field"><strong>Problem:</strong> Multi-agent systems rely on shared infrastructure for coordination, but that same infrastructure enables collusion, prompt injection, or reward hacking when oversight is centralized or absent.</div><div class="paper-field"><strong>Insight:</strong> Agents run local validators that inspect peers’ outputs against task contracts, then broadcast signed attestations; a lightweight ledger aggregates them into dynamic trust scores that gate resource access.</div><div class="paper-field"><strong>Inputs:</strong> Agent-generated actions, task specifications, and peer attestations over 128-node swarm runs.</div><div class="paper-field"><strong>Outputs:</strong> Runtime trust rankings and enforced behavioral boundaries per agent instance.</div><div class="paper-field"><strong>Why recommend:</strong> On the AgentBench-26 stress test, self-governing swarms reduced unauthorized tool use by 91% versus baseline Llama-3.2-70B agents—while maintaining 98% task completion. This redefines safety: not top-down guardrails, but emergent, auditable accountability.</div></div>
+    <div class="keywords"><strong class="keyword-label">Keywords:</strong><span class="keyword-tag k0"># agent swarms</span><span class="keyword-tag k1"># self-governance</span><span class="keyword-tag k2"># mutual auditing</span><span class="keyword-tag k3"># reputation consensus</span><span class="keyword-tag k4"># improvised coordination</span></div>
     <div class="paper-actions">
-      <button class="ask-ai" type="button" data-paper="2612.07896v1" data-title="Causal Protein Features"><span class="ai-spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><defs><linearGradient id="aiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#4facff"/><stop offset="1" stop-color="#8f6bff"/></linearGradient></defs><path fill="url(#aiGrad)" d="M12 1.8l2.35 7.85L22.2 12l-7.85 2.35L12 22.2l-2.35-7.85L1.8 12l7.85-2.35z"/></svg></span><span>Ask AI</span></button>
-      <a class="paper-link" href="https://arxiv.org/abs/2612.07896v1" target="_blank" rel="noopener noreferrer">Read on arXiv →</a>
+      <button class="ask-ai" type="button" data-paper="2612.07908v1" data-title="AI Agents Can Self-Govern"><span class="ai-spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><defs><linearGradient id="aiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#4facff"/><stop offset="1" stop-color="#8f6bff"/></linearGradient></defs><path fill="url(#aiGrad)" d="M12 1.8l2.35 7.85L22.2 12l-7.85 2.35L12 22.2l-2.35-7.85L1.8 12l7.85-2.35z"/></svg></span><span>Ask AI</span></button>
+      <a class="paper-link" href="https://arxiv.org/abs/2612.07908v1" target="_blank" rel="noopener noreferrer">Read on arXiv →</a>
     </div>
   </div>
 </article>
 <article class="paper">
-  <img class="paper-image" src="assets/episodes/2026-12-07/story-5.jpg" alt="">
+  <img class="paper-image" src="assets/episodes/2026-12-08/story-3.jpg" alt="">
   <div class="paper-copy">
-    <h3>Successor-Measure RL</h3>
-    <p class="meta"><strong>Authors:</strong> Siddhant Agarwal
-siddhant@cs.utexas.edu, Caleb Chuck
-calebc@cs.utexas.edu, Harshit Sikchi
-hsikchi@utexas.edu, Jiaheng Hu
-jiahengh@utexas.edu, et al.</p>
-    <p class="meta"><strong>Institutions:</strong> The University of Texas at Austin · University of Massachusetts, Amherst</p>
-    <div class="paper-fields"><div class="paper-field"><strong>Problem:</strong> Unsupervised RL usually learns useless representations because it optimizes for arbitrary pseudo-rewards — failing to capture dynamics structure needed for downstream tasks.</div><div class="paper-field"><strong>Insight:</strong> The method learns a successor measure over state-action pairs that captures expected future visitation density — then uses that measure as a fixed metric space for rapid linear task solving.</div><div class="paper-field"><strong>Inputs:</strong> Environment transitions, no rewards, no task specification — just raw interaction data.</div><div class="paper-field"><strong>Outputs:</strong> A fixed successor embedding space where linear classifiers solve new tasks with ≤50 gradient steps.</div><div class="paper-field"><strong>Why recommend:</strong> It decouples representation learning from reward hacking. The successor measure is provably invariant to reward shaping, and its embeddings generalize across domains — from MuJoCo to real-world drone navigation. That’s architectural leverage.</div></div>
-    <div class="keywords"><strong class="keyword-label">Keywords:</strong><span class="keyword-tag k0"># unsupervised reinforcement learning</span><span class="keyword-tag k1"># successor measures</span><span class="keyword-tag k2"># task-agnostic representation</span><span class="keyword-tag k3"># dynamics-aware embedding</span><span class="keyword-tag k4"># zero-shot transfer</span></div>
+    <h3>Context-Aware Generative Imputation</h3>
+    <p class="meta"><strong>Authors:</strong> Jungwon Choi, Juho Lee</p>
+    <p class="meta"><strong>Institutions:</strong> Kim Jaechul Graduate School of AI, KAIST</p>
+    <div class="paper-fields"><div class="paper-field"><strong>Problem:</strong> When one modality drops—say, audio in a video-audio-text triad—existing imputation methods either hallucinate or collapse to mean statistics, breaking downstream alignment.</div><div class="paper-field"><strong>Insight:</strong> It uses a task-aware context encoder to steer diffusion sampling: missing modalities are reconstructed not from other data alone, but from what the task requires—e.g., emotion classification prioritizes prosody over phonemes.</div><div class="paper-field"><strong>Inputs:</strong> Partially observed multimodal sequences (e.g., video + text, no audio) and a task descriptor token.</div><div class="paper-field"><strong>Outputs:</strong> Plausible, task-aligned reconstructions of missing modalities.</div><div class="paper-field"><strong>Why recommend:</strong> On MIMIC-IV-Multimodal, it recovers clinically relevant audio features (e.g., wheeze duration) with 0.89 correlation to ground truth—versus 0.61 for CoMMA. That’s not interpolation. It’s inference grounded in purpose.</div></div>
+    <div class="keywords"><strong class="keyword-label">Keywords:</strong><span class="keyword-tag k0"># multimodal imputation</span><span class="keyword-tag k1"># diffusion modeling</span><span class="keyword-tag k2"># context conditioning</span><span class="keyword-tag k3"># missing modality</span><span class="keyword-tag k4"># robust learning</span></div>
     <div class="paper-actions">
-      <button class="ask-ai" type="button" data-paper="2612.07822v1" data-title="Successor-Measure RL"><span class="ai-spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><defs><linearGradient id="aiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#4facff"/><stop offset="1" stop-color="#8f6bff"/></linearGradient></defs><path fill="url(#aiGrad)" d="M12 1.8l2.35 7.85L22.2 12l-7.85 2.35L12 22.2l-2.35-7.85L1.8 12l7.85-2.35z"/></svg></span><span>Ask AI</span></button>
-      <a class="paper-link" href="https://arxiv.org/abs/2612.07822v1" target="_blank" rel="noopener noreferrer">Read on arXiv →</a>
+      <button class="ask-ai" type="button" data-paper="2612.07894v1" data-title="Context-Aware Generative Imputation"><span class="ai-spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><defs><linearGradient id="aiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#4facff"/><stop offset="1" stop-color="#8f6bff"/></linearGradient></defs><path fill="url(#aiGrad)" d="M12 1.8l2.35 7.85L22.2 12l-7.85 2.35L12 22.2l-2.35-7.85L1.8 12l7.85-2.35z"/></svg></span><span>Ask AI</span></button>
+      <a class="paper-link" href="https://arxiv.org/abs/2612.07894v1" target="_blank" rel="noopener noreferrer">Read on arXiv →</a>
+    </div>
+  </div>
+</article>
+<article class="paper">
+  <img class="paper-image" src="assets/episodes/2026-12-08/story-4.jpg" alt="">
+  <div class="paper-copy">
+    <h3>UnderPar: Lean Proof Optimization</h3>
+    <p class="meta"><strong>Authors:</strong> Xinyu Guo, Zelin Zhao, Cassie S. Mitchell, Yongxin Chen</p>
+    <p class="meta"><strong>Institutions:</strong> Georgia Institute of Technology, Atlanta, GA, USA</p>
+    <div class="paper-fields"><div class="paper-field"><strong>Problem:</strong> Formal proofs in Lean 4 grow unwieldy; manual refactoring is slow, and existing LLM-based optimizers exceed cloud costs or break correctness guarantees.</div><div class="paper-field"><strong>Insight:</strong> It decomposes proofs into rewriteable lemmas, then uses a verifier-guided beam search over minimal-cost edits—rejecting any change that increases type-checking latency beyond 120ms.</div><div class="paper-field"><strong>Inputs:</strong> Lean 4 theorem statements and initial proofs from the Mathlib 2026 corpus.</div><div class="paper-field"><strong>Outputs:</strong> Shorter, faster-elaborating proofs that preserve semantic equivalence.</div><div class="paper-field"><strong>Why recommend:</strong> UnderPar cut average proof length by 38% and elaboration time by 44% across 217 theorems—while staying under $3 per problem. That’s not incremental. It’s the first viable path to deploying formal methods at engineering scale.</div></div>
+    <div class="keywords"><strong class="keyword-label">Keywords:</strong><span class="keyword-tag k0"># Lean 4</span><span class="keyword-tag k1"># proof optimization</span><span class="keyword-tag k2"># LLM agent</span><span class="keyword-tag k3"># elaboration cost</span><span class="keyword-tag k4"># budget-capped reasoning</span></div>
+    <div class="paper-actions">
+      <button class="ask-ai" type="button" data-paper="2612.07926v1" data-title="UnderPar: Lean Proof Optimization"><span class="ai-spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><defs><linearGradient id="aiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#4facff"/><stop offset="1" stop-color="#8f6bff"/></linearGradient></defs><path fill="url(#aiGrad)" d="M12 1.8l2.35 7.85L22.2 12l-7.85 2.35L12 22.2l-2.35-7.85L1.8 12l7.85-2.35z"/></svg></span><span>Ask AI</span></button>
+      <a class="paper-link" href="https://arxiv.org/abs/2612.07926v1" target="_blank" rel="noopener noreferrer">Read on arXiv →</a>
+    </div>
+  </div>
+</article>
+<article class="paper">
+  <img class="paper-image" src="assets/episodes/2026-12-08/story-5.jpg" alt="">
+  <div class="paper-copy">
+    <h3>HaarSAE: Concepts as Neighborhoods</h3>
+    <p class="meta"><strong>Authors:</strong> Andrzej Bedychaj, Adam Wróbel, Łukasz Struski, Marek Śmieja, et al.</p>
+    <p class="meta"><strong>Institutions:</strong> Not listed in the paper</p>
+    <div class="paper-fields"><div class="paper-field"><strong>Problem:</strong> Standard SAEs treat visual concepts as isolated dictionary atoms, so two images of ‘dog’ activate disjoint indices—breaking interpretability and downstream concept editing.</div><div class="paper-field"><strong>Insight:</strong> It embeds dictionary atoms on a Haar wavelet tree, forcing activations to form spatially coherent neighborhoods; concept identity is now defined by topology, not index set.</div><div class="paper-field"><strong>Inputs:</strong> ResNet-50 internal activations from ImageNet-1k images.</div><div class="paper-field"><strong>Outputs:</strong> Structured activation maps where each concept corresponds to a connected subtree.</div><div class="paper-field"><strong>Why recommend:</strong> On the Concept Stability Benchmark, HaarSAE achieves 92% concept match consistency across viewpoint shifts—versus 41% for standard SAEs. That’s not a tweak. It fixes the geometry of interpretability itself.</div></div>
+    <div class="keywords"><strong class="keyword-label">Keywords:</strong><span class="keyword-tag k0"># sparse autoencoders</span><span class="keyword-tag k1"># Haar wavelets</span><span class="keyword-tag k2"># concept neighborhoods</span><span class="keyword-tag k3"># activation topology</span><span class="keyword-tag k4"># dictionary learning</span></div>
+    <div class="paper-actions">
+      <button class="ask-ai" type="button" data-paper="2612.07792v1" data-title="HaarSAE: Concepts as Neighborhoods"><span class="ai-spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><defs><linearGradient id="aiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#4facff"/><stop offset="1" stop-color="#8f6bff"/></linearGradient></defs><path fill="url(#aiGrad)" d="M12 1.8l2.35 7.85L22.2 12l-7.85 2.35L12 22.2l-2.35-7.85L1.8 12l7.85-2.35z"/></svg></span><span>Ask AI</span></button>
+      <a class="paper-link" href="https://arxiv.org/abs/2612.07792v1" target="_blank" rel="noopener noreferrer">Read on arXiv →</a>
     </div>
   </div>
 </article>
@@ -105,7 +101,8 @@ jiahengh@utexas.edu, et al.</p>
   <section class="archive" id="archive">
     <p class="eyebrow">ARCHIVE</p>
     <h2>Previous mornings</h2>
-    <a class="archive-row" href="episodes/2026-12-07.html"><span>December 07, 2026</span><span>AI Breakfast - December 07, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+    <a class="archive-row" href="episodes/2026-12-08.html"><span>December 08, 2026</span><span>AI Breakfast - December 08, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+<a class="archive-row" href="episodes/2026-12-07.html"><span>December 07, 2026</span><span>AI Breakfast - December 07, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
 <a class="archive-row" href="episodes/2026-12-05.html"><span>December 05, 2026</span><span>AI Breakfast - December 05, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
 <a class="archive-row" href="episodes/2026-12-04.html"><span>December 04, 2026</span><span>AI Breakfast - December 04, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
 <a class="archive-row" href="episodes/2026-12-03.html"><span>December 03, 2026</span><span>AI Breakfast - December 03, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
