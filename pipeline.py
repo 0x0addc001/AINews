@@ -780,11 +780,11 @@ li::marker {{ color:var(--red); }}
 .intro .sub {{ font-size:38px; color:#5b554a; margin-top:22px; }}
 .meta {{ font-size:34px; line-height:1.25; color:#3b3425; max-width:1760px; margin:0 0 12px; }}
 .label {{ display:inline; font-family:inherit; font-size:34px; letter-spacing:0; text-transform:none; color:var(--blue); margin-right:6px; }}
-.fields {{ display:grid; grid-template-columns:1fr; gap:8px; max-width:1760px; margin-top:10px; }}
-.field {{ padding:0 10px; border-left:5px solid rgba(31,94,255,.32); background:rgba(255,255,255,.36); }}
+.fields {{ display:grid; grid-template-columns:1fr; gap:6px; max-width:1760px; margin-top:10px; }}
+.field {{ padding:1px 10px; border-left:5px solid rgba(31,94,255,.32); background:rgba(255,255,255,.36); }}
 .field.current {{ border-left-color:var(--blue); background:rgba(31,94,255,.055); }}
 .field .label {{ font-size:34px; margin-right:4px; }}
-.field-text {{ font-size:20px; line-height:1.28; color:var(--ink); }}
+.field-text {{ font-size:26px; line-height:1.24; color:var(--ink); }}
 .keywords {{ font-size:26px; line-height:1.3; color:var(--ink); max-width:1760px; margin-top:8px; }}
 .keywords .tag {{ margin-right:10px; }}
 .keywords .k0 {{ color:#e63946; }} .keywords .k1 {{ color:#e07a1f; }} .keywords .k2 {{ color:#00a651; }}
