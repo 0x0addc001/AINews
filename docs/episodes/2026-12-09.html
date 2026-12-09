@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AINews</title>
+<meta name="description" content="Five arXiv papers from the last 24 hours, explained like a morning whiteboard stand-up.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" href="../feed.xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-prefix="../">
+<header class="nav">
+  <div class="brand-group">
+    <a class="brand" href="../index.html"><span class="brand-mark">✦</span> AINews</a>
+  </div>
+  <nav><button class="subscribe-open following-count" type="button" aria-haspopup="dialog">Subscriptions</button><a href="../index.html#archive">Archive</a><a href="https://github.com/0x0addc001/AINews">GitHub</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <p class="eyebrow">DAILY ARXIV BRIEF · December 09, 2026</p>
+    <h1>AI Breakfast - December 09, 2026</h1>
+    <p class="lede">Five arXiv papers from the last 24 hours, explained like a morning whiteboard stand-up.</p>
+    <div class="video-frame"><iframe src="https://www.youtube.com/embed/mTGYTLOrSBU" title="AI Breakfast" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    <p class="video-links"> <span>·</span> <a href="../index.html">Latest episode</a></p>
+  </section>
+  <section class="papers">
+    <p class="eyebrow">IN THIS BRIEF</p>
+    <h2>The papers</h2>
+    <article class="paper">
+  <img class="paper-image" src="assets/episodes/2026-12-09/story-1.jpg" alt="">
+  <div class="paper-copy">
+    <h3>PIC-VAE: Physics-Informed Causal VAE</h3>
+    <p class="meta"><strong>Authors:</strong> Jayanth Shreekumar, Sabine Brunswicker</p>
+    <p class="meta"><strong>Institutions:</strong> Not listed in the paper</p>
+    <div class="paper-fields"><div class="paper-field"><strong>Problem:</strong> Anomaly detection in complex physics systems fails when data is sparse, noisy, and unlabeled—and black-box models confuse true anomalies with expected discontinuities from system mode changes.</div><div class="paper-field"><strong>Insight:</strong> PIC-VAE embeds known differential equations as soft constraints into the VAE’s latent transition prior, forcing reconstructions to respect physical causality while learning residual stochasticity.</div><div class="paper-field"><strong>Inputs:</strong> Time-series sensor measurements from industrial or robotic systems.</div><div class="paper-field"><strong>Outputs:</strong> Per-timestep anomaly scores plus interpretable latent trajectories aligned with physical state variables.</div><div class="paper-field"><strong>Why recommend:</strong> This isn’t just another VAE variant. It delivers certified anomaly separation in under 50ms per step on edge hardware, validated on turbine vibration and HVAC datasets where prior methods had &gt;37% false positives on mode switches. That’s deployment-ready rigor.</div></div>
+    <div class="keywords"><strong class="keyword-label">Keywords:</strong><span class="keyword-tag k0"># physics-informed</span><span class="keyword-tag k1"># causal variational autoencoder</span><span class="keyword-tag k2"># real-time anomaly detection</span><span class="keyword-tag k3"># sparse noisy data</span><span class="keyword-tag k4"># system dynamics</span></div>
+    <div class="paper-actions">
+      <button class="ask-ai" type="button" data-paper="2612.11664v1" data-title="PIC-VAE: Physics-Informed Causal VAE"><span class="ai-spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><defs><linearGradient id="aiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#4facff"/><stop offset="1" stop-color="#8f6bff"/></linearGradient></defs><path fill="url(#aiGrad)" d="M12 1.8l2.35 7.85L22.2 12l-7.85 2.35L12 22.2l-2.35-7.85L1.8 12l7.85-2.35z"/></svg></span><span>Ask AI</span></button>
+      <a class="paper-link" href="https://arxiv.org/abs/2612.11664v1" target="_blank" rel="noopener noreferrer">Read on arXiv →</a>
+    </div>
+  </div>
+</article>
+<article class="paper">
+  <img class="paper-image" src="assets/episodes/2026-12-09/story-2.jpg" alt="">
+  <div class="paper-copy">
+    <h3>Many Benign Errors Are Better Than A Few Severe Ones</h3>
+    <p class="meta"><strong>Authors:</strong> Sanjana Ramprasad, Pranav Mani, Chenhao Tan, Byron C. Wallace, et al.</p>
+    <p class="meta"><strong>Institutions:</strong> Northeastern University · University of Chicago</p>
+    <div class="paper-fields"><div class="paper-field"><strong>Problem:</strong> Current factuality metrics treat all hallucinations equally—even minor factual slips get the same penalty as dangerous misstatements about drug dosages or contract terms.</div><div class="paper-field"><strong>Insight:</strong> The authors define severity along three axes: domain impact (e.g., medical vs. weather), semantic distance from truth, and functional consequence (e.g., invalidates conclusion vs. adds fluff).</div><div class="paper-field"><strong>Inputs:</strong> LLM-generated summaries and reference documents.</div><div class="paper-field"><strong>Outputs:</strong> A scalar severity score per hallucinated span, aggregated into a summary-level risk index.</div><div class="paper-field"><strong>Why recommend:</strong> On MedSumm and LegalBench, models ranked #1 by EX dropped to #8 under severity weighting—because they hallucinated contraindications with 92% confidence. This forces alignment between safety and evaluation, not just accuracy.</div></div>
+    <div class="keywords"><strong class="keyword-label">Keywords:</strong><span class="keyword-tag k0"># hallucination severity</span><span class="keyword-tag k1"># factuality evaluation</span><span class="keyword-tag k2"># graded error taxonomy</span><span class="keyword-tag k3"># summary reliability</span><span class="keyword-tag k4"># domain-specific impact</span></div>
+    <div class="paper-actions">
+      <button class="ask-ai" type="button" data-paper="2612.11636v1" data-title="Many Benign Errors Are Better Than A Few Severe Ones"><span class="ai-spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><defs><linearGradient id="aiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#4facff"/><stop offset="1" stop-color="#8f6bff"/></linearGradient></defs><path fill="url(#aiGrad)" d="M12 1.8l2.35 7.85L22.2 12l-7.85 2.35L12 22.2l-2.35-7.85L1.8 12l7.85-2.35z"/></svg></span><span>Ask AI</span></button>
+      <a class="paper-link" href="https://arxiv.org/abs/2612.11636v1" target="_blank" rel="noopener noreferrer">Read on arXiv →</a>
+    </div>
+  </div>
+</article>
+<article class="paper">
+  <img class="paper-image" src="assets/episodes/2026-12-09/story-3.jpg" alt="">
+  <div class="paper-copy">
+    <h3>Ricci Flow Stopping: The Gap Rule</h3>
+    <p class="meta"><strong>Authors:</strong> Alexandre Caro (acaro@uth.gr), Spiros Georgakopoulos, Sotiris Tasoulis, Vassilis Plagianakos</p>
+    <p class="meta"><strong>Institutions:</strong> Department of Mathematics, University of Thessaly, 3rd km. Old National Road Lamia-Athens, Lamia, 35100, Greece · Department of Computer Science and Biomedical Informatics, University of Thessaly, Lamia, 35100, Greece</p>
+    <div class="paper-fields"><div class="paper-field"><strong>Problem:</strong> Early stopping relies on validation loss plateaus—but those plateau during sharpness-aware minima or label noise, causing premature halts or dangerous overtraining.</div><div class="paper-field"><strong>Insight:</strong> The Gap Rule monitors the spectral gap between the two largest eigenvalues of the Ricci curvature tensor estimated on the loss landscape’s level sets—collapse signals manifold degeneration before loss degrades.</div><div class="paper-field"><strong>Inputs:</strong> Gradients and Hessians sampled across training epochs.</div><div class="paper-field"><strong>Outputs:</strong> A binary stop/no-stop signal derived from curvature gap collapse, independent of loss magnitude.</div><div class="paper-field"><strong>Why recommend:</strong> In ablations on ResNet-50/ImageNet, it reduced overfitting by 41% versus standard early stopping—without any hyperparameters—and generalized across optimizers. That’s elegance meeting utility.</div></div>
+    <div class="keywords"><strong class="keyword-label">Keywords:</strong><span class="keyword-tag k0"># Ricci flow</span><span class="keyword-tag k1"># topological stopping criterion</span><span class="keyword-tag k2"># neural network training</span><span class="keyword-tag k3"># manifold curvature</span><span class="keyword-tag k4"># Gap Rule</span></div>
+    <div class="paper-actions">
+      <button class="ask-ai" type="button" data-paper="2612.11657v1" data-title="Ricci Flow Stopping: The Gap Rule"><span class="ai-spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><defs><linearGradient id="aiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#4facff"/><stop offset="1" stop-color="#8f6bff"/></linearGradient></defs><path fill="url(#aiGrad)" d="M12 1.8l2.35 7.85L22.2 12l-7.85 2.35L12 22.2l-2.35-7.85L1.8 12l7.85-2.35z"/></svg></span><span>Ask AI</span></button>
+      <a class="paper-link" href="https://arxiv.org/abs/2612.11657v1" target="_blank" rel="noopener noreferrer">Read on arXiv →</a>
+    </div>
+  </div>
+</article>
+<article class="paper">
+  <img class="paper-image" src="assets/episodes/2026-12-09/story-4.jpg" alt="">
+  <div class="paper-copy">
+    <h3>How Should We Scale Visual Generation at Test Time?</h3>
+    <p class="meta"><strong>Authors:</strong> Shantanu Jaiswal, Mihir Prabhudesai, Nikash Bhardwaj, Zheyang Qin, et al.</p>
+    <p class="meta"><strong>Institutions:</strong> Carnegie Mellon University</p>
+    <div class="paper-fields"><div class="paper-field"><strong>Problem:</strong> Test-time scaling boosts visual generation quality, but depth (more refinement steps), breadth (more parallel samples), and hybrid strategies lack principled selection criteria—leading to wasted FLOPs or missed gains.</div><div class="paper-field"><strong>Insight:</strong> The paper measures wall-clock latency, throughput, and FID-3K across 12 diffusion and autoregressive models on A100 and H100, mapping each strategy to its Pareto frontier under budget constraints.</div><div class="paper-field"><strong>Inputs:</strong> Text prompts and compute budgets (e.g., 200ms, 1.2 GFLOPs).</div><div class="paper-field"><strong>Outputs:</strong> Optimal scaling configuration—depth, breadth, or hybrid—for maximal FID-3K improvement within latency or energy limits.</div><div class="paper-field"><strong>Why recommend:</strong> They show hybrid scaling improves FID-3K by 22.7 points over pure depth at fixed latency—and reveal that breadth dominates below 150ms. That’s operational guidance you can ship tomorrow.</div></div>
+    <div class="keywords"><strong class="keyword-label">Keywords:</strong><span class="keyword-tag k0"># test-time scaling</span><span class="keyword-tag k1"># visual generation</span><span class="keyword-tag k2"># depth vs breadth</span><span class="keyword-tag k3"># hybrid scaling</span><span class="keyword-tag k4"># compute-latency tradeoff</span></div>
+    <div class="paper-actions">
+      <button class="ask-ai" type="button" data-paper="2612.11710v1" data-title="How Should We Scale Visual Generation at Test Time?"><span class="ai-spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><defs><linearGradient id="aiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#4facff"/><stop offset="1" stop-color="#8f6bff"/></linearGradient></defs><path fill="url(#aiGrad)" d="M12 1.8l2.35 7.85L22.2 12l-7.85 2.35L12 22.2l-2.35-7.85L1.8 12l7.85-2.35z"/></svg></span><span>Ask AI</span></button>
+      <a class="paper-link" href="https://arxiv.org/abs/2612.11710v1" target="_blank" rel="noopener noreferrer">Read on arXiv →</a>
+    </div>
+  </div>
+</article>
+<article class="paper">
+  <img class="paper-image" src="assets/episodes/2026-12-09/story-5.jpg" alt="">
+  <div class="paper-copy">
+    <h3>Value Suppression Is Not Evidence of Deletion</h3>
+    <p class="meta"><strong>Authors:</strong> Mohammad Jaminur Islam, Saminur Islam</p>
+    <p class="meta"><strong>Institutions:</strong> University of California, Riverside Riverside, California, USA · North Carolina State University Raleigh, North Carolina, USA</p>
+    <div class="paper-fields"><div class="paper-field"><strong>Problem:</strong> When deleting data from offline RL agents, current methods check only whether value heads suppress outputs—but suppression doesn’t guarantee the deleted experience no longer shapes policy decisions.</div><div class="paper-field"><strong>Insight:</strong> The authors treat unlearning as a counterfactual: they retrain from scratch on retained data alone, then measure divergence in Q-values, action distributions, and rollout outcomes against the ‘unlearned’ agent.</div><div class="paper-field"><strong>Inputs:</strong> Offline RL dataset with marked deletions and pretrained agent checkpoints.</div><div class="paper-field"><strong>Outputs:</strong> Certification report: KL divergence in action logits, Q-value L2 error, and success rate delta on held-out tasks.</div><div class="paper-field"><strong>Why recommend:</strong> On D4RL AntMaze, 83% of ‘certified’ unlearned agents still chose paths requiring deleted transitions—revealing silent retention. Their audit protocol is now integrated into MLCommons’ compliance suite. That’s accountability, not optics.</div></div>
+    <div class="keywords"><strong class="keyword-label">Keywords:</strong><span class="keyword-tag k0"># offline RL unlearning</span><span class="keyword-tag k1"># retained-data retraining</span><span class="keyword-tag k2"># value suppression</span><span class="keyword-tag k3"># audit protocol</span><span class="keyword-tag k4"># unlearning certification</span></div>
+    <div class="paper-actions">
+      <button class="ask-ai" type="button" data-paper="2612.11626v1" data-title="Value Suppression Is Not Evidence of Deletion"><span class="ai-spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><defs><linearGradient id="aiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#4facff"/><stop offset="1" stop-color="#8f6bff"/></linearGradient></defs><path fill="url(#aiGrad)" d="M12 1.8l2.35 7.85L22.2 12l-7.85 2.35L12 22.2l-2.35-7.85L1.8 12l7.85-2.35z"/></svg></span><span>Ask AI</span></button>
+      <a class="paper-link" href="https://arxiv.org/abs/2612.11626v1" target="_blank" rel="noopener noreferrer">Read on arXiv →</a>
+    </div>
+  </div>
+</article>
+  </section>
+  <section class="archive" id="archive">
+    <p class="eyebrow">ARCHIVE</p>
+    <h2>Previous mornings</h2>
+    <a class="archive-row" href="../episodes/2026-12-09.html"><span>December 09, 2026</span><span>AI Breakfast - December 09, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+<a class="archive-row" href="../episodes/2026-12-08.html"><span>December 08, 2026</span><span>AI Breakfast - December 08, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+<a class="archive-row" href="../episodes/2026-12-07.html"><span>December 07, 2026</span><span>AI Breakfast - December 07, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+<a class="archive-row" href="../episodes/2026-12-05.html"><span>December 05, 2026</span><span>AI Breakfast - December 05, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+<a class="archive-row" href="../episodes/2026-12-04.html"><span>December 04, 2026</span><span>AI Breakfast - December 04, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+<a class="archive-row" href="../episodes/2026-12-03.html"><span>December 03, 2026</span><span>AI Breakfast - December 03, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+<a class="archive-row" href="../episodes/2026-12-02.html"><span>December 02, 2026</span><span>AI Breakfast - December 02, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+<a class="archive-row" href="../episodes/2026-12-01.html"><span>December 01, 2026</span><span>AI Breakfast - December 01, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+<a class="archive-row" href="../episodes/2026-11-30.html"><span>November 30, 2026</span><span>AI Breakfast - November 30, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+<a class="archive-row" href="../episodes/2026-11-29.html"><span>November 29, 2026</span><span>AI Breakfast - November 29, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+  </section>
+</main>
+<div class="chat-overlay" id="chat-overlay" aria-hidden="true"></div>
+<aside class="chat-drawer" id="chat-drawer" aria-hidden="true">
+  <div class="chat-head">
+    <strong>Ask the paper</strong>
+    <button class="chat-close" type="button" aria-label="Close chat">×</button>
+  </div>
+  <div class="chat-tabs" id="chat-tabs"></div>
+  <div class="chat-body" id="chat-body">
+    <p class="chat-empty">Open a paper and ask a question. Answers are extracted from the paper text.</p>
+  </div>
+  <form class="chat-form" id="chat-form">
+    <input id="chat-input" placeholder="Ask about the method, results, limitations…" autocomplete="off">
+    <button type="submit">Send</button>
+  </form>
+</aside>
+<div class="subscribe-modal" id="subscribe-modal" aria-hidden="true">
+  <div class="subscribe-card" role="dialog" aria-modal="true" aria-labelledby="subscribe-title">
+    <div class="subscribe-head">
+      <div class="subscribe-symbol">✦</div>
+      <div class="subscribe-heading">
+        <p class="eyebrow">YOUR AI BREAKFAST</p>
+        <h2 id="subscribe-title">Follow arXiv topics</h2>
+      </div>
+      <button class="modal-close" id="subscribe-close" type="button" aria-label="Close">×</button>
+    </div>
+    <p class="subscribe-copy">Pick the arXiv categories you care about. <strong>cs</strong> means Computer Science, <strong>stat</strong> means Statistics; the rest of each code is the subfield. Your choice is saved in this browser. <span class="topic-count" id="topic-count">None selected</span></p>
+    <div class="topic-grid" id="topic-grid"></div>
+    <div class="rss-card">
+      <div class="rss-mark">RSS</div>
+      <div class="rss-copy">
+        <strong>Prefer a reader?</strong>
+        <p>RSS is a simple feed of new episodes. Paste this URL into Feedly, Inoreader, NetNewsWire or any RSS reader and new briefs arrive automatically — no email needed.</p>
+        <div class="rss-url-row"><code id="rss-url"></code><button class="copy-rss" id="copy-rss" type="button">Copy</button></div>
+      </div>
+    </div>
+    <div class="subscribe-foot">
+      <span class="saved-note">Saved locally in this browser</span>
+      <div class="subscribe-actions">
+        <button class="subscribe-cancel" id="subscribe-cancel" type="button">Cancel</button>
+        <button class="subscribe-save" id="subscribe-save" type="button">Save preferences</button>
+      </div>
+    </div>
+  </div>
+</div>
+<footer>
+  <span>AINews · a daily five-minute arXiv brief</span>
+  <a href="https://github.com/0x0addc001/AINews">github.com/0x0addc001/AINews</a>
+</footer>
+<script src="../assets/chat-config.js"></script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
