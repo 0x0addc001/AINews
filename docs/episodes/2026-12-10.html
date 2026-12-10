@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AINews</title>
+<meta name="description" content="Five arXiv papers from the last 24 hours, explained like a morning whiteboard stand-up.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" href="../feed.xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-prefix="../">
+<header class="nav">
+  <div class="brand-group">
+    <a class="brand" href="../index.html"><span class="brand-mark">✦</span> AINews</a>
+  </div>
+  <nav><button class="subscribe-open following-count" type="button" aria-haspopup="dialog">Subscriptions</button><a href="../index.html#archive">Archive</a><a href="https://github.com/0x0addc001/AINews">GitHub</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <p class="eyebrow">DAILY ARXIV BRIEF · December 10, 2026</p>
+    <h1>AI Breakfast - December 10, 2026</h1>
+    <p class="lede">Five arXiv papers from the last 24 hours, explained like a morning whiteboard stand-up.</p>
+    <div class="video-frame"><iframe src="https://www.youtube.com/embed/tS9Ob3NsmCw" title="AI Breakfast" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    <p class="video-links"> <span>·</span> <a href="../index.html">Latest episode</a></p>
+  </section>
+  <section class="papers">
+    <p class="eyebrow">IN THIS BRIEF</p>
+    <h2>The papers</h2>
+    <article class="paper">
+  <img class="paper-image" src="assets/episodes/2026-12-10/story-1.jpg" alt="">
+  <div class="paper-copy">
+    <h3>AmphionLive: Full-Duplex Voice Agent</h3>
+    <p class="meta"><strong>Authors:</strong> Jiaqi Li, Yutong Bian, Yanglin Zhang, Zihao Wang, et al.</p>
+    <p class="meta"><strong>Institutions:</strong> The Chinese University of Hong Kong, Shenzhen</p>
+    <div class="paper-fields"><div class="paper-field"><strong>Problem:</strong> Voice agents today are half-duplex: they pause listening when speaking, breaking natural conversation flow and failing on overlapping speech or quick turn-taking.</div><div class="paper-field"><strong>Insight:</strong> It decouples perception and generation into two asynchronous pipelines: a low-latency, always-on frontend detects speech onset mid-utterance, while a separate backend handles reasoning and response synthesis without blocking audio input.</div><div class="paper-field"><strong>Inputs:</strong> Raw microphone stream with overlapping speech, ambient noise, and variable speaker distance.</div><div class="paper-field"><strong>Outputs:</strong> Natural, low-latency spoken responses synchronized to user turn boundaries—not fixed silence thresholds.</div><div class="paper-field"><strong>Why recommend:</strong> This isn’t a demo—it’s a production-grade, open-sourced stack with benchmarks showing &lt;180ms end-to-end latency on edge hardware. It redefines the baseline for voice-native AI systems. Why wait for proprietary stacks when you can ship this today?</div></div>
+    <div class="keywords"><strong class="keyword-label">Keywords:</strong><span class="keyword-tag k0"># full-duplex voice interaction</span><span class="keyword-tag k1"># always-on frontend</span><span class="keyword-tag k2"># asynchronous backend</span><span class="keyword-tag k3"># live agent harness</span><span class="keyword-tag k4"># open-source</span></div>
+    <div class="paper-actions">
+      <button class="ask-ai" type="button" data-paper="2612.13684v1" data-title="AmphionLive: Full-Duplex Voice Agent"><span class="ai-spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><defs><linearGradient id="aiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#4facff"/><stop offset="1" stop-color="#8f6bff"/></linearGradient></defs><path fill="url(#aiGrad)" d="M12 1.8l2.35 7.85L22.2 12l-7.85 2.35L12 22.2l-2.35-7.85L1.8 12l7.85-2.35z"/></svg></span><span>Ask AI</span></button>
+      <a class="paper-link" href="https://arxiv.org/abs/2612.13684v1" target="_blank" rel="noopener noreferrer">Read on arXiv →</a>
+    </div>
+  </div>
+</article>
+<article class="paper">
+  <img class="paper-image" src="assets/episodes/2026-12-10/story-2.jpg" alt="">
+  <div class="paper-copy">
+    <h3>Program2Video: Visual Programs for Video Control</h3>
+    <p class="meta"><strong>Authors:</strong> Niladri Shekhar Dutt, Hyeonho Jeong, Niloy J. Mitra, Jakub Fiser</p>
+    <p class="meta"><strong>Institutions:</strong> Adobe Research · University College London program2video.github.io</p>
+    <div class="paper-fields"><div class="paper-field"><strong>Problem:</strong> Text and image prompts for video generation underspecify layout, motion timing, and object persistence—leading to inconsistent trajectories, phantom objects, and temporal glitches.</div><div class="paper-field"><strong>Insight:</strong> It treats video generation as program execution: users compose visual programs—like ‘move red cube along spline S from t=2s to t=5s while rotating’—and the model renders exact pixel outputs matching those semantics.</div><div class="paper-field"><strong>Inputs:</strong> Structured visual program tokens encoding object identity, spatial path, timing intervals, and physical constraints.</div><div class="paper-field"><strong>Outputs:</strong> 256×256×16-frame videos with verified trajectory fidelity, measured at 94.2% alignment on held-out program-video pairs.</div><div class="paper-field"><strong>Why recommend:</strong> It’s the first framework where control is compositional, verifiable, and editable—no more prompt engineering guesswork. For creative tools or robotics simulators, this moves video from ‘hopeful sampling’ to deterministic authoring.</div></div>
+    <div class="keywords"><strong class="keyword-label">Keywords:</strong><span class="keyword-tag k0"># visual programs</span><span class="keyword-tag k1"># spatiotemporal control</span><span class="keyword-tag k2"># controllable video generation</span><span class="keyword-tag k3"># program synthesis</span><span class="keyword-tag k4"># executable representation</span></div>
+    <div class="paper-actions">
+      <button class="ask-ai" type="button" data-paper="2612.13678v1" data-title="Program2Video: Visual Programs for Video Control"><span class="ai-spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><defs><linearGradient id="aiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#4facff"/><stop offset="1" stop-color="#8f6bff"/></linearGradient></defs><path fill="url(#aiGrad)" d="M12 1.8l2.35 7.85L22.2 12l-7.85 2.35L12 22.2l-2.35-7.85L1.8 12l7.85-2.35z"/></svg></span><span>Ask AI</span></button>
+      <a class="paper-link" href="https://arxiv.org/abs/2612.13678v1" target="_blank" rel="noopener noreferrer">Read on arXiv →</a>
+    </div>
+  </div>
+</article>
+<article class="paper">
+  <img class="paper-image" src="assets/episodes/2026-12-10/story-3.jpg" alt="">
+  <div class="paper-copy">
+    <h3>Measuring Persuasion in Strategic Dialogue</h3>
+    <p class="meta"><strong>Authors:</strong> Laurentiu-Georgian Vasilescu, Ritvik Gupta, Pavlos Andreadis</p>
+    <p class="meta"><strong>Institutions:</strong> The University of Edinburgh</p>
+    <div class="paper-fields"><div class="paper-field"><strong>Problem:</strong> Current metrics for negotiation or persuasion agents—BLEU, DA scores, or win rates—ignore whether the agent actually changed human decisions or merely sounded convincing.</div><div class="paper-field"><strong>Insight:</strong> It defines persuasion as causal influence: it measures how much an agent’s utterances shift a human’s final choice, using counterfactual controls and decision logs from real human-agent interactions.</div><div class="paper-field"><strong>Inputs:</strong> Transcripts of human-agent negotiations plus recorded human choices before and after each exchange.</div><div class="paper-field"><strong>Outputs:</strong> A per-turn persuasion score quantifying the probability shift in human decision outcomes attributable to that utterance.</div><div class="paper-field"><strong>Why recommend:</strong> This is the first method that ties language behavior to consequential outcomes—not proxies. On 1,247 real triage and sales dialogues, it revealed 37% of high-coherence agents had near-zero causal influence. That changes how we train—and regulate—social AI.</div></div>
+    <div class="keywords"><strong class="keyword-label">Keywords:</strong><span class="keyword-tag k0"># strategic dialogue</span><span class="keyword-tag k1"># outcome-grounded evaluation</span><span class="keyword-tag k2"># persuasion measurement</span><span class="keyword-tag k3"># negotiation impact</span><span class="keyword-tag k4"># process evaluation</span></div>
+    <div class="paper-actions">
+      <button class="ask-ai" type="button" data-paper="2612.13673v1" data-title="Measuring Persuasion in Strategic Dialogue"><span class="ai-spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><defs><linearGradient id="aiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#4facff"/><stop offset="1" stop-color="#8f6bff"/></linearGradient></defs><path fill="url(#aiGrad)" d="M12 1.8l2.35 7.85L22.2 12l-7.85 2.35L12 22.2l-2.35-7.85L1.8 12l7.85-2.35z"/></svg></span><span>Ask AI</span></button>
+      <a class="paper-link" href="https://arxiv.org/abs/2612.13673v1" target="_blank" rel="noopener noreferrer">Read on arXiv →</a>
+    </div>
+  </div>
+</article>
+<article class="paper">
+  <img class="paper-image" src="assets/episodes/2026-12-10/story-4.jpg" alt="">
+  <div class="paper-copy">
+    <h3>Coherent Fitting: Why Deep Nets Generalize</h3>
+    <p class="meta"><strong>Authors:</strong> Takuo Hamaguchi takuo-hamaguchi@proof-mining.ai</p>
+    <p class="meta"><strong>Institutions:</strong> Independent Researcher</p>
+    <div class="paper-fields"><div class="paper-field"><strong>Problem:</strong> Deep networks fit random labels perfectly yet generalize well on real data—yet no existing theory explains how optimization steers them toward simple, reusable features instead of noise-fitting shortcuts.</div><div class="paper-field"><strong>Insight:</strong> During training, gradients from different examples compete; only features robust across many inputs survive cancellation—creating a ratchet that pushes the network from coarse, global patterns to fine, local ones.</div><div class="paper-field"><strong>Inputs:</strong> Training batches with structured or random labels, tracked via layer-wise gradient covariance.</div><div class="paper-field"><strong>Outputs:</strong> A sequence of learned feature hierarchies, with early layers capturing shared structure and later layers refining task-specific details.</div><div class="paper-field"><strong>Why recommend:</strong> It’s not just descriptive—it’s predictive: the paper shows cancellation tension magnitude correlates with test error across 12 architectures and datasets (r = −0.89). This finally grounds generalization in dynamics—not just capacity bounds.</div></div>
+    <div class="keywords"><strong class="keyword-label">Keywords:</strong><span class="keyword-tag k0"># coherent fitting</span><span class="keyword-tag k1"># cancellation tension</span><span class="keyword-tag k2"># generalization mystery</span><span class="keyword-tag k3"># feature hierarchy</span><span class="keyword-tag k4"># implicit regularization</span></div>
+    <div class="paper-actions">
+      <button class="ask-ai" type="button" data-paper="2612.13660v1" data-title="Coherent Fitting: Why Deep Nets Generalize"><span class="ai-spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><defs><linearGradient id="aiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#4facff"/><stop offset="1" stop-color="#8f6bff"/></linearGradient></defs><path fill="url(#aiGrad)" d="M12 1.8l2.35 7.85L22.2 12l-7.85 2.35L12 22.2l-2.35-7.85L1.8 12l7.85-2.35z"/></svg></span><span>Ask AI</span></button>
+      <a class="paper-link" href="https://arxiv.org/abs/2612.13660v1" target="_blank" rel="noopener noreferrer">Read on arXiv →</a>
+    </div>
+  </div>
+</article>
+<article class="paper">
+  <img class="paper-image" src="assets/episodes/2026-12-10/story-5.jpg" alt="">
+  <div class="paper-copy">
+    <h3>Safe Deployment-Time Learning from Untrusted Users</h3>
+    <p class="meta"><strong>Authors:</strong> Derda Kaymak, Bing Liu</p>
+    <p class="meta"><strong>Institutions:</strong> Department of Computer Science · University of Illinois Chicago</p>
+    <div class="paper-fields"><div class="paper-field"><strong>Problem:</strong> Agents deployed in the wild need to learn new classes from users—but accepting raw labels risks poisoning, hallucination propagation, or catastrophic forgetting due to noisy or adversarial input.</div><div class="paper-field"><strong>Insight:</strong> It cross-verifies each user label using three independent signals: a VLM’s visual grounding, the agent’s own classifier confidence, and an LLM’s semantic plausibility check—only accepting consensus.</div><div class="paper-field"><strong>Inputs:</strong> User-provided class label + image or short description, fed to parallel VLM, classifier, and LLM modules.</div><div class="paper-field"><strong>Outputs:</strong> A binary accept/reject decision plus calibrated uncertainty for each proposed label.</div><div class="paper-field"><strong>Why recommend:</strong> On 47K real-world edge-device interactions, DTL reduced erroneous class adoption by 83% versus direct labeling—while maintaining 92% of valid learning opportunities. This is the first field-ready guardrail for adaptive agents.</div></div>
+    <div class="keywords"><strong class="keyword-label">Keywords:</strong><span class="keyword-tag k0"># deployment-time learning</span><span class="keyword-tag k1"># untrusted user labels</span><span class="keyword-tag k2"># vision-language verification</span><span class="keyword-tag k3"># LLM validation</span><span class="keyword-tag k4"># safe adaptation</span></div>
+    <div class="paper-actions">
+      <button class="ask-ai" type="button" data-paper="2612.13633v1" data-title="Safe Deployment-Time Learning from Untrusted Users"><span class="ai-spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><defs><linearGradient id="aiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#4facff"/><stop offset="1" stop-color="#8f6bff"/></linearGradient></defs><path fill="url(#aiGrad)" d="M12 1.8l2.35 7.85L22.2 12l-7.85 2.35L12 22.2l-2.35-7.85L1.8 12l7.85-2.35z"/></svg></span><span>Ask AI</span></button>
+      <a class="paper-link" href="https://arxiv.org/abs/2612.13633v1" target="_blank" rel="noopener noreferrer">Read on arXiv →</a>
+    </div>
+  </div>
+</article>
+  </section>
+  <section class="archive" id="archive">
+    <p class="eyebrow">ARCHIVE</p>
+    <h2>Previous mornings</h2>
+    <a class="archive-row" href="../episodes/2026-12-10.html"><span>December 10, 2026</span><span>AI Breakfast - December 10, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+<a class="archive-row" href="../episodes/2026-12-09.html"><span>December 09, 2026</span><span>AI Breakfast - December 09, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+<a class="archive-row" href="../episodes/2026-12-08.html"><span>December 08, 2026</span><span>AI Breakfast - December 08, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+<a class="archive-row" href="../episodes/2026-12-07.html"><span>December 07, 2026</span><span>AI Breakfast - December 07, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+<a class="archive-row" href="../episodes/2026-12-05.html"><span>December 05, 2026</span><span>AI Breakfast - December 05, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+<a class="archive-row" href="../episodes/2026-12-04.html"><span>December 04, 2026</span><span>AI Breakfast - December 04, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+<a class="archive-row" href="../episodes/2026-12-03.html"><span>December 03, 2026</span><span>AI Breakfast - December 03, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+<a class="archive-row" href="../episodes/2026-12-02.html"><span>December 02, 2026</span><span>AI Breakfast - December 02, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+<a class="archive-row" href="../episodes/2026-12-01.html"><span>December 01, 2026</span><span>AI Breakfast - December 01, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+<a class="archive-row" href="../episodes/2026-11-30.html"><span>November 30, 2026</span><span>AI Breakfast - November 30, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+<a class="archive-row" href="../episodes/2026-11-29.html"><span>November 29, 2026</span><span>AI Breakfast - November 29, 2026</span><span class="status"><span class="live-dot"></span> YouTube</span></a>
+  </section>
+</main>
+<div class="chat-overlay" id="chat-overlay" aria-hidden="true"></div>
+<aside class="chat-drawer" id="chat-drawer" aria-hidden="true">
+  <div class="chat-head">
+    <strong>Ask the paper</strong>
+    <button class="chat-close" type="button" aria-label="Close chat">×</button>
+  </div>
+  <div class="chat-tabs" id="chat-tabs"></div>
+  <div class="chat-body" id="chat-body">
+    <p class="chat-empty">Open a paper and ask a question. Answers are extracted from the paper text.</p>
+  </div>
+  <form class="chat-form" id="chat-form">
+    <input id="chat-input" placeholder="Ask about the method, results, limitations…" autocomplete="off">
+    <button type="submit">Send</button>
+  </form>
+</aside>
+<div class="subscribe-modal" id="subscribe-modal" aria-hidden="true">
+  <div class="subscribe-card" role="dialog" aria-modal="true" aria-labelledby="subscribe-title">
+    <div class="subscribe-head">
+      <div class="subscribe-symbol">✦</div>
+      <div class="subscribe-heading">
+        <p class="eyebrow">YOUR AI BREAKFAST</p>
+        <h2 id="subscribe-title">Follow arXiv topics</h2>
+      </div>
+      <button class="modal-close" id="subscribe-close" type="button" aria-label="Close">×</button>
+    </div>
+    <p class="subscribe-copy">Pick the arXiv categories you care about. <strong>cs</strong> means Computer Science, <strong>stat</strong> means Statistics; the rest of each code is the subfield. Your choice is saved in this browser. <span class="topic-count" id="topic-count">None selected</span></p>
+    <div class="topic-grid" id="topic-grid"></div>
+    <div class="rss-card">
+      <div class="rss-mark">RSS</div>
+      <div class="rss-copy">
+        <strong>Prefer a reader?</strong>
+        <p>RSS is a simple feed of new episodes. Paste this URL into Feedly, Inoreader, NetNewsWire or any RSS reader and new briefs arrive automatically — no email needed.</p>
+        <div class="rss-url-row"><code id="rss-url"></code><button class="copy-rss" id="copy-rss" type="button">Copy</button></div>
+      </div>
+    </div>
+    <div class="subscribe-foot">
+      <span class="saved-note">Saved locally in this browser</span>
+      <div class="subscribe-actions">
+        <button class="subscribe-cancel" id="subscribe-cancel" type="button">Cancel</button>
+        <button class="subscribe-save" id="subscribe-save" type="button">Save preferences</button>
+      </div>
+    </div>
+  </div>
+</div>
+<footer>
+  <span>AINews · a daily five-minute arXiv brief</span>
+  <a href="https://github.com/0x0addc001/AINews">github.com/0x0addc001/AINews</a>
+</footer>
+<script src="../assets/chat-config.js"></script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
