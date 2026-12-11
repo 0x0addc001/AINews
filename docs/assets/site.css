@@ -529,7 +529,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 26px 28px 60px; border-top:
 }
 #site-search {
   height: 46px;
-  padding: 0 20px 0 46px;
+  padding: 0 20px;
   border: 0;
   border-radius: 999px;
   background: transparent;
@@ -550,6 +550,6 @@ footer { max-width: 1180px; margin: 0 auto; padding: 26px 28px 60px; border-top:
   box-shadow: 0 20px 46px rgba(28, 26, 22, .16);
 }
 @media (max-width: 620px) {
-  #site-search { height: 44px; padding: 0 18px 0 44px; font-size: 14px; }
+  #site-search { height: 44px; padding: 0 18px; font-size: 14px; }
   .search-icon { left: 16px; top: calc(50% + 4px); }
 }
