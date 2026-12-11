@@ -157,3 +157,25 @@ AINews/
 ├── episodes/            # daily output, gitignored
 └── samples/2026-11-29/  # committed sample
 ```
+
+## 3-paper edition workflow
+
+The daily brief now uses three papers:
+
+```bash
+python pipeline.py --stories 3 --target-seconds 180
+python episode_ir.py --episode episodes/YYYY-MM-DD
+python build_site.py --publish
+```
+
+For the Chloe-host edition:
+
+1. Generate the greeting, overview, three full-title intros, and the paper
+   narration with the cloned Chloe voice.
+2. Use a stable host motion plate for the paper fields to avoid background
+   drift.
+3. Keep the host out of the text column; cover/back use the larger host.
+4. Cover the provider watermark with `delogo`; do not crop the host master.
+5. Burn captions only on the full video, never on the host clip.
+6. Upload with `upload_youtube.py`, write `youtube-url.txt`, set
+   `edition: "3-paper"` in `script.json`, then rebuild the site.

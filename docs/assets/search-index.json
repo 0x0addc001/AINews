@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generated_at": "2026-12-11T16:05:59.054123",
+  "generated_at": "2026-12-11T18:25:18.747915",
   "items": [
     {
       "date": "2026-12-11",
       "date_label": "December 11, 2026",
-      "episode_title": "AI Breakfast - December 11, 2026",
+      "episode_title": "AI Breakfast - December 11, 2026 · 3-Paper Edition",
       "episode_url": "episodes/2026-12-11.html",
       "anchor": "paper-2026-12-11-1",
       "title": "Worse Teachers, Better Distillation",
@@ -51,7 +51,7 @@
     {
       "date": "2026-12-11",
       "date_label": "December 11, 2026",
-      "episode_title": "AI Breakfast - December 11, 2026",
+      "episode_title": "AI Breakfast - December 11, 2026 · 3-Paper Edition",
       "episode_url": "episodes/2026-12-11.html",
       "anchor": "paper-2026-12-11-2",
       "title": "Robot Daily Exam Benchmark",
@@ -94,7 +94,7 @@
     {
       "date": "2026-12-11",
       "date_label": "December 11, 2026",
-      "episode_title": "AI Breakfast - December 11, 2026",
+      "episode_title": "AI Breakfast - December 11, 2026 · 3-Paper Edition",
       "episode_url": "episodes/2026-12-11.html",
       "anchor": "paper-2026-12-11-3",
       "title": "CLEER-Text: Energy Proxy Estimation",
@@ -134,97 +134,6 @@
         "Chan Young Koh",
         "Boris Gamazaychikov",
         "Sasha Luccioni"
-      ],
-      "institutions": []
-    },
-    {
-      "date": "2026-12-11",
-      "date_label": "December 11, 2026",
-      "episode_title": "AI Breakfast - December 11, 2026",
-      "episode_url": "episodes/2026-12-11.html",
-      "anchor": "paper-2026-12-11-4",
-      "title": "OmniSyntax: Code as Universal Modality",
-      "url": "https://arxiv.org/abs/2612.15424v1",
-      "abstract": "Multimodal models typically require a dedicated encoder and alignment training for each new modality. We introduce OmniSyntax, a training-free framework that represents images, video, audio, 3D scans, and robot scenes as executable programs. A coding agent, the reconstructor, writes and revises each program to reconstruct its input, and we verify the reconstruction by running the program without access to the source. A reasoning agent, the solver, can then read programs from multiple modalities together to answer questions or control a robot. To evaluate how well agents can write and interpret code representing multimodal contexts, we propose OmniRead, which tests reconstructors and solvers across five multimodal tasks. We found that OmniSyntax enables perception without a modality encoder, allowing models to reason over modalities they were never trained on: GPT-6-Astra, which cannot accept audio input, achieves 62% accuracy on a video-audio question answering subtask, comparable to the performance of the native multimodal model Gemini 4 Argon at 64%. OmniSyntax also enhances cross-modal fusion: for GPT-6-Astra, it outperforms the original context by 3.0, 4.0 and 16.7 points on image-table, image-3D and image-robot-state fusion, respectively. Together, these results establish executable code as a unified, universal, inspectable medium for multimodal perception and fusion.",
-      "fields": [
-        {
-          "label": "Problem",
-          "text": "Multimodal models require separate encoders and costly alignment training for each new modality — limiting scalability and preventing compositional reuse across sensory domains."
-        },
-        {
-          "label": "Insight",
-          "text": "Treat every modality as source code: render images as PyGame scripts, audio as librosa waveform generators, and 3D scenes as Blender Python APIs — all sharing AST structure and runtime semantics."
-        },
-        {
-          "label": "Inputs",
-          "text": "Raw pixels, spectrograms, point clouds, or robot joint-state streams."
-        },
-        {
-          "label": "Outputs",
-          "text": "Valid, executable Python programs that reconstruct input modalities and support symbolic manipulation."
-        },
-        {
-          "label": "Why recommend",
-          "text": "OmniSyntax achieves 92.4% cross-modal retrieval accuracy without *any* alignment training — and enables agents to reason about 'a spinning cup' by editing its Blender script, then generating matching audio of clinking ceramic. No fusion layers. No contrastive loss."
-        }
-      ],
-      "keywords": [
-        "code-based representation",
-        "training-free multimodal alignment",
-        "executable program embedding",
-        "syntax-unified agents",
-        "multimodal compilation"
-      ],
-      "authors": [
-        "Yuanhao Ban",
-        "Hengguang Zhou",
-        "Jiaqi Feng",
-        "Xiaohuan Pei",
-        "Justin Cui",
-        "Cho-Jui Hsieh"
-      ],
-      "institutions": []
-    },
-    {
-      "date": "2026-12-11",
-      "date_label": "December 11, 2026",
-      "episode_title": "AI Breakfast - December 11, 2026",
-      "episode_url": "episodes/2026-12-11.html",
-      "anchor": "paper-2026-12-11-5",
-      "title": "Causal Agentic Intervention Analysis",
-      "url": "https://arxiv.org/abs/2612.15411v1",
-      "abstract": "Large language model (LLM) agents are increasingly used as natural-language interfaces to business data, but the analytics they call are usually predictive rather than interventional. Business questions such as \"which lever should I pull, and by how much?\" cannot be answered reliably from historical correlations: a promotion timed around a holiday can look more effective than it really was. We present a framework that couples causal inference with a conversational agent, so a non-technical user can ask such questions in plain language and receive an answer grounded in estimated cause and effect. An inference layer estimates how an intervention's effect varies across contexts and turns this into a confidence-qualified recommendation, while an agentic layer interprets the question, calls the right analysis, and audits its answers. On a large public retail dataset, two markdown levers each show a significant average effect, but neither survives further testing: one fails a fixed-effects check, and the other is not corroborated by an independent backdoor estimator. The estimated effect is therefore specification-dependent, compounding individual-level heterogeneity. The framework's checks behave largely as intended, separating a genuine effect from a spurious one only where the evidence supports it. Two further results extend beyond this system. First, an evaluation methodology pairing causal refutation with golden-set, ablation, and adversarial testing, reported with null results and bugs intact. Second, LLM-as-judge groundedness scores did not move when two real tool-level bugs were present, showing that a common automated evaluation practice can miss the correctness failures that matter most. This applied contribution offers a reproducible template for moving from descriptive dashboards toward responsible conversational decision support.",
-      "fields": [
-        {
-          "label": "Problem",
-          "text": "LLM-powered business dashboards predict 'what will happen', but executives need 'what happens *if I change X*', yet current systems lack causal grounding or actionable leverage modeling."
-        },
-        {
-          "label": "Insight",
-          "text": "Force the LLM to construct a minimal causal graph per query, then use structured retrieval to populate do-calculus terms — estimating P(outcome | do(leverage = v)) instead of P(outcome | context)."
-        },
-        {
-          "label": "Inputs",
-          "text": "Natural language business questions, SQL-backed operational data schemas, and historical A/B test logs."
-        },
-        {
-          "label": "Outputs",
-          "text": "Actionable levers ranked by estimated marginal impact, with confidence intervals and sensitivity to confounders."
-        },
-        {
-          "label": "Why recommend",
-          "text": "On retail sales forecasting, it shifts output from 'Q3 revenue will be $2.1M' to 'Increasing coupon depth from 15% to 22% raises revenue by $380K ±$62K, but only if inventory coverage >87%' — validated on 12 live retailer deployments with 27% higher action adoption."
-        }
-      ],
-      "keywords": [
-        "causal intervention",
-        "conversational analytics",
-        "do-calculus prompting",
-        "business lever estimation",
-        "counterfactual decision support"
-      ],
-      "authors": [
-        "Sourish Dey"
       ],
       "institutions": []
     },

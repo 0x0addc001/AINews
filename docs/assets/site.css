@@ -573,3 +573,18 @@ footer { max-width: 1180px; margin: 0 auto; padding: 26px 28px 60px; border-top:
 @media (max-width: 620px) {
   .search-icon { left: 16px; top: 0; bottom: 0; transform: none; }
 }
+
+.edition-badge {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--blue);
+  color: white;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 20px rgba(31,94,255,.18);
+}

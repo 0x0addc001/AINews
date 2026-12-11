@@ -189,6 +189,7 @@ def parse_episode(path: Path) -> dict:
         .replace("AI Morning Brief", "AI Breakfast")
         .replace("AI MORNING BRIEF", "AI BREAKFAST"),
         "description": clean_description(path / "description.txt"),
+        "edition": str(script.get("edition", "")).strip(),
         "youtube_id": youtube_id(path / "youtube-url.txt"),
         "playlist": (path / "youtube-playlist.txt").read_text(encoding="utf-8").strip()
         if (path / "youtube-playlist.txt").exists()
@@ -312,6 +313,11 @@ def video_html(episode: dict) -> str:
 
 def page(episode: dict, episodes: list[dict], *, prefix: str) -> str:
     playlist = f'<a href="{html.escape(episode["playlist"])}">YouTube playlist</a>' if episode.get("playlist") else ""
+    edition = (
+        f'<span class="edition-badge">NEW · {html.escape(episode["edition"])} EDITION</span>'
+        if episode.get("edition")
+        else ""
+    )
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -343,6 +349,7 @@ def page(episode: dict, episodes: list[dict], *, prefix: str) -> str:
 <main>
   <section class="hero">
     <p class="eyebrow">DAILY ARXIV BRIEF · {html.escape(episode["date_label"])}</p>
+    {edition}
     <h1>{html.escape(episode["title"])}</h1>
     <p class="lede">{html.escape(episode["description"])}</p>
     {video_html(episode)}
