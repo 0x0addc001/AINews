@@ -446,3 +446,96 @@
     }
   });
 })();
+
+  // --- Search past papers ---
+  const searchPrefix = document.body.dataset.prefix || "";
+  const searchInput = document.querySelector("#site-search");
+  const searchWindow = document.querySelector("#search-window");
+  const searchResults = document.querySelector("#search-results");
+  let searchIndex = null;
+  let searchRequest = null;
+
+  const escapeSearchHtml = (value) =>
+    String(value ?? "").replace(/[&<>"']/g, (char) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+    }[char]));
+
+  const searchText = (entry) => [
+    entry.title,
+    entry.abstract,
+    entry.keywords.join(" "),
+    entry.authors.join(" "),
+    entry.institutions.join(" "),
+    entry.fields.map((field) => `${field.label} ${field.text}`).join(" "),
+  ].join(" ").toLowerCase();
+
+  const loadSearchIndex = async () => {
+    if (searchIndex) return searchIndex;
+    if (searchRequest) return searchRequest;
+    searchRequest = fetch(`${searchPrefix}assets/search-index.json`)
+      .then((response) => response.ok ? response.json() : { items: [] })
+      .then((payload) => {
+        searchIndex = payload;
+        return payload;
+      })
+      .catch(() => ({ items: [] }));
+    return searchRequest;
+  };
+
+  const hideSearch = () => {
+    if (!searchResults || !searchInput) return;
+    searchResults.classList.remove("is-open");
+    searchResults.innerHTML = "";
+    searchInput.setAttribute("aria-expanded", "false");
+  };
+
+  const showSearchResults = async () => {
+    if (!searchInput || !searchResults) return;
+    const query = searchInput.value.trim().toLowerCase();
+    if (!query) { hideSearch(); return; }
+    const data = await loadSearchIndex();
+    const terms = query.split(/\s+/).filter(Boolean);
+    const windowDays = searchWindow?.value === "all" ? null : Number(searchWindow?.value || 0);
+    const cutoff = windowDays ? Date.now() - windowDays * 86400000 : null;
+    const ranked = [];
+    for (const entry of data.items || []) {
+      if (cutoff && new Date(`${entry.date}T00:00:00`).getTime() < cutoff) continue;
+      const haystack = searchText(entry);
+      if (!terms.every((term) => haystack.includes(term))) continue;
+      const title = entry.title.toLowerCase();
+      const keywords = entry.keywords.join(" ").toLowerCase();
+      const score = terms.reduce((total, term) => {
+        let value = haystack.includes(term) ? 1 : 0;
+        if (title.includes(term)) value += 12;
+        if (keywords.includes(term)) value += 5;
+        return total + value;
+      }, 0);
+      ranked.push({ entry, score });
+    }
+    ranked.sort((a, b) => b.score - a.score || b.entry.date.localeCompare(a.entry.date));
+    if (!ranked.length) {
+      searchResults.innerHTML = `<div class="search-empty">No papers found for “${escapeSearchHtml(searchInput.value.trim())}”.</div>`;
+    } else {
+      searchResults.innerHTML = ranked.slice(0, 12).map(({ entry }) => {
+        const fieldText = entry.fields.map((field) => field.text).join(" ");
+        const snippet = (fieldText || entry.abstract || "").slice(0, 190);
+        return `<a class="search-result" href="${searchPrefix}${entry.episode_url}#${entry.anchor}">
+          <span class="search-result-date">${escapeSearchHtml(entry.date_label)}</span>
+          <strong>${escapeSearchHtml(entry.title)}</strong>
+          <span class="search-result-snippet">${escapeSearchHtml(snippet)}${snippet.length >= 190 ? "…" : ""}</span>
+        </a>`;
+      }).join("");
+    }
+    searchResults.classList.add("is-open");
+    searchInput.setAttribute("aria-expanded", "true");
+  };
+
+  searchInput?.addEventListener("focus", () => { void loadSearchIndex(); });
+  searchInput?.addEventListener("input", () => { void showSearchResults(); });
+  searchWindow?.addEventListener("change", () => { void showSearchResults(); });
+  searchInput?.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") { searchInput.blur(); hideSearch(); }
+  });
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest?.(".search-shell")) hideSearch();
+  });

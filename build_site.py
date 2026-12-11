@@ -213,7 +213,7 @@ def copy_images(episodes: list[dict]) -> None:
 
 def cards_html(episode: dict) -> str:
     cards = []
-    for story in episode["stories"]:
+    for index, story in enumerate(episode["stories"], 1):
         image = (
             f'<img class="paper-image" src="{html.escape(story["image"])}" alt="">'
             if story.get("has_image")
@@ -228,7 +228,7 @@ def cards_html(episode: dict) -> str:
             for field in story.get("fields", [])
         )
         cards.append(
-            f'''<article class="paper">
+            f'''<article class="paper" id="paper-{episode["date"]}-{index}">
   {image}
   <div class="paper-copy">
     <h3>{html.escape(story["heading"])}</h3>
@@ -246,6 +246,32 @@ def cards_html(episode: dict) -> str:
     return "\n".join(cards)
 
 
+def search_index(episodes: list[dict]) -> dict:
+    items = []
+    for episode in episodes:
+        for index, story in enumerate(episode.get("stories", []), 1):
+            items.append(
+                {
+                    "date": episode["date"],
+                    "date_label": episode["date_label"],
+                    "episode_title": episode["title"],
+                    "episode_url": f"episodes/{episode['date']}.html",
+                    "anchor": f"paper-{episode['date']}-{index}",
+                    "title": story.get("heading", ""),
+                    "url": story.get("url", ""),
+                    "abstract": story.get("abstract", ""),
+                    "fields": [
+                        {"label": field.get("label", ""), "text": field.get("text", "")}
+                        for field in story.get("fields", [])
+                    ],
+                    "keywords": story.get("keywords", []),
+                    "authors": story.get("authors", []),
+                    "institutions": story.get("institutions", []),
+                }
+            )
+    return {"version": 1, "generated_at": datetime.now().isoformat(), "items": items}
+
+
 def archive_html(episodes: list[dict], prefix: str) -> str:
     rows = []
     for episode in episodes:
@@ -254,11 +280,22 @@ def archive_html(episodes: list[dict], prefix: str) -> str:
             if episode["youtube_id"]
             else "Video pending"
         )
+        papers = "".join(
+            f'<li><a class="archive-paper" href="{prefix}episodes/{episode["date"]}.html#paper-{episode["date"]}-{index}" '
+            f'title="Open this paper in the brief">{html.escape(story.get("heading", ""))}</a>'
+            f'<span class="archive-paper-meta">{html.escape(" · ".join(story.get("keywords", [])[:3]))}</span></li>'
+            for index, story in enumerate(episode.get("stories", []), 1)
+        )
         rows.append(
-            f'<a class="archive-row" href="{prefix}episodes/{episode["date"]}.html">'
+            f'<details class="archive-item">'
+            f'<summary class="archive-row">'
             f'<span>{html.escape(episode["date_label"])}</span>'
             f'<span>{html.escape(episode["title"])}</span>'
-            f'<span class="status">{video}</span></a>'
+            f'<span class="status">{video}</span>'
+            f'</summary>'
+            f'<div class="archive-papers"><ol>{papers}</ol>'
+            f'<a class="archive-open" href="{prefix}episodes/{episode["date"]}.html">Open full brief →</a>'
+            f'</div></details>'
         )
     return "\n".join(rows)
 
@@ -291,7 +328,22 @@ def page(episode: dict, episodes: list[dict], *, prefix: str) -> str:
   <div class="brand-group">
     <a class="brand" href="{prefix}index.html"><span class="brand-mark">✦</span> AINews</a>
   </div>
-  <nav><button class="subscribe-open following-count" type="button" aria-haspopup="dialog">Subscriptions</button><a href="{prefix}index.html#archive">Archive</a><a href="{REPO_URL}">GitHub</a></nav>
+  <nav class="nav-links">
+    <div class="search-shell" role="search">
+      <label class="sr-only" for="site-search">Search papers</label>
+      <input id="site-search" type="search" placeholder="Search papers, authors, keywords…" autocomplete="off" aria-controls="search-results" aria-expanded="false">
+      <select id="search-window" aria-label="Search date range">
+        <option value="all">All time</option>
+        <option value="7">Last 7 days</option>
+        <option value="30">Last 30 days</option>
+        <option value="90">Last 90 days</option>
+      </select>
+      <div id="search-results" class="search-results" aria-live="polite"></div>
+    </div>
+    <button class="subscribe-open following-count" type="button" aria-haspopup="dialog">Subscriptions</button>
+    <a href="{prefix}index.html#archive">Archive</a>
+    <a href="{REPO_URL}">GitHub</a>
+  </nav>
 </header>
 <main>
   <section class="hero">
@@ -383,6 +435,10 @@ def build() -> None:
                 page(episode, episodes, prefix="../"), encoding="utf-8"
             )
         (DOCS / "feed.xml").write_text(rss(episodes), encoding="utf-8")
+        (DOCS / "assets" / "search-index.json").write_text(
+            json.dumps(search_index(episodes), ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
         print(f"[site] {len(episodes)} episode(s), latest {latest['date']}")
     else:
         (DOCS / "index.html").write_text("<h1>AINews</h1><p>No episodes yet.</p>", encoding="utf-8")
