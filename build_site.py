@@ -332,12 +332,6 @@ def page(episode: dict, episodes: list[dict], *, prefix: str) -> str:
     <div class="search-shell" role="search">
       <label class="sr-only" for="site-search">Search papers</label>
       <input id="site-search" type="search" placeholder="Search papers, authors, keywords…" autocomplete="off" aria-controls="search-results" aria-expanded="false">
-      <select id="search-window" aria-label="Search date range">
-        <option value="all">All time</option>
-        <option value="7">Last 7 days</option>
-        <option value="30">Last 30 days</option>
-        <option value="90">Last 90 days</option>
-      </select>
       <div id="search-results" class="search-results" aria-live="polite"></div>
     </div>
     <button class="subscribe-open following-count" type="button" aria-haspopup="dialog">Subscriptions</button>

@@ -450,7 +450,6 @@
   // --- Search past papers ---
   const searchPrefix = document.body.dataset.prefix || "";
   const searchInput = document.querySelector("#site-search");
-  const searchWindow = document.querySelector("#search-window");
   const searchResults = document.querySelector("#search-results");
   let searchIndex = null;
   let searchRequest = null;
@@ -495,11 +494,8 @@
     if (!query) { hideSearch(); return; }
     const data = await loadSearchIndex();
     const terms = query.split(/\s+/).filter(Boolean);
-    const windowDays = searchWindow?.value === "all" ? null : Number(searchWindow?.value || 0);
-    const cutoff = windowDays ? Date.now() - windowDays * 86400000 : null;
     const ranked = [];
     for (const entry of data.items || []) {
-      if (cutoff && new Date(`${entry.date}T00:00:00`).getTime() < cutoff) continue;
       const haystack = searchText(entry);
       if (!terms.every((term) => haystack.includes(term))) continue;
       const title = entry.title.toLowerCase();
@@ -532,7 +528,6 @@
 
   searchInput?.addEventListener("focus", () => { void loadSearchIndex(); });
   searchInput?.addEventListener("input", () => { void showSearchResults(); });
-  searchWindow?.addEventListener("change", () => { void showSearchResults(); });
   searchInput?.addEventListener("keydown", (event) => {
     if (event.key === "Escape") { searchInput.blur(); hideSearch(); }
   });
