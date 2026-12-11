@@ -179,3 +179,14 @@ For the Chloe-host edition:
 5. Burn captions only on the full video, never on the host clip.
 6. Upload with `upload_youtube.py`, write `youtube-url.txt`, set
    `edition: "3-paper"` in `script.json`, then rebuild the site.
+
+### Vertical Short / TikTok
+
+- Format: `1080x1920`, 30 fps, 45–60 seconds, H.264 + 48 kHz stereo AAC.
+- Chloe fills the vertical frame; no paper slides.
+- Put only the paper number, title, and one key sentence on screen, in a
+  handwriting font, in the lower-left safe area.
+- Keep the face and microphone unobstructed.
+- Reuse the same new cloned audio as the full episode; cut to one Problem per
+  paper so the Short stays under 60 seconds.
+- End with the AINews URL and a spoken closing line.
