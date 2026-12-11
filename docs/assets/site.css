@@ -539,7 +539,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 26px 28px 60px; border-top:
 }
 .search-icon {
   left: 18px;
-  top: 50%;
+  top: calc(50% + 2px);
   color: var(--muted);
   transform: translateY(-50%);
 }
@@ -551,5 +551,5 @@ footer { max-width: 1180px; margin: 0 auto; padding: 26px 28px 60px; border-top:
 }
 @media (max-width: 620px) {
   #site-search { height: 44px; padding: 0 18px 0 44px; font-size: 14px; }
-  .search-icon { left: 16px; }
+  .search-icon { left: 16px; top: calc(50% + 1px); }
 }
