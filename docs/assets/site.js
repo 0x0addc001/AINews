@@ -534,3 +534,13 @@
   document.addEventListener("click", (event) => {
     if (!event.target.closest?.(".search-shell")) hideSearch();
   });
+  document.addEventListener("keydown", (event) => {
+    const target = event.target;
+    const typing = target instanceof HTMLElement && (
+      target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable
+    );
+    if (event.key === "/" && !typing && !event.metaKey && !event.ctrlKey && !event.altKey) {
+      event.preventDefault();
+      searchInput?.focus();
+    }
+  });

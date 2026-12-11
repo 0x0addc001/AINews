@@ -14,12 +14,14 @@
   <div class="brand-group">
     <a class="brand" href="index.html"><span class="brand-mark">✦</span> AINews</a>
   </div>
+  <div class="search-shell" role="search">
+    <label class="sr-only" for="site-search">Search papers</label>
+    <span class="search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></span>
+    <input id="site-search" type="search" placeholder="Search the morning archive — papers, authors, keywords…" autocomplete="off" aria-controls="search-results" aria-expanded="false">
+    <kbd class="search-kbd" aria-hidden="true">/</kbd>
+    <div id="search-results" class="search-results" aria-live="polite"></div>
+  </div>
   <nav class="nav-links">
-    <div class="search-shell" role="search">
-      <label class="sr-only" for="site-search">Search papers</label>
-      <input id="site-search" type="search" placeholder="Search papers, authors, keywords…" autocomplete="off" aria-controls="search-results" aria-expanded="false">
-      <div id="search-results" class="search-results" aria-live="polite"></div>
-    </div>
     <button class="subscribe-open following-count" type="button" aria-haspopup="dialog">Subscriptions</button>
     <a href="index.html#archive">Archive</a>
     <a href="https://github.com/0x0addc001/AINews">GitHub</a>
