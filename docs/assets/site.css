@@ -573,13 +573,3 @@ footer { max-width: 1180px; margin: 0 auto; padding: 26px 28px 60px; border-top:
 @media (max-width: 620px) {
   .search-icon { left: 16px; top: 0; bottom: 0; transform: none; }
 }
-
-/* Keep the archive navigation visible while reading */
-.nav {
-  position: sticky;
-  top: 0;
-  z-index: 60;
-  background: rgba(247, 244, 233, .92);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-}
