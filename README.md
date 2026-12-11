@@ -182,11 +182,13 @@ For the Chloe-host edition:
 
 ### Vertical Short / TikTok
 
-- Format: `1080x1920`, 30 fps, 45–60 seconds, H.264 + 48 kHz stereo AAC.
+- Format: `1080x1920`, 30 fps, H.264 + 48 kHz stereo AAC.
+- Keep the full narration; do not cut fields just to fit a teaser.
+- YouTube Shorts currently caps at 3:00. If the episode is slightly longer, tighten pauses or pace by a few percent without removing content.
 - Chloe fills the vertical frame; no paper slides.
 - Put only the paper number, title, and one key sentence on screen, in a
   handwriting font, in the lower-left safe area.
 - Keep the face and microphone unobstructed.
-- Reuse the same new cloned audio as the full episode; cut to one Problem per
-  paper so the Short stays under 60 seconds.
+- Reuse the same new cloned audio as the full episode; change only the
+  composition and on-screen text.
 - End with the AINews URL and a spoken closing line.

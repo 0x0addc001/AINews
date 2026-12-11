@@ -313,11 +313,7 @@ def video_html(episode: dict) -> str:
 
 def page(episode: dict, episodes: list[dict], *, prefix: str) -> str:
     playlist = f'<a href="{html.escape(episode["playlist"])}">YouTube playlist</a>' if episode.get("playlist") else ""
-    edition = (
-        f'<span class="edition-badge">NEW · {html.escape(episode["edition"])} EDITION</span>'
-        if episode.get("edition")
-        else ""
-    )
+    edition = '<span class="edition-badge">NEW EDITION</span>' if episode.get("edition") else ""
     return f'''<!doctype html>
 <html lang="en">
 <head>
