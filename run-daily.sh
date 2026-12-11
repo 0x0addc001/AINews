@@ -28,5 +28,6 @@ fi
   --out "$OUT" \
   --stories 5 \
   --target-seconds 300 >> "$LOG" 2>&1
+python3 "$REPO/episode_ir.py" --episode "$OUT" >> "$LOG" 2>&1
 python3 "$REPO/build_site.py" --publish >> "$LOG" 2>&1
 echo "=== $(date '+%F %T') done ===" >> "$LOG"
