@@ -404,7 +404,7 @@ def page(episode: dict, episodes: list[dict], *, prefix: str) -> str:
   </div>
 </div>
 <footer>
-  <span>AINews · a daily five-minute arXiv brief</span>
+  <span>AINews · a daily three-paper arXiv brief</span>
   <a href="{REPO_URL}">github.com/0x0addc001/AINews</a>
 </footer>
 <script src="{prefix}assets/chat-config.js"></script>

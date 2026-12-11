@@ -219,8 +219,8 @@ def call_llm(items: list[dict], date_label: str, count: int) -> dict:
 Date: {date_label}
 All candidates are arXiv papers submitted in the last 24 hours. Pick exactly {count} papers that matter most for AI researchers and engineers: a novel capability, a strong empirical result, a new benchmark, or a result that changes how we build systems. Skip incremental tweaks.
 
-Write a 5-minute English whiteboard briefing. Total spoken narration must be 700-760 words (about 5 minutes at 150 wpm).
-Each paper has exactly five spoken fields: problem, insight, inputs, outputs and why_selected. Problem is 20-28 words; insight is 18-28 words; inputs and outputs are each 8-14 words; why_selected is 28-38 words. Insight explains the paper's core idea or key mechanism in your own words, not a restatement of the problem. Keep the five papers together within the 650-740 word narration budget.
+Write a 3-minute English whiteboard briefing. Total spoken narration must be 420-480 words (about 3 minutes at 150 wpm).
+Each paper has exactly five spoken fields: problem, insight, inputs, outputs and why_selected. Problem is 20-28 words; insight is 18-28 words; inputs and outputs are each 8-14 words; why_selected is 28-38 words. Insight explains the paper's core idea or key mechanism in your own words, not a restatement of the problem. Keep the three papers together within the 390-450 word narration budget.
 For every selected paper also return "keywords" (4-6 technical terms copied or closely paraphrased from the abstract), "importance_score" (1-5) and "selection_reason" (one sentence). Score novelty, strength of evidence, breadth of relevance and practical impact. Sound like a sharp researcher walking through a paper, not a press release. Use short sentences, one rhetorical question per episode, and concrete numbers where the abstract provides them. Avoid clichés.
 The intro must only greet the viewer and preview the themes; never list the papers.
 Never mention weekdays, time zones, or a publishing time. Use only the date label above.
@@ -1007,12 +1007,12 @@ def upload_youtube(video: Path, title: str, description: str, privacy: str, thum
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--date", default=datetime.now().strftime("%Y-%m-%d"))
-    parser.add_argument("--stories", type=int, default=5)
+    parser.add_argument("--stories", type=int, default=3)
     parser.add_argument("--out", type=Path, default=None)
     parser.add_argument("--skip-video", action="store_true")
     parser.add_argument("--no-upload", action="store_true")
     parser.add_argument("--privacy", default="public", choices=["private", "unlisted", "public"])
-    parser.add_argument("--target-seconds", type=int, default=300)
+    parser.add_argument("--target-seconds", type=int, default=180)
     args = parser.parse_args()
     os.environ.setdefault("DAILY_NEWS_UPLOAD", "0")
 
@@ -1154,7 +1154,7 @@ def main() -> None:
     description_lines = [
         f"{data['episode_title']}",
         "",
-        "Five arXiv papers from the last 24 hours, explained like a morning whiteboard stand-up.",
+        "Three arXiv papers from the last 24 hours, explained like a morning whiteboard stand-up.",
         "",
         "Daily page: https://0x0addc001.github.io/AINews/",
         "",

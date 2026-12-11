@@ -1,6 +1,6 @@
 # AINews
 
-A weekday five-minute arXiv briefing. At 09:30 HKT the pipeline picks the most
+A weekday three-paper arXiv briefing. At 09:30 HKT the pipeline picks the most
 important new AI papers, writes a research-style script,
 narrates it, renders a whiteboard with the paper's own method/experiment
 figure, authors, institutions and abstract, and writes a captioned MP4 plus a
@@ -10,9 +10,9 @@ references slide.
 
 Each episode sits under `episodes/YYYY-MM-DD/` (gitignored) and contains:
 
-- `AI-Breakfast-YYYY-MM-DD.mp4` — 1920×1080, about five minutes
+- `AI-Breakfast-YYYY-MM-DD.mp4` — 1920×1080, about three minutes
 - `captions.srt`, `description.txt`, `sources.json`
-- `selection.json` — the five chosen papers, their 1–5 score and the reason
+- `selection.json` — the three chosen papers, their 1–5 score and the reason
 - `script.json`, `candidates.json`, `work/` — intermediate assets
 
 A committed sample is in [`samples/2026-11-29/`](samples/2026-11-29/).
@@ -39,7 +39,7 @@ the static page does not pretend otherwise.
    exclude papers already used in a published episode, keep the newest 40
    unseen papers, then rank them. If there is no new batch, no episode is
    published; the old batch is never reused.
-2. **Select** five papers with the configured LLM; require a score and a
+2. **Select** three papers with the configured LLM; require a score and a
    one-sentence selection reason for each.
 3. **Enrich** each paper from its arXiv HTML: authors, affiliations, abstract,
    and the figure whose caption best matches method/architecture/results.
@@ -55,7 +55,7 @@ the static page does not pretend otherwise.
 ## How importance is measured
 
 There is no single bibliometric formula. The current editor is the configured
-LLM, which reads each candidate's title and abstract and picks five papers using
+LLM, which reads each candidate's title and abstract and picks three papers using
 this rubric:
 
 - **Novelty** — new capability, method, benchmark or formal result, not an
@@ -101,7 +101,7 @@ uv run --with httpx --with feedparser --with beautifulsoup4 --with edge-tts \
   python pipeline.py --date "$(date +%F)"
 ```
 
-Useful flags: `--stories 5`, `--target-seconds 300`, `--skip-video`,
+Useful flags: `--stories 3`, `--target-seconds 180`, `--skip-video`,
 `--no-upload`, `--out /tmp/ainews-test`.
 
 ## YouTube
